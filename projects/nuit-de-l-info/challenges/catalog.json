@@ -3,7 +3,7 @@
   "source": "https://www.nuitdelinfo.com/defis",
   "researchDate": "2026-12-03",
   "currentOfficialCount": 33,
-  "note": "The live official list showed 33 challenges. An earlier snapshot supplied during planning showed 34; verify the live catalogue before registering or submitting.",
+  "note": "The live official catalogue reported 33 challenges. An earlier user-provided snapshot showed 34; verify the live catalogue before registering or submitting.",
   "challenges": [
     {
       "id": "all-in",
@@ -15,8 +15,9 @@
         "game mechanics"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a231bc-3fea-7c6d-a36e-69908c2c7d69",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a231bc-3fea-7c6d-a36e-69908c2c7d69"
+      "summary": "Add an original casino-inspired UX mechanic such as roulette, cards, tokens or probability."
     },
     {
       "id": "casse-site",
@@ -27,8 +28,9 @@
         "breakout game"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21886-6d95-7ee9-972f-0a2a1b2b027d",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21886-6d95-7ee9-972f-0a2a1b2b027d"
+      "summary": "Create an original breakout-style game with clear mechanics and a high-quality finish."
     },
     {
       "id": "conforme-by-design",
@@ -42,8 +44,9 @@
         "social sharing"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a2313a-b91a-7577-8e83-b811bdd552c9",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a2313a-b91a-7577-8e83-b811bdd552c9"
+      "summary": "Make legal notices accurate, provide two social-sharing options and a functioning audience measurement method with a justified consent basis."
     },
     {
       "id": "copilote-responsable",
@@ -53,8 +56,9 @@
         "responsible AI"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22be8-cb06-7c0e-a2a6-21f08d9522e8",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22be8-cb06-7c0e-a2a6-21f08d9522e8"
+      "summary": "Partner listing theme: responsible AI. Read the full brief before implementation."
     },
     {
       "id": "ctrl-alt-lab",
@@ -66,8 +70,9 @@
         "live data"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21de8-b424-7777-ba0f-f255a4769b1a",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21de8-b424-7777-ba0f-f255a4769b1a"
+      "summary": "Imagine a useful connected object and integrate a digital twin with simulated readings. No hardware is required."
     },
     {
       "id": "curl-moi-ca",
@@ -80,8 +85,9 @@
         "text/plain"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22bfb-7700-71ba-8812-1cc70aa7f82b",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22bfb-7700-71ba-8812-1cc70aa7f82b"
+      "summary": "Serve the normal website to browsers and an 80-column text-only representation to curl from the same URL."
     },
     {
       "id": "cyber-escape",
@@ -93,8 +99,9 @@
         "game design"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a205a9-f4a1-7e6a-8b5e-90b5bf3a70d6",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a205a9-f4a1-7e6a-8b5e-90b5bf3a70d6"
+      "summary": "Embed an original escape-room mini-game with puzzles inspired by cybersecurity disciplines."
     },
     {
       "id": "data-detective",
@@ -106,8 +113,9 @@
         "traceability"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22d88-5efb-7525-a26f-c1dae37cd544",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22d88-5efb-7525-a26f-c1dae37cd544"
+      "summary": "The listing focuses on data quality, consistency checks and traceable decisions."
     },
     {
       "id": "debranchez-le-serveur",
@@ -119,8 +127,9 @@
         "eco-design"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1ef0c-f62a-700e-ba82-d70f0da6c70f",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1ef0c-f62a-700e-ba82-d70f0da6c70f"
+      "summary": "Share data browser-to-browser with a minimal backend. Explain trust, moderation and persistence limits."
     },
     {
       "id": "dedale",
@@ -133,8 +142,9 @@
         "multiplayer"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7ab0-8e3b-b460bc3352e1",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7ab0-8e3b-b460bc3352e1"
+      "summary": "Build a 2D maze where doors have changing effects, players score points and race against time."
     },
     {
       "id": "getlink",
@@ -146,8 +156,9 @@
         "family UX"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a212bd-b506-78ad-bfbb-aefd13f4b66c",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a212bd-b506-78ad-bfbb-aefd13f4b66c"
+      "summary": "Keep the app useful during lost connectivity and add a playful offline crossing mode."
     },
     {
       "id": "brandak-designs",
@@ -158,8 +169,9 @@
         "design"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22395-4cdf-7e92-8997-0c6b835d3b4b",
       "moduleKind": "design-system",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22395-4cdf-7e92-8997-0c6b835d3b4b"
+      "summary": "Partner listing theme: visual identity and design."
     },
     {
       "id": "toyota-tps",
@@ -173,8 +185,9 @@
         "CI"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22d66-47a5-78af-bc8f-61b1e59273e3",
       "moduleKind": "quality-gate",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22d66-47a5-78af-bc8f-61b1e59273e3"
+      "summary": "Build a disciplined software delivery process: green Quality Gate, coverage, security, dependency checks and steady commits."
     },
     {
       "id": "docagent",
@@ -187,8 +200,9 @@
         "document editing"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d982-924b-7b7d-b297-cd380d92dcf2",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d982-924b-7b7d-b297-cd380d92dcf2"
+      "summary": "Analyse, improve, structure and summarise documents; identify contradictions and missing information."
     },
     {
       "id": "mascotte",
@@ -200,8 +214,9 @@
         "accessibility"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21535-bf5f-7f01-a633-6e0c4f96e38a",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21535-bf5f-7f01-a633-6e0c4f96e38a"
+      "summary": "Partner listing theme: web ergonomics and mascot integration."
     },
     {
       "id": "frugal-ai",
@@ -214,8 +229,9 @@
         "multilingual"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7c5c-8e3b-b460bd134929",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7c5c-8e3b-b460bd134929"
+      "summary": "Build a lightweight inclusive assistant for weak or unavailable Internet, low compute and multiple languages."
     },
     {
       "id": "greenskills",
@@ -225,8 +241,9 @@
         "eco-design"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21f23-42c9-7c60-89c8-11ec0c8b6ee4",
       "moduleKind": "cross-cutting",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21f23-42c9-7c60-89c8-11ec0c8b6ee4"
+      "summary": "Partner listing theme: eco-design."
     },
     {
       "id": "cyberg-mcp",
@@ -239,8 +256,9 @@
         "MCP"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21d6c-59ac-7989-829e-9b1e89e6bf0b",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21d6c-59ac-7989-829e-9b1e89e6bf0b"
+      "summary": "Add an MCP server so AI clients can search, read, add content and trigger application actions."
     },
     {
       "id": "info-ou-intox",
@@ -253,8 +271,9 @@
         "information reliability"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a230de-933d-71e7-9752-880145f10fa9",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a230de-933d-71e7-9752-880145f10fa9"
+      "summary": "Estimate how reliable a pasted text is, explain the evidence and clearly show uncertainty."
     },
     {
       "id": "jour-1-dernier-jour",
@@ -266,8 +285,9 @@
         "workflow"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22cb7-8fff-70d1-80b1-32f1b9d8f2d3",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22cb7-8fff-70d1-80b1-32f1b9d8f2d3"
+      "summary": "Model the full lifecycle of a user account across HR, IT and managers, including reminders and closure."
     },
     {
       "id": "drame-penurie",
@@ -278,8 +298,9 @@
         "memory"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a231a1-88f9-75fd-a1bd-2106e1d5ae9e",
       "moduleKind": "cross-cutting",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a231a1-88f9-75fd-a1bd-2106e1d5ae9e"
+      "summary": "Partner listing theme: eco-design."
     },
     {
       "id": "pingouin",
@@ -292,8 +313,9 @@
         "game design"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326",
       "moduleKind": "challenge",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326"
+      "summary": "Turn HTML elements into game objects and tell a story through an in-page mini-game."
     },
     {
       "id": "litha-coffee-loading",
@@ -306,8 +328,9 @@
         "performance"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22be3-cb75-733d-846a-5edcdaae6cfa",
       "moduleKind": "shared-package",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22be3-cb75-733d-846a-5edcdaae6cfa"
+      "summary": "Create a reusable and customisable animated coffee-machine loader, distributed as an npm package."
     },
     {
       "id": "making-of",
@@ -318,8 +341,9 @@
         "automation"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22cf3-28f4-7ba7-8918-fb53296c0392",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22cf3-28f4-7ba7-8918-fb53296c0392"
+      "summary": "Partner listing theme: AI and automation."
     },
     {
       "id": "pitch",
@@ -330,8 +354,9 @@
         "presentation"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a4d-760c-ae25-92661699c46d",
       "moduleKind": "content",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a4d-760c-ae25-92661699c46d"
+      "summary": "Partner listing theme: communication."
     },
     {
       "id": "prends-tes-ailes",
@@ -342,8 +367,9 @@
         "performance"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22c65-1a7a-7ec5-af15-6634b2c866b0",
       "moduleKind": "cross-cutting",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22c65-1a7a-7ec5-af15-6634b2c866b0"
+      "summary": "Partner listing theme: memory optimisation."
     },
     {
       "id": "langage-d",
@@ -354,8 +380,9 @@
         "D"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22e72-b893-7b5b-9fe3-84a2759bd0c8",
       "moduleKind": "language",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22e72-b893-7b5b-9fe3-84a2759bd0c8"
+      "summary": "Partner listing theme: the D programming language."
     },
     {
       "id": "php",
@@ -366,8 +393,9 @@
         "web development"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a57-7cae-89f3-378b38dde48e",
       "moduleKind": "language",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a57-7cae-89f3-378b38dde48e"
+      "summary": "Partner listing theme: PHP development."
     },
     {
       "id": "televora",
@@ -380,8 +408,9 @@
         "storytelling"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22291-f882-7510-9a40-87f00776c04f",
       "moduleKind": "content",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a22291-f882-7510-9a40-87f00776c04f"
+      "summary": "Partner listing theme: digital communication, multimedia and storytelling."
     },
     {
       "id": "to-ai-or-not-to-be",
@@ -391,8 +420,9 @@
         "AI chatbot"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a2373e-64ec-7a4d-9ba9-07f7565ccfb7",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a2373e-64ec-7a4d-9ba9-07f7565ccfb7"
+      "summary": "Partner listing theme: AI chatbot."
     },
     {
       "id": "coffee-logs",
@@ -404,8 +434,9 @@
         "logs"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a20815-a15b-7ef3-a499-50a07046966a",
       "moduleKind": "integration",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a20815-a15b-7ef3-a499-50a07046966a"
+      "summary": "Partner listing theme: operations and logs."
     },
     {
       "id": "eroom",
@@ -416,8 +447,9 @@
         "performance budget"
       ],
       "researchStatus": "reviewed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21de4-098c-77c2-af32-483d7b169aa9",
       "moduleKind": "cross-cutting",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a21de4-098c-77c2-af32-483d7b169aa9"
+      "summary": "Reduce each subsequent page weight by at least one third, compared with the previous page, down to a chosen minimum."
     },
     {
       "id": "product-chameleon",
@@ -429,8 +461,9 @@
         "adaptive description"
       ],
       "researchStatus": "listed",
+      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7620-8e3b-b460b643ae18",
       "moduleKind": "content",
-      "sourceUrl": "https://www.nuitdelinfo.com/defis/01a1d3ab-7a58-7620-8e3b-b460b643ae18"
+      "summary": "Partner listing theme: adaptive product descriptions."
     }
   ]
 }
