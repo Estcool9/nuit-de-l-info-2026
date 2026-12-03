@@ -24,7 +24,7 @@ All checks must pass before a pull request is ready.
 | Production build | pass | pass |
 | Open accessibility blockers | 0 | 0 |
 
-The local Vitest gate enforces 80% line coverage across the application and server. The JSON summary and LCOV reports are uploaded for review. Do not lower thresholds to make a failing build green. Fix the issue or document a justified exception in a pull request.
+The local Vitest gate enforces 80% line coverage across the application and server. The JSON summary and LCOV reports are uploaded for review, together with a CycloneDX SBOM and npm audit JSON. CodeQL runs as an additional security check. Do not lower thresholds to make a failing build green. Fix the issue or document a justified exception in a pull request.
 
 ## Toyota TPS scoring
 
