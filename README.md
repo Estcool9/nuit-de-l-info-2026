@@ -119,7 +119,7 @@ La CI contrôle l'installation, le lint, les tests, la couverture, la compilatio
 | Organisation SonarCloud déclarée | estcool9 |
 | Issue d'inscription | [Toyota #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
 
-**Correction en attente de l'organisateur :** l'inscription initiale référence par erreur le dépôt organisateur. Une [demande de correction](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) a été publiée pour rattacher le bon dépôt et obtenir un fichier d'appel régénéré. Le fichier incorrect ne doit pas être utilisé. Le score officiel et l'éligibilité ne sont pas encore confirmés.
+**Correction en attente de l'organisateur :** l'URL du formulaire d'inscription #78 a été corrigée pour référencer notre dépôt. Cette modification ne régénère pas l'identité : le fichier d'équipe chez l'organisateur reste associé au mauvais dépôt. La [demande de correction initiale](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) est complétée par la [demande d'entraide #116](https://github.com/Haingue/nuitdelinfo2026/issues/116). L'organisateur doit encore corriger son enregistrement et fournir le fichier d'appel régénéré ; l'ancien fichier ne doit pas être utilisé. Le score officiel et l'éligibilité ne sont pas encore confirmés.
 
 - [Règlement officiel](https://github.com/Haingue/nuitdelinfo2026)
 - [Classement officiel](https://haingue.github.io/nuitdelinfo2026/)
