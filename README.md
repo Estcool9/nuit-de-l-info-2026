@@ -1,58 +1,127 @@
-# TPS / 2026 — Build quality into every release
+# TPS / 2026 — La qualité se construit
 
 [![Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/project-ci.yml/badge.svg?branch=main)](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/project-ci.yml)
 [![CodeQL](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/codeql.yml)
 
-Independent software factory for the Toyota Motor Manufacturing France challenge, Nuit de l'Info 2026. Quality is a property of the production process, not an inspection at the end.
+**Équipe ESIONE · Nuit de l'Info 2026 · Défi Toyota Motor Manufacturing France — Développez façon TPS**
 
-## What we built
+Notre projet est une usine logicielle indépendante inspirée du Toyota Production System. Nous appliquons ses principes à la conception, aux tests, à la sécurité et à la livraison d'un logiciel : la qualité doit être construite à chaque étape, et non contrôlée uniquement à la fin.
 
-**Andon Quality Passport** is an interactive workshop for a museum of human achievements (2006–2046), the national theme. Visitors inspect a sourced historical or explicitly fictional exhibit, validate three stations, publish its simulated quality passport, and stop the line by revoking a check. The production board preserves independent review state in memory.
+## Le projet : Andon Quality Passport
 
-The real software factory is the protected Git repository and its delivery pipeline:
+Nous proposons un atelier interactif consacré aux réalisations humaines de 2006 à 2046, dans le cadre du thème national. Chaque visiteur peut examiner une fiche historique sourcée ou un scénario futur explicitement fictif, contrôler sa fiabilité, sa précision et sa clarté, puis publier son passeport qualité dans une simulation.
 
-| TPS principle | Implementation |
+Le tableau de production permet de suivre les fiches indépendamment. Si un contrôle est retiré, la validation de la fiche est révoquée immédiatement : la ligne s'arrête jusqu'à correction.
+
+Cette expérience illustre le fonctionnement d'une usine logicielle. La véritable chaîne de production repose sur GitHub, les tests automatisés, SonarCloud et les contrôles de sécurité. Le tableau pédagogique ne représente pas les résultats du classement officiel.
+
+## Les quatre principes TPS
+
+| Principe | Application dans notre projet |
 | --- | --- |
-| Jidoka | Mandatory CI and SonarCloud PR checks; fail-closed publication and HTTP handling |
-| Kaizen | Small, reviewable improvements backed by tests and recorded evidence |
-| Heijunka | Meaningful delivery increments; actual Git history is the source of commit rhythm |
-| Poka-yoke | Strict TypeScript, repeatable installs, lint, test coverage gate, dependency checks and typed publication controls |
+| Jidoka — arrêter la ligne | Les contrôles CI et SonarCloud doivent réussir avant la fusion ; une fiche incomplète ne peut pas être validée. |
+| Kaizen — amélioration continue | Petites améliorations vérifiables, tests de non-régression et historique documenté. |
+| Heijunka — régularité | Contributions progressives et commits significatifs ; le rythme réel est mesuré par l'historique Git. |
+| Poka-yoke — prévention des erreurs | TypeScript strict, installation reproductible, contrôles typés, couverture minimale et audit des dépendances. |
 
-The simulation is not an official score or a production publishing service. No personal data, tracking, external runtime scripts or databases are required.
+## Architecture et technologies
 
-## Jury quick start
+- React, TypeScript et Vite pour l'interface.
+- Node.js pour le serveur HTTP en lecture seule.
+- Vitest et couverture V8 avec export LCOV.
+- ESLint, GitHub Actions, SonarCloud et CodeQL pour les contrôles automatisés.
+- Dépendances verrouillées par `package-lock.json`, inventaire CycloneDX SBOM et audit npm.
 
-- [Five-minute demonstration](docs/DEMO.md)
-- [Quality gates and engineering standards](docs/QUALITY.md)
-- [Release evidence and Kaizen record](docs/RELEASE-EVIDENCE.md)
-- [Official registration and SonarCloud transition](docs/SONAR-HANDOFF.md)
-- [Architecture](docs/ARCHITECTURE.md) and [security](docs/SECURITY.md)
+L'atelier fonctionne sans compte, sans base de données et sans scripts tiers à l'exécution. Les passeports sont conservés en mémoire pendant la session, puis effacés au rechargement. Les liens vers les sources historiques restent accessibles depuis les fiches.
 
-## Live engineering evidence
+## Démarrer en local
 
-- [GitHub Actions](https://github.com/Estcool9/nuit-de-l-info-2026/actions)
-- [SonarCloud project](https://sonarcloud.io/dashboard?id=Estcool9_nuit-de-l-info-2026)
-- [Official Toyota rules](https://github.com/Haingue/nuitdelinfo2026)
-- [Official leaderboard](https://haingue.github.io/nuitdelinfo2026/)
-- [Requirements and scoring](docs/TPS-CHALLENGE.md)
+Prérequis : Node.js 24, npm et Git.
 
-The local CI enforces at least 80% line coverage, generates LCOV and JSON summaries, builds the application, audits dependencies and publishes a CycloneDX SBOM. CodeQL provides an additional static-analysis check. Only the organizer's scans and leaderboard establish official score and eligibility.
-
-## Development
-
-Use Node.js 24 and npm.
-
-```sh
+```bash
+git clone https://github.com/Estcool9/nuit-de-l-info-2026.git
+cd nuit-de-l-info-2026
 npm ci
+npm run dev
+```
+
+Ouvrir l'adresse affichée dans le terminal (par défaut http://localhost:5173).
+
+### Contrôles avant chaque contribution
+
+```bash
 npm run lint
 npm test -- --coverage
 npm run build
 npm audit --audit-level=high
-npm run dev
 ```
 
-All changes use focused pull requests. Preserve the organizer-generated workflow exactly; never commit secrets. Do not invent failures, scores or commits. The historical exhibit sources are linked directly in the app. Fiction is explicitly marked.
+La CI impose au minimum 80 % de couverture des lignes dans son périmètre de tests. Les résultats mesurés sont disponibles dans les artefacts GitHub Actions ; le seuil local ne doit pas être confondu avec la couverture officielle SonarCloud.
 
-## Registration status
+## Travailler à plusieurs
 
-See [the handoff](docs/SONAR-HANDOFF.md). A successful GitHub SonarCloud PR check is not proof of official Toyota registration.
+Le dépôt est destiné à être maintenu collectivement par l'équipe ESIONE. Le propriétaire invite les membres disposant d'un compte GitHub via [Settings > Collaborators](https://github.com/Estcool9/nuit-de-l-info-2026/settings/access). Les membres invités peuvent contribuer avec le droit d'écriture ; les autres peuvent proposer une contribution depuis un fork.
+
+1. Créer ou choisir une [issue](https://github.com/Estcool9/nuit-de-l-info-2026/issues) et indiquer qui s'en charge.
+2. Partir d'une branche `main` à jour, puis créer une branche dédiée.
+3. Réaliser une amélioration ciblée avec les tests correspondants.
+4. Exécuter les contrôles locaux et ouvrir une pull request.
+5. Faire relire la modification par un autre membre lorsque possible.
+6. Fusionner seulement après réussite des contrôles obligatoires. Ne jamais contourner la protection de `main`.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feat/nom-de-la-fonctionnalite
+# Modifier les fichiers et lancer les tests.
+git add chemin/du/fichier
+git commit -m "feat: describe the improvement"
+git push -u origin feat/nom-de-la-fonctionnalite
+```
+
+Utiliser des commits explicites, par exemple `feat:`, `fix:`, `test:`, `docs:`, `refactor:` ou `ci:`. Éviter les commits vides, les modifications artificielles et les changements simultanés non coordonnés. La documentation technique interne reste en anglais afin de garder une convention commune.
+
+### Où contribuer ?
+
+| Emplacement | Rôle |
+| --- | --- |
+| `src/` | Interface et composants React |
+| `src/lib/` | Règles métier et logique des passeports qualité |
+| `server/` et `server.js` | Serveur et services HTTP |
+| `tests/` | Tests d'intégration et de composants |
+| `docs/` | Documentation technique en anglais |
+| `.github/workflows/` | Chaînes de contrôle et de livraison |
+
+Ne jamais modifier le fichier d'appel personnalisé de Toyota une fois fourni par l'organisateur. Ne jamais publier de token, de secret ou de donnée privée.
+
+## Qualité et preuves pour le jury
+
+- [GitHub Actions — exécutions et artefacts](https://github.com/Estcool9/nuit-de-l-info-2026/actions)
+- [SonarCloud — qualité et sécurité](https://sonarcloud.io/dashboard?id=Estcool9_nuit-de-l-info-2026)
+- [Historique Git](https://github.com/Estcool9/nuit-de-l-info-2026/commits/main/)
+- [Guide de démonstration](docs/DEMO.md)
+- [Standards de qualité](docs/QUALITY.md)
+- [Preuves de livraison et journal Kaizen](docs/RELEASE-EVIDENCE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Sécurité](docs/SECURITY.md)
+
+La CI contrôle l'installation, le lint, les tests, la couverture, la compilation et les dépendances. CodeQL apporte une analyse de sécurité complémentaire. Les rapports LCOV, de couverture JSON, d'audit et SBOM sont conservés dans les artefacts CI.
+
+## Inscription au défi Toyota
+
+| Information | Valeur |
+| --- | --- |
+| Nom déclaré | esione |
+| Dépôt de l'équipe | [Estcool9/nuit-de-l-info-2026](https://github.com/Estcool9/nuit-de-l-info-2026) |
+| Organisation SonarCloud déclarée | estcool9 |
+| Issue d'inscription | [Toyota #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
+
+**Correction en attente de l'organisateur :** l'inscription initiale référence par erreur le dépôt organisateur. Une [demande de correction](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) a été publiée pour rattacher le bon dépôt et obtenir un fichier d'appel régénéré. Le fichier incorrect ne doit pas être utilisé. Le score officiel et l'éligibilité ne sont pas encore confirmés.
+
+- [Règlement officiel](https://github.com/Haingue/nuitdelinfo2026)
+- [Classement officiel](https://haingue.github.io/nuitdelinfo2026/)
+- [Barème et exigences](docs/TPS-CHALLENGE.md)
+- [Procédure technique SonarCloud](docs/SONAR-HANDOFF.md)
+- [Suivi de l'inscription](https://github.com/Estcool9/nuit-de-l-info-2026/issues/17)
+
+Notre objectif : livrer un logiciel fiable, maintenable, sécurisé et facile à améliorer ensemble, en démontrant la qualité de notre méthode de travail autant que celle du résultat.
