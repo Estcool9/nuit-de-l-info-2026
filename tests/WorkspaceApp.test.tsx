@@ -16,7 +16,7 @@ describe("workspace routes", () => {
     render(<App />);
     expect(screen.getByRole("heading", { name: /One workspace/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Nuit de l'Info 2026/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /DEMAIN/i })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: /DEMAIN/i }).length).toBeGreaterThan(0);
   });
 
   it("renders the event challenge catalogue and filters it", () => {
