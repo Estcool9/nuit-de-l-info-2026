@@ -114,6 +114,13 @@ describe("production HTTP factory", () => {
     const broken = createServer(join(temporary, "absent"), async () => { throw new Error("private-path"); });
     const address = await start(broken);
     try {
+      const health = await fetch(address + "/health");
+      expect(health.status).toBe(503);
+      expect(await health.json()).toEqual({
+        status: "unavailable",
+        app: "Nuit de l'Info 2026",
+        version: "0.1.0",
+      });
       const api = await fetch(address + "/api/v1/projects");
       expect(api.status).toBe(503);
       expect(await api.json()).toEqual({ error: "registry_unavailable" });
@@ -126,10 +133,23 @@ describe("production HTTP factory", () => {
     } finally { await close(broken); }
   });
 
+  it("rejects a missing build even when the registry is healthy", async () => {
+    const broken = createServer(join(temporary, "absent"));
+    const address = await start(broken);
+    try {
+      const response = await fetch(address + "/health");
+      expect(response.status).toBe(503);
+      expect((await response.json()).status).toBe("unavailable");
+    } finally { await close(broken); }
+  });
+
   it("fails closed when the terminal registry has an invalid shape", async () => {
     const broken = createServer(root, async () => ({}));
     const address = await start(broken);
     try {
+      const health = await fetch(address + "/health");
+      expect(health.status).toBe(503);
+      expect((await health.json()).status).toBe("unavailable");
       const response = await fetch(address + "/terminal");
       expect(response.status).toBe(503);
       await response.text();

@@ -69,6 +69,7 @@ Every pull request must run:
 - TypeScript check
 - unit and component tests with coverage
 - production build
+- production HTTP smoke test against the generated HTML and assets
 - dependency audit
 
 Require these checks before merging main.

@@ -72,4 +72,12 @@ The Toyota challenge has a separate owner-managed SonarCloud token. Store it onl
 
 ## Verification
 
+Project CI runs `node --test tests/production.smoke.js` after compiling the application. This exercises the actual generated HTML, JavaScript and stylesheet through the production HTTP server. The health endpoint returns HTTP 503 with status `unavailable` if the build or required registry is unavailable. Health is not a guarantee of the deployed commit identity: confirm that against the deployment history.
+
 Check the exact release commit in GitHub Actions and SonarCloud. Do not reuse measurements from previous versions as current evidence.
+
+### Deployment incident (3 December 2026 UTC)
+
+The production platform reported a healthy running instance from commit `4299bd73`. Subsequent deployments of commits `9d4cdac1` and `5de46ab9` failed. The latest inspected deployment completed the application build but failed during image export/import with `no space left on device`.
+
+The maintainer must investigate disk capacity, safely recover sufficient build storage, then deploy the current validated main commit and check the health endpoint and visitor workflow. Do not prune volumes or images blindly, and do not claim a new deployment until it succeeds. This infrastructure incident is distinct from the Toyota scoring pipeline.
