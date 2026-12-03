@@ -1,0 +1,65 @@
+# Quality gates
+
+## Local checks
+
+~~~bash
+npm ci
+npm run lint
+npm test -- --coverage
+npm run build
+npm audit --audit-level=high
+~~~
+
+All checks must pass before a pull request is ready.
+
+## Targets
+
+| Measure | Minimum | Target |
+|---|---:|---:|
+| Test line coverage | 60% | 80%+ |
+| Critical dependency vulnerabilities | 0 | 0 |
+| High dependency vulnerabilities | 0 | 0 |
+| TypeScript strict errors | 0 | 0 |
+| Lint errors | 0 | 0 |
+| Production build | pass | pass |
+| Open accessibility blockers | 0 | 0 |
+
+Do not lower thresholds to make a failing build green. Fix the issue or document a justified exception in a pull request.
+
+## Toyota TPS scoring
+
+SonarCloud is the scored source for the official Quality Gate, maintainability, security and coverage. Local tests are a guardrail, not a substitute for SonarCloud.
+
+The project CI is separate from the Toyota-generated workflow:
+- Project CI runs on pull requests and pushes.
+- Toyota's generated workflow runs its official checks on main.
+- The Toyota workflow must remain byte-for-byte identical to the file returned by its registration bot.
+
+Do not add Sonar exclusions or manipulate coverage reports.
+
+## Coverage
+
+Use Vitest and the matching @vitest/coverage-v8 version. Keep both versions identical. Commit package-lock.json because Toyota's Node runner uses npm ci.
+
+Run coverage locally and commit the LCOV report only as a CI artifact; do not commit generated coverage output.
+
+## Dependency policy
+
+- Keep runtime dependencies small.
+- Review direct and transitive packages before adding them.
+- Use exact lockfile resolution.
+- Run npm audit and fix high/critical findings.
+- Do not use packages with abandoned or unclear maintenance when a standard API is sufficient.
+- Avoid unpinned action versions in security-sensitive workflows when a reviewed SHA pin is available.
+
+## Pull request checks
+
+Every pull request must run:
+- dependency install
+- lint
+- TypeScript check
+- unit and component tests with coverage
+- production build
+- dependency audit
+
+Require these checks before merging main.

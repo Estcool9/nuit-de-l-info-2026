@@ -1,0 +1,20 @@
+[
+  {
+    "id": "nuit-de-l-info-2026",
+    "name": "Nuit de l'Info 2026",
+    "summary": "Main event workspace: national brief, partner challenges and shared integrations.",
+    "route": "/projects/nuit-de-l-info",
+    "status": "active",
+    "owner": "maintainer",
+    "documentation": "projects/nuit-de-l-info/README.md"
+  },
+  {
+    "id": "demain",
+    "name": "DEMAIN",
+    "summary": "A cinematic future-building experience, maintained as one optional subject project.",
+    "route": "/projects/demain",
+    "status": "prototype",
+    "owner": "unassigned",
+    "documentation": "projects/demain/README.md"
+  }
+]
