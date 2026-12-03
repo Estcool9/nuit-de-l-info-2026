@@ -1,142 +1,163 @@
 import http from "node:http";
-import fs from "node:fs";
+import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatTerminalPage } from "./server/terminal.js";
 import { healthPayload } from "./server/health.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const defaultRoot = path.resolve(__dirname, "dist");
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const defaultRoot = path.resolve(projectRoot, "dist");
 const port = Number(process.env.PORT || 3000);
+const text = "text/plain; charset=utf-8";
+const json = "application/json; charset=utf-8";
 
-const mime = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon",
-  ".woff2": "font/woff2",
-  ".json": "application/json; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
+const mime = new Map([
+  [".html", "text/html; charset=utf-8"],
+  [".js", "text/javascript; charset=utf-8"],
+  [".css", "text/css; charset=utf-8"],
+  [".svg", "image/svg+xml"],
+  [".png", "image/png"],
+  [".jpg", "image/jpeg"],
+  [".jpeg", "image/jpeg"],
+  [".webp", "image/webp"],
+  [".ico", "image/x-icon"],
+  [".woff2", "font/woff2"],
+  [".json", json],
+  [".txt", text],
+]);
+
+const securityHeaders = {
+  "content-security-policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "no-referrer",
+  "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  "cross-origin-resource-policy": "same-origin",
 };
 
 async function readJson(relativePath) {
-  const file = path.join(__dirname, relativePath);
-  const content = await fs.promises.readFile(file, "utf8");
-  return JSON.parse(content);
+  return JSON.parse(await fs.readFile(path.join(projectRoot, relativePath), "utf8"));
 }
 
 function send(res, status, contentType, body, extraHeaders = {}) {
   res.writeHead(status, {
+    ...securityHeaders,
     "content-type": contentType,
-    "x-content-type-options": "nosniff",
-    "referrer-policy": "strict-origin-when-cross-origin",
     "cache-control": "no-store",
     ...extraHeaders,
   });
   res.end(body);
 }
 
-export function createRequestHandler(root = defaultRoot) {
-  return async function handler(req, res) {
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    send(res, 405, "text/plain; charset=utf-8", "Method not allowed\n", { allow: "GET, HEAD" });
-    return;
-  }
-  const url = new URL(req.url || "/", "http://localhost");
-  const userAgent = String(req.headers["user-agent"] || "").toLowerCase();
-
-  if (url.pathname === "/health") {
-    send(res, 200, "application/json; charset=utf-8", JSON.stringify(healthPayload()));
-    return;
-  }
-
-  if (url.pathname === "/api/v1/projects" || url.pathname === "/api/v1/challenges") {
-    try {
-      const file = url.pathname.endsWith("/projects")
-        ? "projects/registry.json"
-        : "projects/nuit-de-l-info/challenges/catalog.json";
-      const data = await readJson(file);
-      send(res, 200, "application/json; charset=utf-8", JSON.stringify(data));
-    } catch {
-      send(res, 500, "application/json; charset=utf-8", JSON.stringify({ error: "registry_unavailable" }));
-    }
-    return;
-  }
-
-  if (url.pathname === "/terminal" || (url.pathname === "/" && userAgent.includes("curl"))) {
-    try {
-      const [projects, catalogue] = await Promise.all([
-        readJson("projects/registry.json"),
-        readJson("projects/nuit-de-l-info/challenges/catalog.json"),
-      ]);
-      const items = Array.isArray(projects) ? projects : projects.projects;
-      const body = formatTerminalPage(items, catalogue.challenges);
-      send(res, 200, "text/plain; charset=utf-8", body);
-    } catch {
-      send(res, 503, "text/plain; charset=utf-8", "Project data is temporarily unavailable.\n");
-    }
-    return;
-  }
-
-  let pathname;
+function parsePath(raw) {
+  if (!raw?.startsWith("/") || raw.startsWith("//")) return undefined;
   try {
-    pathname = decodeURIComponent(url.pathname);
+    const pathname = decodeURIComponent(new URL(raw, "http://localhost").pathname);
+    return pathname.includes("\0") || pathname.includes("\\") ? undefined : pathname;
   } catch {
-    send(res, 400, "text/plain; charset=utf-8", "Bad request\n");
-    return;
+    return undefined;
   }
+}
 
-  const relativePath = pathname.replace(/^\/+/, "");
-  const target = path.resolve(root, relativePath || "index.html");
-  if (target !== root && !target.startsWith(root + path.sep)) {
-    send(res, 403, "text/plain; charset=utf-8", "Forbidden\n");
-    return;
-  }
+function inside(root, target) {
+  const relative = path.relative(root, target);
+  return relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
+}
 
-  if (pathname.startsWith("/api/")) {
-    send(res, 404, "application/json; charset=utf-8", JSON.stringify({ error: "not_found" }));
-    return;
-  }
-
-  let file = target;
+async function serveRegistry(res, pathname, loadJson) {
   try {
-    const stat = await fs.promises.stat(file);
+    const file = pathname.endsWith("/projects")
+      ? "projects/registry.json"
+      : "projects/nuit-de-l-info/challenges/catalog.json";
+    const data = await loadJson(file);
+    send(res, 200, json, JSON.stringify(data));
+  } catch {
+    send(res, 503, json, JSON.stringify({ error: "registry_unavailable" }));
+  }
+}
+
+async function serveTerminal(res, loadJson) {
+  try {
+    const [projects, catalogue] = await Promise.all([
+      loadJson("projects/registry.json"),
+      loadJson("projects/nuit-de-l-info/challenges/catalog.json"),
+    ]);
+    if (!Array.isArray(projects) || !Array.isArray(catalogue?.challenges)) {
+      throw new Error("Invalid registry");
+    }
+    send(res, 200, text, formatTerminalPage(projects, catalogue.challenges), { vary: "User-Agent" });
+  } catch {
+    send(res, 503, text, "Project data is temporarily unavailable.\n", { vary: "User-Agent" });
+  }
+}
+
+async function serveStatic(res, root, pathname) {
+  let file = path.resolve(root, pathname.replace(/^\/+/, "") || "index.html");
+  if (!inside(root, file)) {
+    send(res, 403, text, "Forbidden\n");
+    return;
+  }
+  try {
+    const stat = await fs.stat(file);
     if (stat.isDirectory()) file = path.join(file, "index.html");
-    await fs.promises.access(file, fs.constants.R_OK);
+    await fs.access(file);
   } catch {
     if (path.extname(pathname)) {
-      send(res, 404, "text/plain; charset=utf-8", "Not found\n");
+      send(res, 404, text, "Not found\n");
       return;
     }
     file = path.join(root, "index.html");
   }
 
   try {
-    const body = await fs.promises.readFile(file);
-    const ext = path.extname(file);
-    res.writeHead(200, {
-      "content-type": mime[ext] || "application/octet-stream",
-      "cache-control": pathname.startsWith("/assets/") && ext !== ".html" ? "public, max-age=31536000, immutable" : "no-cache",
-      "x-content-type-options": "nosniff",
-      "referrer-policy": "strict-origin-when-cross-origin",
+    const [realRoot, realFile] = await Promise.all([fs.realpath(root), fs.realpath(file)]);
+    if (!inside(realRoot, realFile)) {
+      send(res, 403, text, "Forbidden\n");
+      return;
+    }
+    const body = await fs.readFile(realFile);
+    const ext = path.extname(realFile);
+    const immutable = pathname.startsWith("/assets/") && /-[\w-]{8,}\.[a-z0-9]+$/i.test(path.basename(realFile));
+    send(res, 200, mime.get(ext) || "application/octet-stream", body, {
+      "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
+      vary: "User-Agent",
     });
-    res.end(body);
   } catch {
-    send(res, 500, "text/plain; charset=utf-8", "Internal server error\n");
+    send(res, 500, text, "Internal server error\n");
   }
+}
+
+export function createRequestHandler(root = defaultRoot, loadJson = readJson) {
+  return async function handler(req, res) {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      send(res, 405, text, "Method not allowed\n", { allow: "GET, HEAD" });
+      return;
+    }
+    const pathname = parsePath(req.url);
+    if (pathname === undefined) {
+      send(res, 400, text, "Bad request\n");
+      return;
+    }
+
+    if (pathname === "/health") {
+      send(res, 200, json, JSON.stringify(healthPayload()));
+    } else if (pathname === "/api/v1/projects" || pathname === "/api/v1/challenges") {
+      await serveRegistry(res, pathname, loadJson);
+    } else if (pathname === "/terminal" || (pathname === "/" && String(req.headers["user-agent"] || "").toLowerCase().includes("curl"))) {
+      await serveTerminal(res, loadJson);
+    } else if (pathname === "/api" || pathname.startsWith("/api/")) {
+      send(res, 404, json, JSON.stringify({ error: "not_found" }));
+    } else {
+      await serveStatic(res, root, pathname);
+    }
   };
 }
 
-export function createServer(root = defaultRoot) {
-  const handler = createRequestHandler(root);
+export function createServer(root = defaultRoot, loadJson = readJson) {
+  const handler = createRequestHandler(root, loadJson);
   return http.createServer((req, res) => {
     void handler(req, res).catch(() => {
-      if (!res.headersSent) send(res, 500, "text/plain; charset=utf-8", "Internal server error\n");
+      if (!res.headersSent) send(res, 500, text, "Internal server error\n");
       else res.destroy();
     });
   });
