@@ -67,6 +67,8 @@ Reject a large rewrite that mixes unrelated modules.
 
 Only the maintainer can merge and deploy. Agents must not request or receive production credentials.
 
+For the Toyota TPS challenge, prefer a regular merge commit rather than squash merging a task PR. This preserves the meaningful commits made during the event in the main branch history. Never create empty or cosmetic commits to inflate the count.
+
 ## Conflict handling
 
 If two tasks need the same shared interface, agree on the interface first. Merge the contract change, then start the dependent work. Do not make agents edit the same manifest concurrently.

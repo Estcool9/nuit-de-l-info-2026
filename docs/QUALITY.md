@@ -31,7 +31,7 @@ Do not lower thresholds to make a failing build green. Fix the issue or document
 SonarCloud is the scored source for the official Quality Gate, maintainability, security and coverage. Local tests are a guardrail, not a substitute for SonarCloud.
 
 The project CI is separate from the Toyota-generated workflow:
-- Project CI runs on pull requests and pushes.
+- Project CI runs on pull requests.
 - Toyota's generated workflow runs its official checks on main.
 - The Toyota workflow must remain byte-for-byte identical to the file returned by its registration bot.
 
@@ -41,6 +41,14 @@ Do not add Sonar exclusions or manipulate coverage reports.
 
 Use Vitest and the matching @vitest/coverage-v8 version. Keep both versions identical. Commit package-lock.json because Toyota's Node runner uses npm ci.
 
+Current tested toolchain:
+- Node.js 24
+- Vite 7.3.8
+- Vitest 4.1.12
+- @vitest/coverage-v8 4.1.12
+- TypeScript 5.9.3
+- typescript-eslint 8.74.0
+
 Run coverage locally and commit the LCOV report only as a CI artifact; do not commit generated coverage output.
 
 ## Dependency policy
@@ -49,6 +57,7 @@ Run coverage locally and commit the LCOV report only as a CI artifact; do not co
 - Review direct and transitive packages before adding them.
 - Use exact lockfile resolution.
 - Run npm audit and fix high/critical findings.
+- Recheck audit after changing the lockfile.
 - Do not use packages with abandoned or unclear maintenance when a standard API is sufficient.
 - Avoid unpinned action versions in security-sensitive workflows when a reviewed SHA pin is available.
 

@@ -1,21 +1,19 @@
 # DEMAIN
 
-DEMAIN is one subject project inside the Nuit de l'Info workspace. It is not the root application.
+DEMAIN is an optional subject project inside the Nuit de l'Info workspace.
 
-The original standalone prototype remains at https://github.com/Estcool9/DEMAIN and is deployed at https://nuit-info.est1.dev.
+The original prototype is preserved at https://github.com/Estcool9/DEMAIN. Its current public deployment is https://nuit-info.est1.dev.
 
-The module is intended to be moved into this folder with its own:
-- application entry point
-- styles
-- assets
-- tests
-- product notes
+The code has been moved into this repository under projects/demain/ so the main workspace can build and route to it independently.
 
-Do not change the root project registry or shared navigation while working on DEMAIN. Ask the maintainer to wire the module into the shared shell after the port is ready.
+## Experience
 
-The current prototype combines:
-- Build your future: a narrative decision simulator
-- Invent 2046: an invention idea lab
-- The 40 years that changed everything: a sourced historical timeline
+- Build your future: a narrative decision simulator.
+- Invent 2046: an invention idea lab.
+- The 40 years that changed everything: a sourced history timeline.
 
-The original DEMAIN repository is preserved as a reference until its code is fully ported here.
+## Folder ownership
+
+This project owns projects/demain/. Do not edit the main workspace shell or another challenge module from this folder.
+
+The visitor UI is in French. Project documentation is in English. External fonts have been removed from the module to avoid unnecessary third-party requests.
