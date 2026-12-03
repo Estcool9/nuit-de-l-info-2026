@@ -35,7 +35,7 @@ describe("DEMAIN experience", () => {
     fireEvent.click(screen.getByRole("button", { name: /Voir ma trajectoire/i }));
 
     expect(screen.getByRole("heading", { name: /Le futur que tu as choisi/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Recommencer", exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Recommencer$/ })).toBeTruthy();
   });
 
   it("filters historical archives and possible futures", () => {
