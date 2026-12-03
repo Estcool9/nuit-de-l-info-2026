@@ -32,5 +32,6 @@ describe("terminal representation", () => {
   it("handles an empty catalogue", () => {
     const output = formatTerminalPage([], []);
     expect(output).toContain("No projects are registered yet.");
+    expect(output).toContain("No challenges are registered yet.");
   });
 });

@@ -17,7 +17,7 @@ function wrapLine(value, width) {
 
     const next = line ? line + " " + word : word;
     if (next.length > width) {
-      lines.push(line);
+      if (line) lines.push(line);
       line = word;
     } else {
       line = next;
