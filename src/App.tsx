@@ -140,7 +140,6 @@ function NightInfoWorkspace() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ChallengeFilter>("all");
   const filtered = useMemo(() => filterChallenges(challenges, query, filter), [query, filter]);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="workspace-app">

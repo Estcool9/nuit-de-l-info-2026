@@ -14,18 +14,17 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["tests/**/*.test.{ts,tsx}", "projects/**/*.test.{ts,tsx}"],
+    include: ["tests/**/*.test.{ts,tsx}", "projects/**/*.test.{ts,tsx}", "tests/**/*.test.js"],
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov"],
       reportsDirectory: "./coverage",
       include: [
         "src/**/*.{ts,tsx}",
-        "projects/nuit-de-l-info/**/*.{ts,tsx}",
         "projects/demain/src/**/*.{ts,tsx}",
         "server/**/*.js"
       ],
-      exclude: ["**/*.test.{ts,tsx}", "**/*.d.ts"],
+      exclude: ["**/*.test.{ts,tsx,js}", "**/*.d.ts"],
     },
   },
 });

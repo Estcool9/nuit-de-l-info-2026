@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
 
 beforeEach(() => {
@@ -45,13 +45,12 @@ describe("DEMAIN experience", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /Faire émerger une invention/i }));
     expect(screen.getByText("AQUA / COMMUN")).toBeTruthy();
-    expect(screen.getByText(/Sélectionne un défi/i)).toBeNull();
+    expect(screen.queryByText(/Sélectionne un défi/i)).toBeNull();
   });
 
   it("allows the visitor to turn sound on and off", () => {
     render(<App />);
-    const sound = screen.getByRole("button", { name: /Activer les sons/i });
-    fireEvent.click(sound);
+    fireEvent.click(screen.getByRole("button", { name: /Activer les sons/i }));
     expect(screen.getByRole("button", { name: /Désactiver les sons/i })).toBeTruthy();
   });
 });
