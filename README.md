@@ -20,7 +20,7 @@ A public, multi-project workspace for the Nuit de l'Info 2026. The repository ho
 | DEMAIN | A cinematic future-building experience | Prototype |
 | New subjects | Separate project folders can be added without changing existing modules | Open |
 
-See the project registry in projects/registry.json.
+See the project registry in projects/registry.json and the [deployment guide](docs/DEPLOYMENT.md).
 
 ## Start here
 
