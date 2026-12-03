@@ -31,7 +31,7 @@ Do not lower thresholds to make a failing build green. Fix the issue or document
 SonarCloud is the scored source for the official Quality Gate, maintainability, security and coverage. Local tests are a guardrail, not a substitute for SonarCloud.
 
 The project CI is separate from the Toyota-generated workflow:
-- Project CI runs on pull requests.
+- Project CI runs on pull requests and pushes to main.
 - Toyota's generated workflow runs its official checks on main.
 - The Toyota workflow must remain byte-for-byte identical to the file returned by its registration bot.
 
