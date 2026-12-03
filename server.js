@@ -64,6 +64,21 @@ function inside(root, target) {
   return relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
 }
 
+async function serveHealth(res, root, loadJson) {
+  let ready = false;
+  try {
+    const [index, projects, catalogue] = await Promise.all([
+      fs.stat(path.join(root, "index.html")),
+      loadJson("projects/registry.json"),
+      loadJson("projects/nuit-de-l-info/challenges/catalog.json"),
+    ]);
+    ready = index.isFile() && Array.isArray(projects) && Array.isArray(catalogue?.challenges);
+  } catch {
+    // A missing build or unavailable registry must stop the release.
+  }
+  send(res, ready ? 200 : 503, json, JSON.stringify(healthPayload(undefined, ready)));
+}
+
 async function serveRegistry(res, pathname, loadJson) {
   try {
     const file = pathname.endsWith("/projects")
@@ -140,7 +155,7 @@ export function createRequestHandler(root = defaultRoot, loadJson = readJson) {
     }
 
     if (pathname === "/health") {
-      send(res, 200, json, JSON.stringify(healthPayload()));
+      await serveHealth(res, root, loadJson);
     } else if (pathname === "/api/v1/projects" || pathname === "/api/v1/challenges") {
       await serveRegistry(res, pathname, loadJson);
     } else if (pathname === "/terminal" || (pathname === "/" && String(req.headers["user-agent"] || "").toLowerCase().includes("curl"))) {

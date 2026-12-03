@@ -7,15 +7,15 @@ Observed on 3 December 2026 UTC. This document distinguishes the repository's in
 - The target repository is public: Estcool9/nuit-de-l-info-2026.
 - Main requires pull requests, Project CI and SonarCloud Code Analysis; forced updates and deletion are prohibited.
 - GitHub's SonarCloud PR decoration has returned successful checks. The public dashboard key observed in those checks is `Estcool9_nuit-de-l-info-2026`.
-- The exact SonarCloud **organization key** has not been independently verified. Do not infer it from the project key.
-- The latest inspected organizer leaderboard does not list this exact repository. An organizer-team code search returned no matching record. This is not conclusive proof of non-registration.
+- The owner confirmed team `esione` and SonarCloud organization `estcool9`; the organizer's team record independently matches both values.
+- The existing [registration issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) is marked registered, but both the issue and the organizer's team record bind the identity to the organizer's own repository, not this project. A [correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is pending. Do not use the incorrectly bound caller.
 - The personalized `.github/workflows/appeler-tps-challenge.yml` is absent from the inspected main branch. No official scan or score can be claimed.
 
 ## Owner actions and registration
 
-1. Confirm the exact registered Nuit de l'Info team name and whether the organizer accepted the GitHub registration for this exact repository.
-2. Obtain the actual organization key from https://sonarcloud.io/account/organizations. The project key and organization key are different identifiers.
-3. If an organizer registration already exists, provide its issue URL. Otherwise use https://github.com/Haingue/nuitdelinfo2026/issues/new?template=inscription.yml if the organizer still accepts entries. The event page says registration is closed; do not bypass that restriction or claim eligibility. Ask the organizer whether a late or existing-team registration can be validated.
+1. Team and organization are confirmed: `esione` and `estcool9`.
+2. Obtain organizer approval and a regenerated team record that references this exact repository. The correction request is already open on issue #78; do not create duplicate registrations or bypass the closing deadline.
+3. Verify that the corrected team record and caller match before installing the caller.
 4. Keep the team's official token in the GitHub Actions secret `SONAR_TOKEN` only. Never share its value.
 5. Copy the bot's generated caller verbatim into `.github/workflows/appeler-tps-challenge.yml` via a pull request. Never guess or reconstruct an identity fingerprint, use another team's record, or edit the generated workflow.
 6. Verify that the exact caller runs on main and that official conformity, tests, coverage, dependency scan and SonarCloud results are accepted. Check the organizer's leaderboard after publication.

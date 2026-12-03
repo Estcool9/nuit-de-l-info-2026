@@ -10,6 +10,14 @@ describe("production health payload", () => {
     });
   });
 
+  it("reports an unavailable application without exposing diagnostics", () => {
+    expect(healthPayload(undefined, false)).toEqual({
+      status: "unavailable",
+      app: "Nuit de l'Info 2026",
+      version: "0.1.0",
+    });
+  });
+
   it("accepts a version supplied by the release pipeline", () => {
     expect(healthPayload("1.2.3").version).toBe("1.2.3");
   });
