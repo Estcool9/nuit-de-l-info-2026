@@ -20,10 +20,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           package-manager-cache: false
@@ -38,6 +40,9 @@ jobs:
       - name: Test with coverage
         run: npm test -- --coverage
 
+      - name: Verify coverage artifacts
+        run: test -s coverage/lcov.info && test -s coverage/coverage-summary.json
+
       - name: Publish coverage summary
         if: always()
         run: |
@@ -48,16 +53,21 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Dependency audit
-        run: npm audit --audit-level=high
+      - name: Generate software bill of materials
+        run: npm sbom --sbom-format cyclonedx > coverage/sbom.cdx.json
 
-      - name: Upload coverage report
+      - name: Dependency audit
+        run: npm audit --audit-level=high --json > coverage/dependency-audit.json
+
+      - name: Upload quality evidence
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: coverage-${{ github.run_id }}
+          name: quality-evidence-${{ github.run_id }}
           path: |
             coverage/lcov.info
             coverage/coverage-summary.json
+            coverage/sbom.cdx.json
+            coverage/dependency-audit.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30
