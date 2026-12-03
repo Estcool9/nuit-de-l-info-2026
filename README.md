@@ -32,7 +32,7 @@ See the project registry in projects/registry.json.
 
 ## Development
 
-Requirements: Node.js 22+ and npm.
+Requirements: Node.js 24 and npm.
 
 ~~~bash
 npm ci
