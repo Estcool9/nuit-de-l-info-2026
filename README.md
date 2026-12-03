@@ -53,6 +53,7 @@ Ouvrir l'adresse affichée dans le terminal (par défaut http://localhost:5173).
 npm run lint
 npm test -- --coverage
 npm run build
+npm run test:smoke
 npm audit --audit-level=high
 ```
 
@@ -105,7 +106,7 @@ Ne jamais modifier le fichier d'appel personnalisé de Toyota une fois fourni pa
 - [Architecture](docs/ARCHITECTURE.md)
 - [Sécurité](docs/SECURITY.md)
 
-La CI contrôle l'installation, le lint, les tests, la couverture, la compilation et les dépendances. CodeQL apporte une analyse de sécurité complémentaire. Les rapports LCOV, de couverture JSON, d'audit et SBOM sont conservés dans les artefacts CI.
+La CI contrôle l'installation, le lint, les tests, la couverture, la compilation, les réponses HTTP du build de production et les dépendances. Les tests de composants vérifient également la publication, sa révocation et la réinitialisation au clavier. CodeQL apporte une analyse de sécurité complémentaire. Les rapports LCOV, de couverture JSON, d'audit et SBOM sont conservés dans les artefacts CI.
 
 ## Inscription au défi Toyota
 

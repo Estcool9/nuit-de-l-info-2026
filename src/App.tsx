@@ -40,7 +40,7 @@ function QualityGate({ passport, dispatch }: Readonly<{
   return (
     <div className="gate">
       <p className="kicker">ANDON · ÉTAT DE LA LIGNE</p>
-      <p role="status" className={gate.ready ? "ready" : "blocked"}>{message}</p>
+      <p id="gate-status" role="status" className={gate.ready ? "ready" : "blocked"}>{message}</p>
       <label htmlFor="gate-progress">Contrôles validés : {completed}/{stations.length}</label>
       <progress id="gate-progress" value={completed} max={stations.length} />
       <h3>Contrôles avant publication</h3>
@@ -55,8 +55,9 @@ function QualityGate({ passport, dispatch }: Readonly<{
         ))}
       </fieldset>
       <div className="actions">
-        <button type="button" disabled={!gate.ready || passport.published}
-          onClick={() => dispatch({ type: "publish" })}>Publier la fiche (simulation)</button>
+        <button type="button" disabled={!gate.ready} aria-disabled={passport.published || undefined}
+          aria-describedby="gate-status"
+          onClick={() => { if (!passport.published) dispatch({ type: "publish" }); }}>Publier la fiche (simulation)</button>
         <button type="button" className="secondary"
           onClick={() => dispatch({ type: "reset" })}>Réinitialiser</button>
       </div>

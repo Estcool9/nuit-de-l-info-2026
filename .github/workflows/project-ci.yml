@@ -54,7 +54,7 @@ jobs:
         run: npm run build
 
       - name: Smoke-test the production build
-        run: node --test tests/production.smoke.js
+        run: npm run test:smoke
 
       - name: Generate software bill of materials
         run: npm sbom --sbom-format cyclonedx > coverage/sbom.cdx.json
