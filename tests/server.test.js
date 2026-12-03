@@ -143,16 +143,56 @@ describe("production HTTP factory", () => {
     } finally { await close(broken); }
   });
 
-  it("fails closed when the terminal registry has an invalid shape", async () => {
-    const broken = createServer(root, async () => ({}));
-    const address = await start(broken);
-    try {
-      const health = await fetch(address + "/health");
-      expect(health.status).toBe(503);
-      expect((await health.json()).status).toBe("unavailable");
-      const response = await fetch(address + "/terminal");
-      expect(response.status).toBe(503);
-      await response.text();
-    } finally { await close(broken); }
+  describe.each(["projects", "challenges"])("%s registry contract", kind => {
+    const healthy = { projects: [], challenges: { challenges: [] } };
+
+    it("accepts an empty registry without changing the response shape", async () => {
+      const instance = createServer(root, async file =>
+        healthy[file === "projects/registry.json" ? "projects" : "challenges"]);
+      const address = await start(instance);
+      try {
+        const api = await fetch(address + "/api/v1/" + kind);
+        expect(api.status).toBe(200);
+        expect(await api.json()).toEqual(healthy[kind]);
+        const health = await fetch(address + "/health");
+        expect(health.status).toBe(200);
+        expect((await health.json()).status).toBe("ok");
+      } finally { await close(instance); }
+    });
+
+    it.each([
+      ["unavailable file", () => { throw new Error("ENOENT: private-diagnostic"); }],
+      ["malformed JSON", () => JSON.parse('{"private-diagnostic":')],
+      ["null data", () => null],
+      ["missing data", () => undefined],
+      ["wrong container", () => ({ diagnostic: "private-diagnostic" })],
+      ["non-array entries", () => ({ challenges: { diagnostic: "private-diagnostic" } })],
+    ])("fails closed for %s without disclosing diagnostics", async (_name, invalid) => {
+      const instance = createServer(root, async file => {
+        const requested = file === "projects/registry.json" ? "projects" : "challenges";
+        return requested === kind ? invalid() : healthy[requested];
+      });
+      const address = await start(instance);
+      try {
+        const api = await fetch(address + "/api/v1/" + kind);
+        expect(api.status).toBe(503);
+        expect(await api.json()).toEqual({ error: "registry_unavailable" });
+
+        const health = await fetch(address + "/health");
+        expect(health.status).toBe(503);
+        expect(await health.json()).toEqual({
+          status: "unavailable", app: "Nuit de l'Info 2026", version: "0.1.0",
+        });
+
+        const terminal = await fetch(address + "/terminal");
+        expect(terminal.status).toBe(503);
+        expect(await terminal.text()).toBe("Project data is temporarily unavailable.\n");
+
+        const other = kind === "projects" ? "challenges" : "projects";
+        const unaffected = await fetch(address + "/api/v1/" + other);
+        expect(unaffected.status).toBe(200);
+        expect(await unaffected.json()).toEqual(healthy[other]);
+      } finally { await close(instance); }
+    });
   });
 });

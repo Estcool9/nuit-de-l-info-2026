@@ -39,6 +39,16 @@ async function readJson(relativePath) {
   return JSON.parse(await fs.readFile(path.join(projectRoot, relativePath), "utf8"));
 }
 
+async function readRegistry(kind, loadJson) {
+  const file = kind === "projects"
+    ? "projects/registry.json"
+    : "projects/nuit-de-l-info/challenges/catalog.json";
+  const data = await loadJson(file);
+  const entries = kind === "projects" ? data : data?.challenges;
+  if (!Array.isArray(entries)) throw new Error("Invalid registry");
+  return data;
+}
+
 function send(res, status, contentType, body, extraHeaders = {}) {
   res.writeHead(status, {
     ...securityHeaders,
@@ -67,12 +77,12 @@ function inside(root, target) {
 async function serveHealth(res, root, loadJson) {
   let ready = false;
   try {
-    const [index, projects, catalogue] = await Promise.all([
+    const [index] = await Promise.all([
       fs.stat(path.join(root, "index.html")),
-      loadJson("projects/registry.json"),
-      loadJson("projects/nuit-de-l-info/challenges/catalog.json"),
+      readRegistry("projects", loadJson),
+      readRegistry("challenges", loadJson),
     ]);
-    ready = index.isFile() && Array.isArray(projects) && Array.isArray(catalogue?.challenges);
+    ready = index.isFile();
   } catch {
     // A missing build or unavailable registry must stop the release.
   }
@@ -81,10 +91,8 @@ async function serveHealth(res, root, loadJson) {
 
 async function serveRegistry(res, pathname, loadJson) {
   try {
-    const file = pathname.endsWith("/projects")
-      ? "projects/registry.json"
-      : "projects/nuit-de-l-info/challenges/catalog.json";
-    const data = await loadJson(file);
+    const kind = pathname.endsWith("/projects") ? "projects" : "challenges";
+    const data = await readRegistry(kind, loadJson);
     send(res, 200, json, JSON.stringify(data));
   } catch {
     send(res, 503, json, JSON.stringify({ error: "registry_unavailable" }));
@@ -94,12 +102,9 @@ async function serveRegistry(res, pathname, loadJson) {
 async function serveTerminal(res, loadJson) {
   try {
     const [projects, catalogue] = await Promise.all([
-      loadJson("projects/registry.json"),
-      loadJson("projects/nuit-de-l-info/challenges/catalog.json"),
+      readRegistry("projects", loadJson),
+      readRegistry("challenges", loadJson),
     ]);
-    if (!Array.isArray(projects) || !Array.isArray(catalogue?.challenges)) {
-      throw new Error("Invalid registry");
-    }
     send(res, 200, text, formatTerminalPage(projects, catalogue.challenges), { vary: "User-Agent" });
   } catch {
     send(res, 503, text, "Project data is temporarily unavailable.\n", { vary: "User-Agent" });

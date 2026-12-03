@@ -63,18 +63,29 @@ The published brief requires:
 
 ## Registration
 
-1. Create a SonarCloud account using GitHub.
-2. Import this public repository into SonarCloud.
-3. Record the exact SonarCloud organization key shown in the URL.
-4. Generate a SonarCloud access token.
-5. Open the Toyota registration issue: https://github.com/Haingue/nuitdelinfo2026/issues/new?template=inscription.yml
-6. Enter the team name, this repository URL and the SonarCloud organization key.
-7. Wait for the registration bot to reply with the personalized caller workflow.
-8. Add the returned block as .github/workflows/appeler-tps-challenge.yml, exactly as supplied.
-9. Add the repository secret SONAR_TOKEN.
-10. Push to main and verify the first official scan.
+The owner confirmed the following identity:
 
-The exact team name and SonarCloud organization key remain unverified. Do not guess them or create a fake identity hash. See [SONAR-HANDOFF.md](SONAR-HANDOFF.md) for the current registration status and CI transition.
+| Field | Value |
+|---|---|
+| Exact team name | `esione` |
+| Team repository | `Estcool9/nuit-de-l-info-2026` |
+| SonarCloud organization key | `estcool9` |
+| Existing registration | [Toyota issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
+
+The existing registration and [organizer team record](https://github.com/Haingue/nuitdelinfo2026/blob/main/teams/esione.yml) incorrectly reference `Haingue/nuitdelinfo2026`. The [correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is pending. The organizer must approve the correction and regenerate the identity and personalized caller for this repository. Do not create a duplicate registration or reuse the incorrectly bound caller.
+
+The official `.github/workflows/appeler-tps-challenge.yml` is **not installed**. Until the corrected caller is accepted and an official scan succeeds for this repository, neither official eligibility nor a Toyota score is verified. Any leaderboard entry associated with the organizer's repository is not evidence about this application.
+
+After the organizer supplies the corrected record:
+
+1. Check that the team, repository and organization match the table above.
+2. Verify that the team's SonarCloud token is stored only as the GitHub Actions secret `SONAR_TOKEN`.
+3. Complete the coordinated PR analysis transition described in [SONAR-HANDOFF.md](SONAR-HANDOFF.md), preserving main's required SonarCloud check.
+4. Add the returned caller as `.github/workflows/appeler-tps-challenge.yml`, exactly as supplied, through a protected pull request.
+5. After merging, inspect the official run on main: conformity, tests, coverage import, dependency audit and the actual SonarCloud Quality Gate.
+6. Confirm that the published leaderboard record refers to this repository before reporting a score.
+
+Never guess or reconstruct an identity hash, expose a token, or disable a required check to complete registration.
 
 ## Critical workflow rule
 
@@ -85,13 +96,16 @@ The Toyota registration bot generates a team-specific workflow file. The reusabl
 - extracts and compares the generated caller block;
 - checks that the repository is public;
 - runs tests and generates coverage;
-- scans with SonarCloud and enforces the Quality Gate;
+- submits a SonarCloud analysis and records the Quality Gate result;
 - audits dependencies;
 - exports commit history for Heijunka.
 
 **Never edit, reformat, rename or add triggers to the generated caller workflow.** The conformance script hashes the normalized content and rejects a mismatch.
 
+The organizer's scanner can finish successfully even when the Quality Gate is red. A successful process exit or workflow job is not proof of a green gate. Inspect the actual SonarCloud gate result and official scoring evidence for the relevant main revision.
+
 The current public README and reusable workflow were reviewed. The caller template shown by the registration bot contains only:
+
 - push to main
 - workflow_dispatch
 
@@ -100,23 +114,28 @@ The challenge prose also says main must be protected so a red Quality Gate block
 ## Node.js requirements
 
 The Toyota Quality Factory Node runner:
+
 - runs npm ci;
 - detects Vitest;
 - uses @vitest/coverage-v8 or @vitest/coverage-istanbul when installed;
 - runs Vitest with LCOV output.
 
 Therefore:
+
 - commit package-lock.json;
 - use Vitest;
 - install the matching coverage provider at the exact same version;
 - keep a test script that accepts the runner's --coverage arguments;
 - do not hide files with Sonar exclusions.
 
+Vitest's LCOV coverage and SonarCloud's measured coverage are separate evidence. The [PR #19 SonarCloud result](https://github.com/Estcool9/nuit-de-l-info-2026/pull/19#issuecomment-7394024530) passed its gate but reported **0.0% coverage on new code**; this is not an overall coverage value. Automatic analysis does not import the CI LCOV report. A coverage-aware CI analysis and a verified official main scan are still required before claiming Toyota coverage points.
+
 ## Commit strategy
 
 The brief requires at least 20 commits during the night and awards Heijunka points for regular distribution. Do not create empty commits or change formatting only to inflate the count.
 
 Use small, meaningful steps:
+
 - one tested module or improvement per commit;
 - keep commits spread across the event;
 - record the first Sonar baseline early;

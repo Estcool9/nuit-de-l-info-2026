@@ -1,10 +1,51 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../src/App";
 
 afterEach(cleanup);
 
 describe("Toyota factory", () => {
+  it("supports publication, revocation and reset using the keyboard", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const source = screen.getByRole("checkbox", { name: /Source ou statut fictif vérifié/ });
+    const accuracy = screen.getByRole("checkbox", { name: /Date et nature de l'événement vérifiées/ });
+    const clarity = screen.getByRole("checkbox", { name: /Explication accessible au public/ });
+    const publish = screen.getByRole("button", { name: "Publier la fiche (simulation)" }) as HTMLButtonElement;
+
+    expect(publish.disabled).toBe(true);
+    for (let step = 0; step < 20 && document.activeElement !== source; step += 1) {
+      await user.tab();
+    }
+    for (const control of [source, accuracy, clarity]) {
+      expect(document.activeElement).toBe(control);
+      await user.keyboard(" ");
+      await user.tab();
+    }
+    expect(document.activeElement).toBe(publish);
+    expect(publish.disabled).toBe(false);
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("status").textContent).toContain("Fiche publiée");
+
+    expect(document.activeElement).toBe(publish);
+    expect(publish.getAttribute("aria-disabled")).toBe("true");
+    await user.keyboard("{Enter}");
+    expect(screen.getByText(/1 \/ 5 fiches publiées/)).toBeTruthy();
+
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(clarity);
+    await user.keyboard(" ");
+    expect(publish.disabled).toBe(true);
+    expect(screen.getByText(/0 \/ 5 fiches publiées/)).toBeTruthy();
+
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Réinitialiser" }));
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("status").textContent).toContain("3 contrôle");
+    expect(screen.getAllByRole("checkbox").every(control => !(control as HTMLInputElement).checked)).toBe(true);
+  });
+
   it("stops publication until all checks pass and revokes a changed passport", () => {
     render(<App />);
     expect(screen.getByRole("heading", { name: "La qualité se construit." })).toBeTruthy();
