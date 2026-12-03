@@ -16,7 +16,7 @@ All checks must pass before a pull request is ready.
 
 | Measure | Minimum | Target |
 |---|---:|---:|
-| Test line coverage | 60% | 80%+ |
+| Test line coverage | 80% (Project CI) | 80%+ |
 | Critical dependency vulnerabilities | 0 | 0 |
 | High dependency vulnerabilities | 0 | 0 |
 | TypeScript strict errors | 0 | 0 |
@@ -24,7 +24,7 @@ All checks must pass before a pull request is ready.
 | Production build | pass | pass |
 | Open accessibility blockers | 0 | 0 |
 
-Do not lower thresholds to make a failing build green. Fix the issue or document a justified exception in a pull request.
+The local Vitest gate enforces 80% line coverage across the application and server. The JSON summary and LCOV reports are uploaded for review. Do not lower thresholds to make a failing build green. Fix the issue or document a justified exception in a pull request.
 
 ## Toyota TPS scoring
 

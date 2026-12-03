@@ -10,7 +10,8 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx,js}", "src/**/*.test.{ts,tsx}", "projects/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
-      reporter: ["text", "lcov"],
+      reporter: ["text", "lcov", "json-summary"],
+      thresholds: { lines: 80 },
       reportsDirectory: "./coverage",
       include: ["src/**/*.{ts,tsx}", "projects/**/*.{ts,tsx,js}", "server.js", "server/**/*.js"],
       exclude: ["**/*.test.{ts,tsx,js}", "**/*.d.ts"],
