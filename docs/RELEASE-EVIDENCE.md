@@ -47,3 +47,7 @@ Verified rules on main:
 - GitHub reported Dependabot alerts disabled; the owner must enable alerts in repository Security settings. The committed update configuration alone does not enable them.
 - No final official score, main Sonar ratings or deployment verification is asserted.
 - Verify the live demo with keyboard and mobile viewport before submitting.
+
+## Jidoka incident — PR #16
+
+The proposed inactive PR scanner received a real [SonarCloud red gate](https://github.com/Estcool9/nuit-de-l-info-2026/pull/16#issuecomment-7393743167): Security Rating C on new code, required A. The exact underlying issue was not available via the connected tools. The branch was kept out of main and the unverified scanner was withdrawn. The documentation retains the migration plan without executable secret-handling code. Required checks remain unchanged. This is a local PR incident; it is not evidence of an official Toyota recovery or bonus.

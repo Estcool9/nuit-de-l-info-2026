@@ -4,7 +4,7 @@
 
 Keep pull-request CI read-only. Actions are pinned to reviewed immutable SHAs; checkout credentials are not persisted. Do not use pull_request_target to build or scan untrusted code or allow an untrusted workflow to read secrets.
 
-The organizer's generated caller is checked by hash and must be preserved exactly. Store its team token only as the Actions secret SONAR_TOKEN. The optional PR CI scanner uses a separate SONAR_PR_TOKEN, runs only for trusted same-repository branches, and separates the token-free coverage job from the scanner. See SONAR-HANDOFF.md for the activation sequence. Never expose token values.
+The organizer's generated caller is checked by hash and must be preserved exactly. Store its team token only as the Actions secret SONAR_TOKEN. The proposed PR CI scanner must use a separate SONAR_PR_TOKEN, run only for trusted same-repository branches, and separate the token-free coverage job from the scanner. The unverified initial implementation was withdrawn after a red PR gate. See SONAR-HANDOFF.md for the remaining prerequisites. Never expose token values.
 
 CodeQL performs JavaScript/TypeScript static analysis. Project CI checks npm audit and exports a CycloneDX SBOM and audit JSON. Dependabot update configuration is present; alert activation is an owner-side repository setting.
 

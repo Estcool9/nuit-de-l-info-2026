@@ -30,19 +30,19 @@ Sources:
 
 Do not disable automatic analysis prematurely: main already requires SonarCloud Code Analysis on every PR, and the organizer caller runs only on main pushes and manual dispatch.
 
-A separate PR-only workflow (`.github/workflows/sonar-pr.yml`) is prepared for this transition. It is intentionally inactive until the owner sets `SONAR_CI_ENABLED=true`. No official scanner or source-exclusion settings are changed by this workflow.
+A separate PR-only CI scanner is the intended transition. An initial inactive workflow proposal on PR #16 received a Security Rating C on new code; the exact issue detail was not accessible from the connected tools. The unverified workflow has been withdrawn rather than weakening the gate. The design below must be implemented and independently reviewed before switching analysis mode.
 
 ### Coordinated transition
 
-1. Add repository Actions variable `SONAR_ORGANIZATION` with the exact organization key.
+1. Confirm the organization key; implement and review a PR-only scanner on trusted same-repository branches, with immutable action pins and minimal permissions.
 2. Add a dedicated project-analysis token as Actions secret `SONAR_PR_TOKEN`. Use a separate token from the official main scanner. Do not paste either token into a PR or issue.
-3. Configure the repository variable `SONAR_CI_ENABLED` to `true`.
+3. Configure the approved workflow to run only on trusted repository branches. Do not activate it until its security review is complete.
 4. In the SonarCloud project, switch Administration > Analysis Method > Automatic Analysis to OFF.
 5. Run the new PR workflow on a trusted same-repository branch. The coverage job has no Sonar secret; the scanner job uses only the dedicated token and imports its LCOV artifact.
 6. Confirm the real `SonarCloud Code Analysis` status and the scanner job are successful and that a real red gate blocks merging. Do not bypass main protection or manufacture a red gate.
 7. Merge the exact official caller and verify the official main scan. Do not enable a second competing main scanner.
 
-Fork PRs never receive the analysis token. A maintainer can review a fork contribution and put it on a trusted repository branch for the protected check. The separate PR scanner has not yet been executed because the required credentials and settings have not been independently verified.
+Fork PRs never receive the analysis token. A maintainer can review a fork contribution and put it on a trusted repository branch for the protected check. The separate PR scanner is not installed. Its credentials, security review and actual execution remain prerequisites.
 
 ## Troubleshooting
 

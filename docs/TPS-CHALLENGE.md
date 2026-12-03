@@ -95,7 +95,7 @@ The current public README and reusable workflow were reviewed. The caller templa
 - push to main
 - workflow_dispatch
 
-The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. The repository now requires Project CI and the SonarCloud Code Analysis PR check. The optional PR-only CI scanner is documented in [SONAR-HANDOFF.md](SONAR-HANDOFF.md); it must not replace or alter the organizer's main caller.
+The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. The repository now requires Project CI and the SonarCloud Code Analysis PR check. The proposed PR-only CI scanner transition is documented in [SONAR-HANDOFF.md](SONAR-HANDOFF.md); it must not replace or alter the organizer's main caller.
 
 ## Node.js requirements
 
