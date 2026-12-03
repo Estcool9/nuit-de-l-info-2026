@@ -1,6 +1,1 @@
-# The repository maintainer reviews shared platform and integration changes.
-/src/ @Estcool9
-/packages/ @Estcool9
-/.github/workflows/ @Estcool9
-/projects/registry.json @Estcool9
-/projects/nuit-de-l-info/challenges/catalog.json @Estcool9
+* @Estcool9

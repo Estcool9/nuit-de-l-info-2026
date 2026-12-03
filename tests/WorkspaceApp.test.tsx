@@ -1,48 +1,33 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import App from "../src/App";
 
-beforeEach(() => {
-  window.history.replaceState({}, "", "/");
-});
+afterEach(cleanup);
 
-afterEach(() => {
-  cleanup();
-  window.history.replaceState({}, "", "/");
-});
-
-describe("workspace routes", () => {
-  it("renders the project index", () => {
+describe("Toyota factory", () => {
+  it("stops publication until all checks pass and resets on changes", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: /One workspace/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Nuit de l'Info 2026/i })).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: /DEMAIN/i }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "La qualité se construit." })).toBeTruthy();
+    const publish = screen.getByRole("button", { name: "Publier la fiche (simulation)" }) as HTMLButtonElement;
+    expect(publish.disabled).toBe(true);
+    const checks = screen.getAllByRole("checkbox");
+    checks.forEach(check => fireEvent.click(check));
+    expect(publish.disabled).toBe(false);
+    fireEvent.click(publish);
+    expect(screen.getByRole("status").textContent).toContain("Fiche publiée");
+    fireEvent.click(checks[0]);
+    expect(publish.disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Réinitialiser" }));
+    expect(screen.getByRole("status").textContent).toContain("3 contrôle");
   });
-
-  it("renders the event challenge catalogue and filters it", () => {
-    window.history.replaceState({}, "", "/projects/nuit-de-l-info");
+  it("resets the gate when selecting a different exhibit and identifies fiction", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: /Challenge catalogue/i })).toBeTruthy();
-    expect(screen.getByText("IA qu'à demander 🙋")).toBeTruthy();
-
-    fireEvent.change(screen.getByRole("textbox", { name: /Rechercher les défis/i }), {
-      target: { value: "Toyota" },
-    });
-
-    expect(screen.getByText("Développez façon TPS")).toBeTruthy();
-    expect(screen.queryByText("Cyber Escape Challenge")).toBeNull();
-  });
-
-  it("shows a detail page for a known challenge", () => {
-    window.history.replaceState({}, "", "/projects/nuit-de-l-info/challenges/cyberg-mcp");
-    render(<App />);
-    expect(screen.getByRole("heading", { name: "IA qu'à demander 🙋" })).toBeTruthy();
-    expect(screen.getByText(/Add an MCP server/i)).toBeTruthy();
-  });
-
-  it("falls back to the catalogue for an unknown challenge", () => {
-    window.history.replaceState({}, "", "/projects/nuit-de-l-info/challenges/unknown");
-    render(<App />);
-    expect(screen.getByRole("heading", { name: /Challenge catalogue/i })).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("checkbox")[0]);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "future" } });
+    expect(screen.getByText(/Scénario fictif/)).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("3 contrôle");
+    expect(screen.queryByRole("link", { name: "Consulter la source officielle" })).toBeNull();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "webb" } });
+    expect(screen.getByRole("link", { name: "Consulter la source officielle" }).getAttribute("href")).toContain("nasa.gov");
   });
 });
