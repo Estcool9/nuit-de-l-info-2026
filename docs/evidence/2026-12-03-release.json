@@ -1,0 +1,136 @@
+{
+  "verified_at": "2026-12-03T22:43:52.809Z",
+  "origin": "https://nuit-info.est1.dev",
+  "commit": "b25fa4be1c4b096185066722b0751718323a721c",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-Ba-vPGYO.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CZv7fpQB.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/challenges",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/terminal",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/unknown",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/assets/missing-release.js",
+      "status": 404
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "status": 200
+    }
+  ],
+  "fingerprints": [
+    {
+      "path": "/assets/index-Ba-vPGYO.css",
+      "bytes": 2774,
+      "sha256": "e2e6c569beb2bb953f6465bdac90e5026e0c1dae022b742ccf95a8e525d941e4"
+    },
+    {
+      "path": "/assets/index-CZv7fpQB.js",
+      "bytes": 201748,
+      "sha256": "874e99e8518b45359e25bfa96a70cb0d25646449880a86c2ec2d4f497cf4ad38"
+    }
+  ],
+  "quality": {
+    "vitest_tests_passed": 46,
+    "production_smoke_tests_passed": 1,
+    "coverage": {
+      "lines": {
+        "total": 189,
+        "covered": 180,
+        "skipped": 0,
+        "pct": 95.23
+      },
+      "statements": {
+        "total": 214,
+        "covered": 198,
+        "skipped": 0,
+        "pct": 92.52
+      },
+      "functions": {
+        "total": 58,
+        "covered": 52,
+        "skipped": 0,
+        "pct": 89.65
+      },
+      "branches": {
+        "total": 146,
+        "covered": 133,
+        "skipped": 0,
+        "pct": 91.09
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "npm_audit_vulnerabilities": 0,
+    "main_ci": "https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47219629989",
+    "main_codeql": "https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47219630138",
+    "artifact": "https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47219629989/artifacts/15782145067"
+  },
+  "browser_validation": {
+    "environment": "Desktop Chromium, production HTTPS site",
+    "viewport_width_css_pixels": 1363,
+    "checks_passed": [
+      "Production JavaScript mounted the application",
+      "Publication disabled before all three checks",
+      "Keyboard publication retained button focus",
+      "Repeated activation did not publish twice",
+      "Fiction was explicitly labelled with no historical source link",
+      "Switching exhibits preserved independent passport state",
+      "Removing a check revoked publication",
+      "Keyboard reset cleared all checks",
+      "No horizontal document overflow at the observed desktop width"
+    ],
+    "limits": [
+      "No mobile-device test recorded",
+      "No full assistive-technology audit claimed"
+    ]
+  },
+  "deployment": {
+    "status": "finished",
+    "application_status": "running:healthy",
+    "github_webhook_finished_at": "2026-12-03T22:40:54Z",
+    "recovery_deployment_finished_at": "2026-12-03T22:41:01Z",
+    "incident_record": "https://github.com/Estcool9/nuit-de-l-info-2026/issues/20#issuecomment-7394627908"
+  },
+  "official_toyota_scoring": "Unverified; registration correction and coverage-aware SonarCloud analysis remain pending in issue #17."
+}

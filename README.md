@@ -5,6 +5,8 @@
 
 **Équipe ESIONE · Nuit de l'Info 2026 · Défi Toyota Motor Manufacturing France — Développez façon TPS**
 
+**[Ouvrir la démonstration](https://nuit-info.est1.dev/)** · [Santé du service](https://nuit-info.est1.dev/health) · [Preuves de livraison](docs/RELEASE-EVIDENCE.md)
+
 Notre projet est une usine logicielle indépendante inspirée du Toyota Production System. Nous appliquons ses principes à la conception, aux tests, à la sécurité et à la livraison d'un logiciel : la qualité doit être construite à chaque étape, et non contrôlée uniquement à la fin.
 
 ## Le projet : Andon Quality Passport
