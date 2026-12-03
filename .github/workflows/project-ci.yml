@@ -3,8 +3,6 @@ name: Project CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -26,6 +24,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+          package-manager-cache: false
           cache: npm
 
       - name: Install locked dependencies
