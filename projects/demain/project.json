@@ -1,9 +1,0 @@
-{
-  "id": "demain",
-  "name": "DEMAIN",
-  "summary": "A cinematic future-building experience: simulate decisions, invent solutions and explore human achievements from 2006 to 2046.",
-  "status": "prototype",
-  "route": "/projects/demain",
-  "entry": "projects/demain/src/App.tsx",
-  "owner": "unassigned"
-}
