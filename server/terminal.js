@@ -69,10 +69,10 @@ export function formatTerminalPage(projects, challenges, width = 80) {
   const safeWidth = Math.max(40, Math.min(80, Math.floor(width)));
   const lines = [
     ...wrapLine("NUIT DE L'INFO 2026", safeWidth),
-    ...wrapLine("PROJECT WORKSPACE", safeWidth),
+    ...wrapLine("TOYOTA TPS FACTORY", safeWidth),
     "=".repeat(24),
     "",
-    ...wrapLine("One workspace. Several independent projects.", safeWidth),
+    ...wrapLine("Quality built into every step.", safeWidth),
     "",
   ];
 
@@ -85,8 +85,8 @@ export function formatTerminalPage(projects, challenges, width = 80) {
     : ["No challenges are registered yet."];
 
   lines.push(...section("PROJECTS", projectRows, safeWidth));
-  lines.push(...section("PARTNER CHALLENGES", challengeRows, safeWidth));
-  lines.push(...wrapLine("MORE: https://www.nuitdelinfo.com/defis", safeWidth));
+  lines.push(...section("TOYOTA CHALLENGE", challengeRows, safeWidth));
+  lines.push(...wrapLine("MORE: https://github.com/Haingue/nuitdelinfo2026", safeWidth));
   lines.push(...wrapLine("SOURCE: https://github.com/Estcool9/nuit-de-l-info-2026", safeWidth));
 
   return lines.join("\n") + "\n";

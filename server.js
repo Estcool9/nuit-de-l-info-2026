@@ -6,7 +6,7 @@ import { formatTerminalPage } from "./server/terminal.js";
 import { healthPayload } from "./server/health.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "dist");
+const defaultRoot = path.resolve(__dirname, "dist");
 const port = Number(process.env.PORT || 3000);
 
 const mime = {
@@ -41,7 +41,12 @@ function send(res, status, contentType, body, extraHeaders = {}) {
   res.end(body);
 }
 
-async function handler(req, res) {
+export function createRequestHandler(root = defaultRoot) {
+  return async function handler(req, res) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    send(res, 405, "text/plain; charset=utf-8", "Method not allowed\n", { allow: "GET, HEAD" });
+    return;
+  }
   const url = new URL(req.url || "/", "http://localhost");
   const userAgent = String(req.headers["user-agent"] || "").toLowerCase();
 
@@ -57,11 +62,8 @@ async function handler(req, res) {
         : "projects/nuit-de-l-info/challenges/catalog.json";
       const data = await readJson(file);
       send(res, 200, "application/json; charset=utf-8", JSON.stringify(data));
-    } catch (error) {
-      send(res, 500, "application/json; charset=utf-8", JSON.stringify({
-        error: "registry_unavailable",
-        message: error instanceof Error ? error.message : "Unknown error",
-      }));
+    } catch {
+      send(res, 500, "application/json; charset=utf-8", JSON.stringify({ error: "registry_unavailable" }));
     }
     return;
   }
@@ -96,6 +98,11 @@ async function handler(req, res) {
     return;
   }
 
+  if (pathname.startsWith("/api/")) {
+    send(res, 404, "application/json; charset=utf-8", JSON.stringify({ error: "not_found" }));
+    return;
+  }
+
   let file = target;
   try {
     const stat = await fs.promises.stat(file);
@@ -114,7 +121,7 @@ async function handler(req, res) {
     const ext = path.extname(file);
     res.writeHead(200, {
       "content-type": mime[ext] || "application/octet-stream",
-      "cache-control": ext === ".html" ? "no-cache" : "public, max-age=31536000, immutable",
+      "cache-control": pathname.startsWith("/assets/") && ext !== ".html" ? "public, max-age=31536000, immutable" : "no-cache",
       "x-content-type-options": "nosniff",
       "referrer-policy": "strict-origin-when-cross-origin",
     });
@@ -122,18 +129,22 @@ async function handler(req, res) {
   } catch {
     send(res, 500, "text/plain; charset=utf-8", "Internal server error\n");
   }
+  };
 }
 
-const server = http.createServer((req, res) => {
-  void handler(req, res).catch(() => {
-    if (!res.headersSent) send(res, 500, "text/plain; charset=utf-8", "Internal server error\n");
-    else res.destroy();
+export function createServer(root = defaultRoot) {
+  const handler = createRequestHandler(root);
+  return http.createServer((req, res) => {
+    void handler(req, res).catch(() => {
+      if (!res.headersSent) send(res, 500, "text/plain; charset=utf-8", "Internal server error\n");
+      else res.destroy();
+    });
   });
-});
+}
 
-server.listen(port, "0.0.0.0", () => {
-  console.log(`Nuit de l'Info 2026 listening on 0.0.0.0:${port}`);
-});
-
-process.on("SIGTERM", () => server.close(() => process.exit(0)));
-process.on("SIGINT", () => server.close(() => process.exit(0)));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const server = createServer();
+  server.listen(port, "0.0.0.0", () => console.log(`Toyota TPS listening on port ${port}`));
+  process.on("SIGTERM", () => server.close(() => process.exit(0)));
+  process.on("SIGINT", () => server.close(() => process.exit(0)));
+}

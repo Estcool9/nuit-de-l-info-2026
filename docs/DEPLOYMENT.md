@@ -7,8 +7,6 @@
 - Repository: https://github.com/Estcool9/nuit-de-l-info-2026
 - Deployment branch: main
 
-DEMAIN is a separate optional subject project. Its legacy standalone site remains available at https://nuit-info-demo.est1.dev.
-
 ## Runtime
 
 - Node.js 24
@@ -20,7 +18,7 @@ DEMAIN is a separate optional subject project. Its legacy standalone site remain
 - Runtime port: 3000
 - Health check: GET /health
 
-The application is a single deployable web workspace. Project routes and challenge modules are included in the same build.
+The application is a single deployable Toyota TPS application.
 
 ## Automatic deployment
 
@@ -72,13 +70,6 @@ The current web application does not require an application database or runtime 
 
 The Toyota challenge has a separate owner-managed SonarCloud token. Store it only as the GitHub Actions secret SONAR_TOKEN after completing the official team registration. Never add it to source files, docs, screenshots or task prompts.
 
-## Verification record
+## Verification
 
-On 3 December 2026:
-- Project CI passed on main.
-- 21 tests passed; the verified line coverage run was about 79.9%.
-- TypeScript and Vite production build passed.
-- npm audit reported no high or critical vulnerability.
-- The GitHub App push hook triggered a Coolify deployment with is_webhook=true.
-- Public homepage, project routes, JSON APIs and health endpoint returned HTTP 200.
-- The terminal representation returned text/plain, with every line limited to 80 UTF-8 bytes.
+Check the exact release commit in GitHub Actions and SonarCloud. Do not reuse measurements from previous versions as current evidence.
