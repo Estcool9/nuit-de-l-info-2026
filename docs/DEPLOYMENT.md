@@ -27,19 +27,22 @@ The production application is connected to GitHub through the native Coolify Git
 The deployment flow is:
 
 1. A contributor opens a pull request.
-2. Project CI runs install, lint, tests with coverage, build and dependency audit.
-3. The maintainer reviews and merges the pull request.
-4. A push to main runs Project CI again.
-5. The Coolify GitHub App receives the push event and deploys the new main commit.
+2. Project CI runs install, lint, tests with coverage, build, the production HTTP smoke test and dependency audit. The required SonarCloud check must also pass.
+3. The maintainer reviews and merges the pull request after required checks succeed.
+4. A push to main starts Project CI again and delivers a webhook to the Coolify GitHub App.
+5. Coolify builds and deploys the new main commit. This deployment and the post-merge CI run are separate operations; inspect both results.
 6. Coolify checks /health before considering the application healthy.
 
-The Coolify application uses path filters for runtime files. Documentation-only changes do not need a new production build.
+A documentation-only change does not change the runtime assets. Keep the verified production revision recorded separately from the latest documentation commit.
+
+The native webhook path was verified for commit `b25fa4be1c4b096185066722b0751718323a721c`: its deployment finished successfully at 22:40:54 UTC on 3 December 2026. A separately requested recovery deployment of that same commit finished at 22:41:01 UTC.
 
 ## Contributor access
 
 Contributors and coding agents need the public GitHub repository only.
 
 They do not need:
+
 - Coolify access
 - SSH or server access
 - reverse-proxy access
@@ -72,12 +75,28 @@ The Toyota challenge has a separate owner-managed SonarCloud token. Store it onl
 
 ## Verification
 
-Project CI runs `node --test tests/production.smoke.js` after compiling the application. This exercises the actual generated HTML, JavaScript and stylesheet through the production HTTP server. The health endpoint returns HTTP 503 with status `unavailable` if the build or required registry is unavailable. Health is not a guarantee of the deployed commit identity: confirm that against the deployment history.
+Project CI runs `npm run test:smoke` after compiling the application. This exercises the actual generated HTML, JavaScript and stylesheet through the production HTTP server. The health endpoint returns HTTP 503 with status `unavailable` if the build or required registry is unavailable or invalid. Health is not a guarantee of the deployed commit identity: confirm that against the deployment history and generated asset fingerprints.
 
 Check the exact release commit in GitHub Actions and SonarCloud. Do not reuse measurements from previous versions as current evidence.
 
-### Deployment incident (3 December 2026 UTC)
+### Verified production release
 
-The production platform reported a healthy running instance from commit `4299bd73`. Subsequent deployments of commits `9d4cdac1` and `5de46ab9` failed. The latest inspected deployment completed the application build but failed during image export/import with `no space left on device`.
+Release commit: `b25fa4be1c4b096185066722b0751718323a721c`.
 
-The maintainer must investigate disk capacity, safely recover sufficient build storage, then deploy the current validated main commit and check the health endpoint and visitor workflow. Do not prune volumes or images blindly, and do not claim a new deployment until it succeeds. This infrastructure incident is distinct from the Toyota scoring pipeline.
+- [Main Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47219629989) and [main CodeQL](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47219630138) passed.
+- The application reported `running:healthy`, and public HTTPS was available at https://nuit-info.est1.dev/.
+- Ten live HTTP checks passed at `2026-12-03T22:43:52.809Z`: home and health, generated assets, both registry APIs, terminal delivery, HEAD behavior, and expected missing-resource responses.
+- Deployed JavaScript and CSS bytes matched the verified local production build. The [public verification JSON](evidence/2026-12-03-release.json) records endpoint responses and SHA-256 fingerprints.
+- A production browser check covered blocked publication, successful keyboard publication with focus retained, duplicate-activation prevention, independent exhibit state, fiction labeling, publication revocation and reset. The desktop viewport showed no horizontal overflow at 1363 pixels wide.
+
+See [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md) for measured coverage, CI artifacts and verification limits. These release checks do not establish Toyota challenge eligibility; the organizer registration correction and official scan remain separate prerequisites.
+
+### Deployment recovery (3 December 2026 UTC)
+
+Earlier, the production platform reported a healthy running instance from commit `4299bd73`. Subsequent deployments of commits `9d4cdac1`, `5de46ab9` and `43f34933` completed the application build but failed during image export/import with `no space left on device`.
+
+An owner-authorized Docker cleanup completed successfully at 22:28:01 UTC. Its historical execution report recorded disk usage falling from 100% to 62%; these are the values at cleanup time, not a current disk reading. Volume and network deletion remained disabled, and image-retention settings were preserved.
+
+During subsequent recovery, the previously configured application and proxy entry were absent. Their disappearance was observed, but its cause was not established. A dedicated application connected to the exact team repository and its public HTTPS route were restored. The successful deployments and live checks above establish the recovered service state.
+
+[Issue #20](https://github.com/Estcool9/nuit-de-l-info-2026/issues/20#issuecomment-7394627908) was closed after the exact commit, health, assets and visitor flow were verified. Do not infer the cause of the missing configuration or claim that cleanup alone restored the service. This infrastructure recovery is distinct from the Toyota scoring pipeline.
