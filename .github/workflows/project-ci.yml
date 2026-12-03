@@ -38,6 +38,13 @@ jobs:
       - name: Test with coverage
         run: npm test -- --coverage
 
+      - name: Publish coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            node --input-type=module -e 'import fs from "node:fs"; const total = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8")).total; for (const key of ["lines", "statements", "functions", "branches"]) console.log(`${key}: ${total[key].pct}% (${total[key].covered}/${total[key].total})`);' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build
         run: npm run build
 
@@ -49,6 +56,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ github.run_id }}
-          path: coverage/lcov.info
+          path: |
+            coverage/lcov.info
+            coverage/coverage-summary.json
           if-no-files-found: warn
           retention-days: 7
