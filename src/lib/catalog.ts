@@ -1,15 +1,26 @@
+export type ChallengeStatus = "reviewed" | "listed";
+export type ChallengeModuleKind =
+  | "challenge"
+  | "integration"
+  | "quality-gate"
+  | "shared-package"
+  | "design-system"
+  | "cross-cutting"
+  | "content"
+  | "language";
+
 export type Challenge = {
   id: string;
   title: string;
   partner: string;
   themes: string[];
-  researchStatus: "reviewed" | "listed";
+  researchStatus: ChallengeStatus;
   sourceUrl: string;
-  moduleKind: string;
+  moduleKind: ChallengeModuleKind;
   summary: string;
 };
 
-export type ChallengeFilter = "all" | "reviewed" | "listed";
+export type ChallengeFilter = "all" | ChallengeStatus;
 
 export function filterChallenges(
   challenges: Challenge[],

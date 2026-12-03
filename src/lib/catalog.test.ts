@@ -34,9 +34,13 @@ describe("challenge catalogue helpers", () => {
     expect(filterChallenges(sample, "")).toHaveLength(2);
   });
 
-  it("searches titles, partners, summaries and themes without case sensitivity", () => {
-    expect(filterChallenges(sample, "CYBERG").map((item) => item.id)).toEqual(["mcp"]);
+  it("trims a search query and matches without case sensitivity", () => {
+    expect(filterChallenges(sample, "  CYBERG  ").map((item) => item.id)).toEqual(["mcp"]);
+  });
+
+  it("searches titles, summaries and themes", () => {
     expect(filterChallenges(sample, "local-first").map((item) => item.id)).toEqual(["p2p"]);
+    expect(filterChallenges(sample, "MCP").map((item) => item.id)).toEqual(["mcp"]);
   });
 
   it("filters by research status", () => {
