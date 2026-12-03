@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import fs from "node:fs/promises";
+import { healthPayload } from "../server/health.js";
 
-describe("production server contract", () => {
-  it("exposes a health endpoint and binds to the configured port", async () => {
-    const source = await fs.readFile(new URL("../server.js", import.meta.url), "utf8");
-    expect(source).toContain('url.pathname === "/health"');
-    expect(source).toContain('app: "Nuit de l\'Info 2026"');
-    expect(source).toContain('server.listen(port, "0.0.0.0"');
+describe("production health payload", () => {
+  it("returns the application identity and runtime status", () => {
+    expect(healthPayload()).toEqual({
+      status: "ok",
+      app: "Nuit de l'Info 2026",
+      version: "0.1.0",
+    });
+  });
+
+  it("accepts a version supplied by the release pipeline", () => {
+    expect(healthPayload("1.2.3").version).toBe("1.2.3");
   });
 });

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatTerminalPage } from "./server/terminal.js";
+import { healthPayload } from "./server/health.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "dist");
@@ -45,11 +46,7 @@ async function handler(req, res) {
   const userAgent = String(req.headers["user-agent"] || "").toLowerCase();
 
   if (url.pathname === "/health") {
-    send(res, 200, "application/json; charset=utf-8", JSON.stringify({
-      status: "ok",
-      app: "Nuit de l'Info 2026",
-      version: "0.1.0",
-    }));
+    send(res, 200, "application/json; charset=utf-8", JSON.stringify(healthPayload()));
     return;
   }
 
