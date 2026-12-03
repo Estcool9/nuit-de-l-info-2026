@@ -8,11 +8,11 @@ import projects from "../projects/registry.json";
 import catalog from "../projects/nuit-de-l-info/challenges/catalog.json";
 import {
   countByResearchStatus, filterChallenges, getChallengeById,
-  type ChallengeFilter
+  type Challenge, type ChallengeFilter
 } from "./lib/catalog";
 
 const NEXTCLOUD_URL = "https://nextcloud.est1.dev/apps/files/files/346656?dir=/Projet%20Perso/Nuit%20de%20l%27info";
-const challenges = catalog.challenges;
+const challenges = catalog.challenges as Challenge[];
 const researchCounts = countByResearchStatus(challenges);
 
 function Header({ back = false }: { back?: boolean }) {
