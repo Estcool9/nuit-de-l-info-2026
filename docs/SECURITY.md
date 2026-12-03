@@ -2,36 +2,18 @@
 
 ## GitHub Actions
 
-Pull-request jobs run untrusted code. They must not receive production secrets or privileged tokens.
+Keep pull-request CI read-only. Actions are pinned to reviewed immutable SHAs; checkout credentials are not persisted. Do not use pull_request_target to build or scan untrusted code or allow an untrusted workflow to read secrets.
 
-- Keep pull-request CI read-only.
-- Do not use pull_request_target to build or scan untrusted pull-request code with repository secrets.
-- Do not check out and execute a fork's code in a workflow_run job that has access to SONAR_TOKEN.
-- Do not interpolate untrusted branch names, PR titles or issue bodies into shell commands.
-- Keep permissions minimal and set them explicitly.
+The organizer's generated caller is checked by hash and must be preserved exactly. Store its team token only as the Actions secret SONAR_TOKEN. The proposed PR CI scanner must use a separate SONAR_PR_TOKEN, run only for trusted same-repository branches, and separate the token-free coverage job from the scanner. The unverified initial implementation was withdrawn after a red PR gate. See SONAR-HANDOFF.md for the remaining prerequisites. Never expose token values.
 
-Security references:
-- https://securitylab.github.com/advisories/GHSL-2026-207_kptdev_kpt_repository/
-- https://securitylab.github.com/advisories/GHSL-2026-208_kptdev_kpt_repository/
+CodeQL performs JavaScript/TypeScript static analysis. Project CI checks npm audit and exports a CycloneDX SBOM and audit JSON. Dependabot update configuration is present; alert activation is an owner-side repository setting.
 
-## Toyota workflow
+## Runtime
 
-The Toyota registration caller is generated for one team and checked by hash. Keep it untouched. The official Sonar token is used only by the generated workflow on its configured main-branch trigger.
+The application is a read-only service. HTTP writes are rejected, unknown APIs return 404, malformed and escaping paths are rejected, and realpath containment prevents serving symlinks outside the build root. Registry errors do not disclose internal paths. Responses include a same-origin Content Security Policy, frame protection, MIME-sniff protection, referrer restrictions and disabled camera, microphone and geolocation permissions. Only fingerprinted assets receive immutable caching.
 
-Do not copy the token into another workflow or pass it to PR code.
+The visitor workshop stores review state only in memory. It does not collect personal data, send analytics, embed external scripts or load third-party fonts. Source links are direct links to primary references.
 
-## Application
+## Disclosure
 
-- Validate all external input.
-- Keep module actions narrow and typed.
-- Add rate limits to public write endpoints.
-- Avoid storing personal data unless required.
-- Do not add analytics until the legal basis, retention and notice are defined.
-- Keep social sharing links free of embedded trackers.
-- Do not load third-party fonts, video embeds or scripts without documenting the request and its privacy impact.
-
-## Challenge safety
-
-Cybersecurity games must use local puzzle data. They must not scan, exploit or probe real services.
-
-P2P features must explain that peers can be untrusted and that shared content is not guaranteed to persist.
+Report reproducible issues with affected paths, steps and expected behavior. Do not put credentials, private infrastructure information or sensitive details in public issues. Never weaken quality controls to hide an actual defect.

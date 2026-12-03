@@ -74,7 +74,7 @@ The published brief requires:
 9. Add the repository secret SONAR_TOKEN.
 10. Push to main and verify the first official scan.
 
-The team name and SonarCloud organization key are not known yet. Do not guess them or create a fake identity hash.
+The exact team name and SonarCloud organization key remain unverified. Do not guess them or create a fake identity hash. See [SONAR-HANDOFF.md](SONAR-HANDOFF.md) for the current registration status and CI transition.
 
 ## Critical workflow rule
 
@@ -95,7 +95,7 @@ The current public README and reusable workflow were reviewed. The caller templa
 - push to main
 - workflow_dispatch
 
-The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. Use our own pull-request CI as a merge gate and ask the organizer whether a PR-triggered Toyota check is available or whether this published discrepancy is expected.
+The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. The repository now requires Project CI and the SonarCloud Code Analysis PR check. The proposed PR-only CI scanner transition is documented in [SONAR-HANDOFF.md](SONAR-HANDOFF.md); it must not replace or alter the organizer's main caller.
 
 ## Node.js requirements
 
@@ -127,7 +127,7 @@ The Toyota rhythm script currently counts reachable commits with git rev-list --
 
 ## Branch protection
 
-Protect main after the project CI check has run at least once. Require pull requests and require the Project CI check to pass.
+Main is protected by mandatory pull requests, Project CI and SonarCloud Code Analysis with strict up-to-date checks. The local CI enforces the 80% line coverage threshold.
 
 The Toyota caller's push-only trigger means its own status is not available before merge. Confirm the expected branch-protection setup with the organiser before claiming the Toyota Quality Gate itself blocks PR merges.
 
