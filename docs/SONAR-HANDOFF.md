@@ -8,13 +8,14 @@ Observed on 3 December 2026 UTC. This document distinguishes the repository's in
 - Main requires pull requests, Project CI and SonarCloud Code Analysis; forced updates and deletion are prohibited.
 - GitHub's SonarCloud PR decoration has returned successful checks. The public dashboard key observed in those checks is `Estcool9_nuit-de-l-info-2026`.
 - The owner confirmed team `esione` and SonarCloud organization `estcool9`; the organizer's team record independently matches both values.
-- The existing [registration issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) is marked registered, but both the issue and the organizer's team record bind the identity to the organizer's own repository, not this project. A [correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is pending. Do not use the incorrectly bound caller.
+- The repository URL in the owner-authored [registration issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) has been corrected to `Estcool9/nuit-de-l-info-2026`, preserving the other form fields. The issue remains marked registered, but the organizer's team record still binds the identity to the organizer's own repository. Editing the form does not regenerate that record or caller.
+- The [initial correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is supplemented by [assistance issue #116](https://github.com/Haingue/nuitdelinfo2026/issues/116), created through the documented support route. The `entraide` label was not applied because the submitting account lacks label-management permissions. Organizer approval and identity regeneration remain pending; do not use the incorrectly bound caller.
 - The personalized `.github/workflows/appeler-tps-challenge.yml` is absent from the inspected main branch. No official scan or score can be claimed.
 
 ## Owner actions and registration
 
 1. Team and organization are confirmed: `esione` and `estcool9`.
-2. Obtain organizer approval and a regenerated team record that references this exact repository. The correction request is already open on issue #78; do not create duplicate registrations or bypass the closing deadline.
+2. Obtain organizer approval and a regenerated team record that references this exact repository. The form in issue #78 is corrected and assistance issue #116 tracks the remaining organizer action; do not create duplicate registrations or bypass the closing deadline.
 3. Verify that the corrected team record and caller match before installing the caller.
 4. Keep the team's official token in the GitHub Actions secret `SONAR_TOKEN` only. Never share its value.
 5. Copy the bot's generated caller verbatim into `.github/workflows/appeler-tps-challenge.yml` via a pull request. Never guess or reconstruct an identity fingerprint, use another team's record, or edit the generated workflow.
