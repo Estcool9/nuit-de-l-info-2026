@@ -15,10 +15,20 @@ updates:
         dependency-type: development
         patterns: [eslint, "@eslint/js", typescript-eslint]
         update-types: [major, minor, patch]
+      # Vite, its React plugin and Vitest must be reviewed as a compatible toolchain.
+      # The Vitest runner and coverage provider require exactly matching versions.
+      build-test-toolchain:
+        dependency-type: development
+        patterns: [vite, "@vitejs/plugin-react", vitest, "@vitest/*"]
+        update-types: [major, minor, patch]
       development:
         dependency-type: development
-        exclude-patterns: [eslint, "@eslint/js", typescript-eslint, "@types/react", "@types/react-dom"]
+        exclude-patterns: [eslint, "@eslint/js", typescript-eslint, "@types/react", "@types/react-dom", vite, "@vitejs/plugin-react", vitest, "@vitest/*"]
         update-types: [minor, patch]
+    ignore:
+      # Keep Node type definitions aligned with the Node 24 production runtime.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     # Compiler majors stay separate for review against the adapter's peer range.
   - package-ecosystem: github-actions
     directory: /

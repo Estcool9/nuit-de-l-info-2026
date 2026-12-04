@@ -1,3 +1,4 @@
+import CollectionExport from "./CollectionExport";
 import Quiz from "./Quiz";
 import Timeline from "./Timeline";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
@@ -177,6 +178,7 @@ export default function App() {
           </div>
         </section>
         <ProductionBoard passports={passports} selected={selected} select={selectFromBoard} />
+        <CollectionExport passports={passports} />
         <section aria-labelledby="principes">
           <h2 id="principes">La qualité au service de la mémoire</h2>
           <p>Pour transmettre des récits fiables, l'atelier s'inspire des quatre principes du Toyota Production System.
