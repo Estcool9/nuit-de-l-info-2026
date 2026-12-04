@@ -6,6 +6,10 @@ updates:
       interval: weekly
     open-pull-requests-limit: 3
     groups:
+      # React and its renderer require exactly matching runtime versions.
+      react-ecosystem:
+        patterns: [react, react-dom, "@types/react", "@types/react-dom"]
+        update-types: [major, minor, patch]
       # Review the ESLint core, recommended rules and TypeScript adapter together.
       eslint-toolchain:
         dependency-type: development
@@ -13,7 +17,7 @@ updates:
         update-types: [major, minor, patch]
       development:
         dependency-type: development
-        exclude-patterns: [eslint, "@eslint/js", typescript-eslint]
+        exclude-patterns: [eslint, "@eslint/js", typescript-eslint, "@types/react", "@types/react-dom"]
         update-types: [minor, patch]
     # Compiler majors stay separate for review against the adapter's peer range.
   - package-ecosystem: github-actions
