@@ -14,6 +14,8 @@ const filters = [
 
 export default function Timeline() {
   const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
+  const kind = groups.find(group => group.id === filter)?.kind;
+  const shown = exhibits.filter(item => !kind || item.kind === kind).length;
   return (
     <section className="timeline" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Chronologie 2006–2046</h2>
@@ -23,6 +25,7 @@ export default function Timeline() {
             onClick={() => setFilter(value)}>{label}</button>
         ))}
       </div>
+      <p aria-live="polite">{shown} entrée(s) affichée(s) sur {exhibits.length}.</p>
       {groups.filter(group => filter === "all" || filter === group.id).map(group => (
         <div key={group.id} className={group.id}>
           <h3 id={group.id}>{group.id === "timeline-fiction" ? "Récits imaginés" : group.kind}</h3>
