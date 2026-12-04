@@ -1,4 +1,4 @@
-# TPS / 2026 — La qualité se construit
+# Andon / 2046 — Le futur mérite une mémoire
 
 [![Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/project-ci.yml/badge.svg?branch=main)](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/project-ci.yml)
 [![CodeQL](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Estcool9/nuit-de-l-info-2026/actions/workflows/codeql.yml)
@@ -7,13 +7,17 @@
 
 **[Ouvrir la démonstration](https://nuit-info.est1.dev/)** · [Santé du service](https://nuit-info.est1.dev/health) · [Preuves de livraison](docs/RELEASE-EVIDENCE.md)
 
-Notre projet est une usine logicielle indépendante inspirée du Toyota Production System. Nous appliquons ses principes à la conception, aux tests, à la sécurité et à la livraison d'un logiciel : la qualité doit être construite à chaque étape, et non contrôlée uniquement à la fin.
+Notre musée interactif invite le visiteur à transmettre des récits fiables aux générations futures. Sa conception, ses tests et sa livraison s'appuient sur les principes du Toyota Production System : la qualité se construit à chaque étape.
 
-## Le projet : Andon Quality Passport
+## Le projet : Andon / 2046
 
-Nous proposons un atelier interactif consacré aux réalisations humaines de 2006 à 2046, dans le cadre du thème national. Chaque visiteur peut examiner une fiche historique sourcée ou un scénario futur explicitement fictif, contrôler sa fiabilité, sa précision et sa clarté, puis publier son passeport qualité dans une simulation.
+Le [sujet national](https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf) propose un musée des réussites humaines de 2006 à 2046. De retour d'un futur dont les souvenirs s'effacent, chaque visiteur devient conservatrice ou conservateur : quatre réalisations historiques sourcées et une salle de 2046 explicitement fictive l'invitent à découvrir, comprendre et transmettre.
 
-Le tableau de production permet de suivre les fiches indépendamment. Si un contrôle est retiré, la validation de la fiche est révoquée immédiatement : la ligne s'arrête jusqu'à correction.
+L'atelier permet de contrôler la fiabilité, la précision et la clarté d'une fiche, puis de publier son passeport qualité dans une simulation.
+
+Les archives suivent les fiches indépendamment. Sélectionner une carte ramène au titre de son histoire, avec une navigation utilisable au clavier. Si un contrôle est retiré, la validation de la fiche est révoquée immédiatement.
+
+Une chronologie distingue les réalisations documentées des récits imaginés et permet de consulter leurs sources. Le quiz « Fait ou fiction ? » invite à reconnaître chaque récit, puis révèle sa date, son explication et sa source ou son statut fictif. Les réponses restent dans la session du navigateur.
 
 Cette expérience illustre le fonctionnement d'une usine logicielle. La véritable chaîne de production repose sur GitHub, les tests automatisés, SonarCloud et les contrôles de sécurité. Le tableau pédagogique ne représente pas les résultats du classement officiel.
 
@@ -110,6 +114,8 @@ Ne jamais modifier le fichier d'appel personnalisé de Toyota une fois fourni pa
 
 La CI contrôle l'installation, le lint, les tests, la couverture, la compilation, les réponses HTTP du build de production et les dépendances. Les tests de composants vérifient également la publication, sa révocation et la réinitialisation au clavier. CodeQL apporte une analyse de sécurité complémentaire. Les rapports LCOV, de couverture JSON, d'audit et SBOM sont conservés dans les artefacts CI.
 
+**Livraison vérifiée le 4 décembre 2026 :** la révision [`550d2286`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/550d22863318d3dc0277e534f2e9e46e9f10459e) est déployée depuis 01:38:37 UTC. Sa [CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244982915) réussit **85 tests dans 14 fichiers**, avec **95,89 % de lignes couvertes** et aucune vulnérabilité à l'audit npm. Le [rapport officiel Toyota](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15792188616) confirme un **Quality Gate vert, 94,7 % de couverture SonarCloud et les notes A en maintenabilité, fiabilité et sécurité**. Les [tests officiels](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793801973) passent et [Trivy](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793522047) ne détecte ni vulnérabilité ni secret. Les parcours archives, clavier et quiz ont été vérifiés en production ; les [preuves détaillées](docs/RELEASE-EVIDENCE.md) précisent les dates, les métriques et le périmètre des vérifications.
+
 ## Inscription au défi Toyota
 
 | Information | Valeur |
@@ -119,15 +125,21 @@ La CI contrôle l'installation, le lint, les tests, la couverture, la compilatio
 | Organisation SonarCloud déclarée | estcool9 |
 | Issue d'inscription | [Toyota #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
 
-**Inscription corrigée :** l'organisateur a associé `esione` à notre dépôt et [régénéré le fichier d'appel officiel](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) le 3 décembre 2026 à 23:34 UTC. Sa copie exacte est proposée dans la [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28), encore non fusionnée.
+**Inscription corrigée :** l'organisateur a associé `esione` à notre dépôt et [régénéré le fichier d'appel officiel](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) le 3 décembre 2026 à 23:34 UTC. Sa copie exacte a été intégrée par la [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28), fusionnée le 4 décembre à 01:07 UTC dans le [commit `3edde662`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/3edde6625499f9b86e2d8ee55e8722dea9b0668d). Les exécutions officielles [47240827080](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47240827080) et [47242424499](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47242424499) sont terminées : tests réussis, aucune vulnérabilité haute ou critique dans Trivy. Leurs rapports Sonar ont été produits avant la revue de l'alerte sur `main` et conservent le résultat rouge de cette étape.
 
-L'[instantané officiel du 3 décembre à 23:57 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) référence le bon dépôt, indique l'équipe éligible et affiche **60,64 points, à la 25e place**. À cet instant, la couverture SonarCloud et le rapport officiel des dépendances manquaient, et la sécurité était notée C. Ce résultat est notre point de comparaison historique ; il ne constitue pas un classement actualisé après les corrections.
+**Classement publié vérifié :** l'[instantané du 4 décembre à 01:31:14 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/663a6e7277420dd7fd4f8b5f6e1722ae94d3f1e4/data/leaderboard.json) place `esione` **13e sur 52 équipes, avec 88,45 points et 60/60 en qualité**. Il comptabilise un Quality Gate vert, les notes A en maintenabilité et sécurité, 93,7 % de couverture SonarCloud et aucune vulnérabilité haute ou critique dans Trivy. Les mesures plus récentes ne deviennent un classement qu'une fois publiées par l'organisateur.
 
-L'[instantané suivant, le 4 décembre à 00:34 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/4851a7de19999f5724a9c3ee99e5575837647311/data/leaderboard.json), affiche **77,14 points, à la 21e place**, avec une note de sécurité A. La qualité atteint 45/60 ; la couverture et le rapport officiel des dépendances restent à comptabiliser.
+| Instantané officiel (UTC) | Score | Rang | Qualité |
+| --- | ---: | ---: | ---: |
+| [3 décembre, 23:57:53](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) | 60,64 | 25 | 38/60 |
+| [4 décembre, 00:34](https://github.com/Haingue/nuitdelinfo2026/blob/4851a7de19999f5724a9c3ee99e5575837647311/data/leaderboard.json) | 77,14 | 21 | 45/60 |
+| [4 décembre, 01:31:14](https://github.com/Haingue/nuitdelinfo2026/blob/663a6e7277420dd7fd4f8b5f6e1722ae94d3f1e4/data/leaderboard.json) | 88,45 | 13/52 | 60/60 |
 
-**Analyse CI opérationnelle :** le [passage à l'analyse CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235545458) a réussi le 4 décembre à 00:21 UTC avec le secret existant, sans l'afficher et sans changer les protections de `main`. L'[analyse de la PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) a importé le LCOV et mesuré **93,6 % de couverture SonarCloud**. Elle a signalé l'alerte sur le tag `@v1` imposé dans le fichier Toyota. L'organisateur [autorise explicitement l'acceptation de cette seule alerte](https://github.com/Haingue/nuitdelinfo2026/issues/80#issuecomment-7395102963) ; la [revue contrôlée](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) a vérifié le fichier exact et enregistré cette exception le 4 décembre à 00:43 UTC. Le nouveau Quality Gate doit réussir avant la fusion. Le fichier officiel reste inchangé.
+Ces instantanés datés constituent l'historique publié. Ils ne promettent ni un rang final ni la prise en compte immédiate de chaque livraison.
 
-La [CI de la révision publiée `05965329`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235434034) valide 46 tests Vitest, un test HTTP de production, **95,38 % de lignes couvertes** et un audit npm sans vulnérabilité. Ces preuves restent distinctes du premier scan officiel Toyota sur `main`, encore à vérifier. La [procédure SonarCloud](docs/SONAR-HANDOFF.md) détaille les preuves, l'exception autorisée et les prochaines vérifications.
+**Analyse CI opérationnelle :** le [passage à l'analyse CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235545458) a réussi le 4 décembre à 00:21 UTC avec le secret existant, sans l'afficher et sans changer les protections de `main`. L'[analyse de la PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) a importé le LCOV et mesuré **93,6 % de couverture SonarCloud**. Elle a signalé l'alerte sur le tag `@v1` imposé dans le fichier Toyota. L'organisateur [autorise explicitement l'acceptation de cette seule alerte](https://github.com/Haingue/nuitdelinfo2026/issues/80#issuecomment-7395102963) ; la [revue contrôlée](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) a vérifié le fichier exact et enregistré cette exception le 4 décembre à 00:43 UTC. Cette revue concernait l'alerte de la PR #28. Une [revue distincte de la même exception sur `main`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47243015698) l'a acceptée à 01:23:10 UTC. La lecture ultérieure de l'API SonarCloud indiquait un Quality Gate `OK`, 93,6 % de couverture, les notes A en sécurité et maintenabilité et aucune alerte ouverte. Les rapports Toyota suivants confirment le rétablissement du gate : 93,9 % de couverture pour le musée `b23a1bd2`, 94,1 % pour la frise `6a50d09c`, puis **94,7 % pour la [livraison finale `550d2286`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15792188616)**. Les rapports de chaque étape sont liés dans les [preuves de livraison](docs/RELEASE-EVIDENCE.md). Le fichier officiel reste inchangé.
+
+Les mesures des révisions antérieures restent disponibles dans les [standards de qualité](docs/QUALITY.md) et le [journal de livraison](docs/RELEASE-EVIDENCE.md). La [procédure SonarCloud](docs/SONAR-HANDOFF.md) conserve les preuves des deux revues autorisées et décrit les vérifications à maintenir lors des prochaines contributions.
 
 - [Règlement officiel](https://github.com/Haingue/nuitdelinfo2026)
 - [Classement officiel](https://haingue.github.io/nuitdelinfo2026/)
