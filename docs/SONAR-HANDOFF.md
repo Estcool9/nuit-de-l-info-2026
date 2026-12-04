@@ -17,7 +17,7 @@ Updated on 4 December 2026 UTC. This document distinguishes verified registratio
 
 ## Remaining integration checks
 
-1. Complete the narrow organizer-approved review below; it has not yet been executed. Preserve main's required `SonarCloud Code Analysis` check throughout.
+1. The narrow organizer-approved review below is complete for PR #28. Preserve main's required `SonarCloud Code Analysis` check while verifying the next analysis.
 2. Verify a fresh successful PR scan and merge the exact caller only after all required checks pass.
 3. Verify the official main execution: caller conformity, tests, LCOV import, dependency scan and the actual SonarCloud gate. A successful job alone is insufficient because the organizer's scanner can exit successfully with a red gate.
 4. Inspect the official `test-results` and `trivy-report` artifacts, which the leaderboard consumes. The Project CI npm audit report is useful evidence but does not fill the official supply-chain field.
@@ -29,7 +29,7 @@ The caller must use `Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1` e
 
 The prepared `.github/workflows/review-toyota-caller.yml` is a manually dispatched, protected-main review operation using the existing secret. It must reject any mismatch in project, rule, caller path, line, PR context or the verified GitHub source revision and content hash. It is not a general issue-dismissal mechanism.
 
-Review procedure, still pending execution:
+Review procedure:
 
 1. Inspect the exact Sonar issue and the caller at the PR's current source revision. Confirm `githubactions:S7637` identifies the mandatory `@v1` reference on line 11, and compare the file with the organizer's regenerated block.
 2. Confirm the organizer's approval linked above applies to this issue. Stop if the issue refers to another workflow, rule or finding.
@@ -37,7 +37,7 @@ Review procedure, still pending execution:
 4. Add the source approval as the issue's review reason and use the accepted transition for that one issue. Never classify it as a false positive, exclude source files, change the quality profile or accept unrelated findings.
 5. Read back the issue state and rerun the analysis. Record the review run, source revision, gate and resulting Sonar checks before merging PR #28. Acceptance alone is not evidence that the gate has passed.
 
-No acceptance or issue suppression has been performed as of this document's update. The official caller remains unchanged and PR #28 remains blocked by its real Sonar check until the reviewed exception and reanalysis succeed.
+The [first review run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) succeeded on 4 December 2026. At 00:43:02 UTC, Sonar recorded issue `AaI-byGq5kABDzA2vRxI` as `ACCEPTED`, with the organizer's approval and verified PR #28 source revision `f756378be70a2c89b7a2e596eb7ab48b5e82908e` in its audit comment. The API independently confirmed that state. No other finding was changed. The official caller remains unchanged, and PR #28 still requires a successful current-head analysis before merging.
 
 ## Important: CI analysis versus automatic analysis
 
