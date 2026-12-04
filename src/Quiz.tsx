@@ -62,6 +62,9 @@ export default function Quiz() {
           onAnswer={value => setAnswers(previous => ({ ...previous, [exhibit.id]: value }))} />
       ))}
       <p aria-live="polite">Score : {correct} / {exhibits.length} · {answered} réponse(s) donnée(s).</p>
+      {answered === exhibits.length && (
+        <p>Quiz terminé. <a href="#timeline-title">Revoir les réalisations sur la chronologie</a></p>
+      )}
       <button type="button" className="secondary" onClick={() => { setAnswers({}); setOrder(shuffled()); }}>Recommencer le quiz</button>
     </section>
   );
