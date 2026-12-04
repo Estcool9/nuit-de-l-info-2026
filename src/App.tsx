@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   countPublished, evaluateGate, exhibits, getPassport, stations, updatePassport,
   type Exhibit, type ExhibitId, type FactoryAction, type Passport, type Passports,
@@ -13,11 +13,14 @@ const principles = [
   ["Poka-yoke", "Empêcher qu'une fiche incomplète soit exposée."],
 ];
 
-function ExhibitCard({ exhibit }: Readonly<{ exhibit: Exhibit }>) {
+function ExhibitCard({ exhibit, headingRef }: Readonly<{
+  exhibit: Exhibit;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+}>) {
   return (
     <article className="exhibit">
       <p className="kicker">{exhibit.year} · {exhibit.kind}</p>
-      <h3>{exhibit.title}</h3>
+      <h3 ref={headingRef} tabIndex={-1}>{exhibit.title}</h3>
       <p>{exhibit.summary}</p>
       <h4>Pourquoi cela compte</h4>
       <p>{exhibit.story}</p>
@@ -103,7 +106,26 @@ function ProductionBoard({ passports, selected, select }: Readonly<{
 export default function App() {
   const [selected, setSelected] = useState<ExhibitId>(exhibits[0].id);
   const [passports, setPassports] = useState<Passports>({});
+  const exhibitHeading = useRef<HTMLHeadingElement>(null);
+  const focusRequested = useRef(false);
   const exhibit = exhibits.find(item => item.id === selected) ?? exhibits[0];
+
+  useLayoutEffect(() => {
+    if (focusRequested.current) {
+      exhibitHeading.current?.focus();
+      focusRequested.current = false;
+    }
+  }, [selected]);
+
+  function selectFromBoard(id: ExhibitId) {
+    if (id === selected) {
+      exhibitHeading.current?.focus();
+      return;
+    }
+    // Archive navigation moves focus after the new story has rendered.
+    focusRequested.current = true;
+    setSelected(id);
+  }
 
   function dispatch(action: FactoryAction) {
     setPassports(previous => updatePassport(previous, selected, action));
@@ -143,12 +165,12 @@ export default function App() {
               }}>
                 {exhibits.map(item => <option key={item.id} value={item.id}>{item.year} — {item.title}</option>)}
               </select>
-              <ExhibitCard exhibit={exhibit} />
+              <ExhibitCard exhibit={exhibit} headingRef={exhibitHeading} />
             </div>
             <QualityGate passport={getPassport(passports, selected)} dispatch={dispatch} />
           </div>
         </section>
-        <ProductionBoard passports={passports} selected={selected} select={setSelected} />
+        <ProductionBoard passports={passports} selected={selected} select={selectFromBoard} />
         <section aria-labelledby="principes">
           <h2 id="principes">La qualité au service de la mémoire</h2>
           <p>Pour transmettre des récits fiables, l'atelier s'inspire des quatre principes du Toyota Production System.

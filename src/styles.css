@@ -9,7 +9,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: #ffb5a8; text-underline-offset: .2em; }
-:where(a, button, input, select):focus-visible {
+:where(a, button, input, select, .exhibit h3):focus-visible {
   outline: 3px solid #ffd166;
   outline-offset: 4px;
 }
