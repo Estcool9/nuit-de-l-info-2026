@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { exhibits } from "./lib/factory";
 
 const groups = [
@@ -5,11 +6,24 @@ const groups = [
   { id: "timeline-fiction", kind: "Scénario fictif" },
 ] as const;
 
+const filters = [
+  { value: "all", label: "Tout" },
+  { value: "timeline-history", label: "Documentés" },
+  { value: "timeline-fiction", label: "Imaginés" },
+] as const;
+
 export default function Timeline() {
+  const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
   return (
     <section className="timeline" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Chronologie 2006–2046</h2>
-      {groups.map(group => (
+      <div className="actions" role="group" aria-label="Filtrer la chronologie">
+        {filters.map(({ value, label }) => (
+          <button key={value} type="button" className="secondary" aria-pressed={filter === value}
+            onClick={() => setFilter(value)}>{label}</button>
+        ))}
+      </div>
+      {groups.filter(group => filter === "all" || filter === group.id).map(group => (
         <div key={group.id} className={group.id}>
           <h3 id={group.id}>{group.id === "timeline-fiction" ? "Récits imaginés" : group.kind}</h3>
           <ol aria-labelledby={group.id}>
