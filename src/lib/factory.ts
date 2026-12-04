@@ -1,8 +1,10 @@
-export const stations = [
-  { id: "source", label: "Source ou statut fictif vérifié", principle: "Poka-yoke" },
-  { id: "accuracy", label: "Date et nature de l'événement vérifiées", principle: "Jidoka" },
-  { id: "clarity", label: "Explication accessible au public", principle: "Kaizen" },
-] as const;
+// Runtime immutability matters too: the required checks must not be changed
+// by code using the exported station definitions.
+export const stations = Object.freeze([
+  Object.freeze({ id: "source", label: "Source ou statut fictif vérifié", principle: "Poka-yoke" } as const),
+  Object.freeze({ id: "accuracy", label: "Date et nature de l'événement vérifiées", principle: "Jidoka" } as const),
+  Object.freeze({ id: "clarity", label: "Explication accessible au public", principle: "Kaizen" } as const),
+] as const);
 
 export type StationId = typeof stations[number]["id"];
 
@@ -53,10 +55,11 @@ export type FactoryAction =
   | { type: "publish" }
   | { type: "reset" };
 
-const emptyPassport: Passport = { checked: [], published: false };
+const emptyPassport: Passport = Object.freeze({ checked: Object.freeze([] as StationId[]), published: false });
 
 export function evaluateGate(checked: readonly StationId[]) {
-  const missing = stations.filter(station => !checked.includes(station.id));
+  const checkedIds = new Set(checked);
+  const missing = stations.filter(station => !checkedIds.has(station.id));
   return { ready: missing.length === 0, missing: missing.map(station => station.label) };
 }
 
@@ -82,5 +85,5 @@ export function updatePassport(passports: Passports, id: ExhibitId, action: Fact
 }
 
 export function countPublished(passports: Passports): number {
-  return exhibits.filter(exhibit => getPassport(passports, exhibit.id).published).length;
+  return exhibits.reduce((count, exhibit) => count + Number(getPassport(passports, exhibit.id).published), 0);
 }
