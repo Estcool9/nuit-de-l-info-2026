@@ -6,11 +6,21 @@ updates:
       interval: weekly
     open-pull-requests-limit: 3
     groups:
+      # Review the ESLint core, recommended rules and TypeScript adapter together.
+      eslint-toolchain:
+        dependency-type: development
+        patterns: [eslint, "@eslint/js", typescript-eslint]
+        update-types: [major, minor, patch]
       development:
         dependency-type: development
+        exclude-patterns: [eslint, "@eslint/js", typescript-eslint]
         update-types: [minor, patch]
+    # Compiler majors stay separate for review against the adapter's peer range.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    ignore:
+      # Toyota requires the organizer-generated caller to remain unchanged.
+      - dependency-name: "Haingue/nuitdelinfo2026/.github/workflows/quality.yml"
