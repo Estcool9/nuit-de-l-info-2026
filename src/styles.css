@@ -98,3 +98,11 @@ footer { border-top: 1px solid #46515c; }
 /* The chosen answer or filter must stay visible, even once locked. */
 .secondary[aria-pressed="true"] { border: 3px solid #ffd166; opacity: 1; }
 button.secondary[aria-pressed="true"][aria-disabled="true"] { opacity: 1; }
+/* Printing the museum for a classroom: dark ink on white, without controls. */
+@media print {
+  :root { color: #000; background: #fff; color-scheme: light; }
+  a, .kicker, .brand, .brand span, .muted, footer, .hero p:not(.kicker), .check small, .curator-question strong, .passport { color: #000; }
+  .principles article, .exhibit, .gate, .passport, .curator-question, .ready, .blocked { background: #fff; }
+  nav, button, .actions, .skip-link, .primary { display: none; }
+  .timeline li, .exhibit { break-inside: avoid; }
+}
