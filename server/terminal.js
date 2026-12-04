@@ -30,7 +30,6 @@ function wrapLine(value, width) {
     if (byteLength(word) > width) {
       if (line) {
         lines.push(line);
-        line = "";
       }
 
       const parts = splitLongWord(word, width);
