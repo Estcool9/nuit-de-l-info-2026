@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../src/App";
@@ -9,17 +9,18 @@ describe("Toyota factory", () => {
   it("returns archive selections to their stories without losing passport checks", async () => {
     const user = userEvent.setup();
     render(<App />);
+    const workshop = within(screen.getByRole("region", { name: "Préparer une fiche pour le musée" }));
     await user.click(screen.getByRole("checkbox", { name: /Source ou statut fictif vérifié/ }));
 
     await user.click(screen.getByRole("button", { name: /Les premières ondes gravitationnelles détectées/ }));
-    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
+    expect(document.activeElement).toBe(workshop.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
     expect(screen.getByRole("status").textContent).toContain("3 contrôle");
     await user.tab();
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Consulter la source officielle" }));
 
     const firstCard = screen.getByRole("button", { name: /Une nouvelle particule au CERN/ });
     await user.click(firstCard);
-    const firstHeading = screen.getByRole("heading", { name: "Une nouvelle particule au CERN" });
+    const firstHeading = workshop.getByRole("heading", { name: "Une nouvelle particule au CERN" });
     expect(document.activeElement).toBe(firstHeading);
     expect((screen.getByRole("checkbox", { name: /Source ou statut fictif vérifié/ }) as HTMLInputElement).checked).toBe(true);
     expect(screen.getByRole("status").textContent).toContain("2 contrôle");
@@ -31,13 +32,14 @@ describe("Toyota factory", () => {
   it("opens archive stories with the keyboard while preserving native selection focus", async () => {
     const user = userEvent.setup();
     render(<App />);
+    const workshop = within(screen.getByRole("region", { name: "Préparer une fiche pour le musée" }));
     const archiveCard = screen.getByRole("button", { name: /Les premières ondes gravitationnelles détectées/ });
     for (let step = 0; step < 25 && document.activeElement !== archiveCard; step += 1) {
       await user.tab();
     }
     expect(document.activeElement).toBe(archiveCard);
     await user.keyboard("{Enter}");
-    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
+    expect(document.activeElement).toBe(workshop.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
     await user.tab();
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Consulter la source officielle" }));
 
