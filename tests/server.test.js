@@ -158,15 +158,24 @@ describe("production HTTP factory", () => {
 
   describe.each(["projects", "challenges"])("%s registry contract", kind => {
     const healthy = { projects: [], challenges: { challenges: [] } };
+    const record = kind === "projects"
+      ? { name: "Musée", summary: "Visite", route: "/" }
+      : { title: "Archives", partner: "Musée", summary: "Visite" };
+    const registryWith = entries => kind === "projects" ? entries : { challenges: entries };
 
-    it("accepts an empty registry without changing the response shape", async () => {
-      const instance = createServer(root, async file =>
-        healthy[file === "projects/registry.json" ? "projects" : "challenges"]);
+    it.each([
+      ["an empty registry", healthy[kind]],
+      ["a registry with only display fields", registryWith([record])],
+    ])("accepts %s without changing the response shape", async (_name, expected) => {
+      const instance = createServer(root, async file => {
+        const requested = file === "projects/registry.json" ? "projects" : "challenges";
+        return requested === kind ? expected : healthy[requested];
+      });
       const address = await start(instance);
       try {
         const api = await fetch(address + "/api/v1/" + kind);
         expect(api.status).toBe(200);
-        expect(await api.json()).toEqual(healthy[kind]);
+        expect(await api.json()).toEqual(expected);
         const health = await fetch(address + "/health");
         expect(health.status).toBe(200);
         expect((await health.json()).status).toBe("ok");
@@ -180,6 +189,10 @@ describe("production HTTP factory", () => {
       ["missing data", () => undefined],
       ["wrong container", () => ({ diagnostic: "private-diagnostic" })],
       ["non-array entries", () => ({ challenges: { diagnostic: "private-diagnostic" } })],
+      ["null entry after a valid record", () => registryWith([record, null])],
+      ...Object.keys(record).map(field => [
+        "non-text " + field, () => registryWith([{ ...record, [field]: 42 }]),
+      ]),
     ])("fails closed for %s without disclosing diagnostics", async (_name, invalid) => {
       const instance = createServer(root, async file => {
         const requested = file === "projects/registry.json" ? "projects" : "challenges";
