@@ -1,3 +1,4 @@
+import Quiz from "./Quiz";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   countPublished, evaluateGate, exhibits, getPassport, stations, updatePassport,
@@ -190,6 +191,7 @@ export default function App() {
             <a href="https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf">Sujet national : le musée (PDF)</a>
           </div>
         </section>
+        <Quiz />
       </main>
       <footer>Projet indépendant · Défi Toyota TPS · Nuit de l'Info 2026</footer>
     </div>
