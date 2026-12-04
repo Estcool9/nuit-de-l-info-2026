@@ -1,6 +1,6 @@
 # Toyota registration and SonarCloud handoff
 
-Updated on 4 December 2026 UTC. This document distinguishes verified registration, internal quality gates and the remaining official CI integration.
+Updated on 4 December 2026 UTC. Registration, official CI integration and the final museum runtime are verified. This document preserves their evidence and the checks required for subsequent deliveries.
 
 ## Verified baseline
 
@@ -9,27 +9,35 @@ Updated on 4 December 2026 UTC. This document distinguishes verified registratio
 - GitHub's SonarCloud PR decoration has returned successful checks. The public dashboard key observed in those checks is `Estcool9_nuit-de-l-info-2026`.
 - The [corrected organizer record](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/teams/esione.yml) independently confirms team `esione`, repository `Estcool9/nuit-de-l-info-2026` and SonarCloud organization `estcool9`.
 - The organizer [regenerated the caller in registration issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) on 3 December 2026 at 23:34:13 UTC, following [assistance issue #116](https://github.com/Haingue/nuitdelinfo2026/issues/116). No further identity correction is pending.
-- An exact copy of the corrected caller is proposed in [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28) for `.github/workflows/appeler-tps-challenge.yml`. It has not been merged, and no official main execution is claimed.
+- The exact corrected caller was installed as `.github/workflows/appeler-tps-challenge.yml` by [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28), merged on 4 December at 01:07 UTC in [merge `3edde662`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/3edde6625499f9b86e2d8ee55e8722dea9b0668d). The official Toyota runs [47240827080](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47240827080) and [47242424499](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47242424499) on `3edde662` completed successfully, with passing tests and zero high/critical Trivy findings. Their Sonar reports were generated before the main finding was reviewed and record the earlier red gate.
 - The [official snapshot at 23:57:53 UTC on 3 December](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) references the correct repository, with eligibility true, rank 25 and 60.64 points. Its security C, missing coverage and unavailable dependency report are the historical baseline.
 - On main revision `05965329fae1135bab8d9536b371cb6447961f26`, [configuration run 47235545458](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235545458) changed automatic analysis from true to false at 00:21:23 UTC on 4 December. This confirmed that the existing `SONAR_TOKEN` was present and authorized for the project configuration operation. Its value was never printed.
 - Main's last automatic scan after the source fixes reported maintainability A, reliability A, security A and zero issues. The [Project CI run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235434034) and [CodeQL run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235434089) passed for that revision.
 - The [first CI scanner run on PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) imported LCOV and measured 93.6% SonarCloud coverage. Its gate returned `ERROR`, security C, for the sole `githubactions:S7637` issue on line 11 of the required Toyota caller. This is separate from the corrected dependency-installation finding.
 
-## Remaining integration checks
+The [published leaderboard snapshot at 01:31:14 UTC on 4 December](https://github.com/Haingue/nuitdelinfo2026/blob/663a6e7277420dd7fd4f8b5f6e1722ae94d3f1e4/data/leaderboard.json) records 88.45 points, rank 13 of 52 and delivery quality 60/60, using 93.7% Sonar coverage and verified official test/dependency reports. This snapshot precedes the newer museum and timeline analysis results; it is not their final score.
 
-1. The narrow organizer-approved review below is complete for PR #28. Preserve main's required `SonarCloud Code Analysis` check while verifying the next analysis.
-2. Verify a fresh successful PR scan and merge the exact caller only after all required checks pass.
-3. Verify the official main execution: caller conformity, tests, LCOV import, dependency scan and the actual SonarCloud gate. A successful job alone is insufficient because the organizer's scanner can exit successfully with a red gate.
-4. Inspect the official `test-results` and `trivy-report` artifacts, which the leaderboard consumes. The Project CI npm audit report is useful evidence but does not fill the official supply-chain field.
-5. Check the next published leaderboard snapshot and record the revision and timestamp. Never guess or reconstruct an identity fingerprint, edit the generated workflow or disclose the secret.
+## Verified final runtime
+
+The final combined runtime revision [`550d2286`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/550d22863318d3dc0277e534f2e9e46e9f10459e) passed [Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244982915) with 85 test cases in 14 files, 95.89% line coverage (210/219) and zero npm audit vulnerabilities. Its [official Toyota report](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15792188616) records Quality Gate `OK`, 94.7% Sonar coverage, 96.4% new-code coverage, ratings A for maintainability/reliability/security, and zero bugs, vulnerabilities, code smells, duplication or issues. The [official test summary](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793801973) passed with zero failures; its `tests_run: 14` counts test files, not individual cases. The [Trivy report](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793522047) for the same source contains no vulnerabilities or secrets.
+
+The Toyota run completed successfully at 01:39:47 UTC on 4 December 2026; the actual green gate was recorded at 01:39:17. The source matched the final runtime revision. The generated caller remained byte-for-byte unchanged. These results belong to the named revision and do not replace the separately published leaderboard snapshot above.
+
+## Checks for subsequent deliveries
+
+The PR-specific and main exception reviews, caller installation and first official executions are complete. Preserve main's required `SonarCloud Code Analysis` check for subsequent changes.
+
+1. Preserve the verified green reports for the museum and timeline revisions. For each later code delivery, verify caller conformity, tests, LCOV import, dependency scan and the actual SonarCloud gate on that revision. A successful job alone is insufficient because the organizer's scanner can exit successfully with a red gate.
+2. Keep the official `test-results`, `trivy-report` and Sonar report matched to the delivered source revision. The museum post-review Sonar report is verified; Project CI's npm audit report alone does not fill the leaderboard's official supply-chain field.
+3. Check the next published leaderboard snapshot and record the source revision and timestamp. Never guess or reconstruct an identity fingerprint, edit the generated workflow or disclose the secret.
 
 ## Organizer-approved review of the mandatory caller
 
 The caller must use `Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1` exactly as supplied. SonarCloud correctly flags the mutable tag under `githubactions:S7637`. The organizer [explicitly permits accepting this one issue](https://github.com/Haingue/nuitdelinfo2026/issues/80#issuecomment-7395102963), explaining that the tag supports maintenance of the shared workflow. The same instruction says any other accepted or ignored issue incurs a 100-point penalty.
 
-The prepared `.github/workflows/review-toyota-caller.yml` is a manually dispatched, protected-main review operation using the existing secret. It must reject any mismatch in project, rule, caller path, line, PR context or the verified GitHub source revision and content hash. It is not a general issue-dismissal mechanism.
+The reviewed `.github/workflows/review-toyota-caller.yml` is a manually dispatched, protected-main review operation using the existing secret. It must reject any mismatch in project, rule, caller path, line, PR context or the verified GitHub source revision and content hash. It is not a general issue-dismissal mechanism.
 
-Review procedure:
+Review procedure used for PR #28:
 
 1. Inspect the exact Sonar issue and the caller at the PR's current source revision. Confirm `githubactions:S7637` identifies the mandatory `@v1` reference on line 11, and compare the file with the organizer's regenerated block.
 2. Confirm the organizer's approval linked above applies to this issue. Stop if the issue refers to another workflow, rule or finding.
@@ -37,7 +45,9 @@ Review procedure:
 4. Add the source approval as the issue's review reason and use the accepted transition for that one issue. Never classify it as a false positive, exclude source files, change the quality profile or accept unrelated findings.
 5. Read back the issue state and rerun the analysis. Record the review run, source revision, gate and resulting Sonar checks before merging PR #28. Acceptance alone is not evidence that the gate has passed.
 
-The [first review run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) succeeded on 4 December 2026. At 00:43:02 UTC, Sonar recorded issue `AaI-byGq5kABDzA2vRxI` as `ACCEPTED`, with the organizer's approval and verified PR #28 source revision `f756378be70a2c89b7a2e596eb7ab48b5e82908e` in its audit comment. The API independently confirmed that state. No other finding was changed. The official caller remains unchanged, and PR #28 still requires a successful current-head analysis before merging.
+The [first review run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) succeeded on 4 December 2026. At 00:43:02 UTC, Sonar recorded issue `AaI-byGq5kABDzA2vRxI` as `ACCEPTED`, with the organizer's approval and verified PR #28 source revision `f756378be70a2c89b7a2e596eb7ab48b5e82908e` in its audit comment. The API independently confirmed that state. No other finding was changed. The official caller remained unchanged and was subsequently merged in `3edde662` at 01:07 UTC. Acceptance of that PR finding did not transfer to the main finding.
+
+The [guarded main review](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47243015698) accepted the corresponding main finding `AaI-pA93B3P1WTvUDX9I` at 01:23:10 UTC on 4 December, against exact source `3edde662`. Subsequent SonarCloud API readback returned Quality Gate `OK`, 93.6% coverage, security A, maintainability A and zero open issues. The earlier report artifacts stay unchanged. Subsequent official reports independently confirm a green gate: [93.9% coverage for museum revision `b23a1bd2`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244004919/artifacts/15792711217) and [94.1% for timeline revision `6a50d09c`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244083362/artifacts/15794200511).
 
 ## Important: CI analysis versus automatic analysis
 
@@ -49,7 +59,7 @@ Sources:
 - https://docs.sonarsource.com/sonarqube-cloud/advanced-setup/automatic-analysis/
 - https://github.com/Haingue/nuitdelinfo2026/blob/main/docs/DEBOGAGE.md
 
-Automatic analysis is now off, after the reviewed configuration operation above. Main continues to require SonarCloud Code Analysis on every PR, and the organizer caller runs only on main pushes and manual dispatch once merged.
+Automatic analysis is now off, after the reviewed configuration operation above. Main continues to require SonarCloud Code Analysis on every PR, and the installed organizer caller runs only on main pushes and manual dispatch.
 
 A separate PR-only CI scanner at `.github/workflows/sonar-pr.yml` checks the project's public `sonar.autoscan.enabled` setting. It remains dormant while automatic analysis is enabled and runs CI analysis only when that setting is explicitly false. No additional GitHub activation variable is required. The current false setting activates this scanner for eligible trusted PRs.
 
@@ -71,7 +81,7 @@ The initial configuration steps below have been completed. Keep this sequence as
 
 If the replacement cannot produce the required check, use the same reviewed configuration workflow to set automatic analysis back to true. The PR scanner then stays dormant again. Verify the restored automatic analysis before continuing; rollback does not change branch protection.
 
-Fork and Dependabot PRs never receive the analysis token through this scanner. A maintainer can review a contribution and put it on a trusted repository branch for the protected check. CI analysis currently supplies the required SonarCloud PR result, including the failing result for the official caller; no protection has been bypassed.
+Fork and Dependabot PRs never receive the analysis token through this scanner. A maintainer can review a contribution and put it on a trusted repository branch for the protected check. CI analysis supplies the required SonarCloud PR result. Its initial failing caller result and the subsequent organizer-authorized review are preserved above; no protection was bypassed.
 
 ## Troubleshooting
 
