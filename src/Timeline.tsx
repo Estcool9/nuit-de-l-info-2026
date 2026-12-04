@@ -33,7 +33,7 @@ export default function Timeline() {
                 <li key={item.id}>
                   <time dateTime={String(item.year)}>{item.year}</time>
                   <strong>{item.title}</strong>
-                  {item.source && <a href={item.source}>Source officielle : {item.title}</a>}
+                  {item.source && <a href={item.source} aria-label={`Source officielle : ${item.title}`}>Source officielle</a>}
                 </li>
               ))}
           </ol>
