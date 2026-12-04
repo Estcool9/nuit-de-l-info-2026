@@ -1,0 +1,76 @@
+name: Container packaging
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/container-ci.yml
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+      - vite.config.ts
+      - index.html
+      - src/**
+      - server/**
+      - server.js
+      - projects/**
+      - public/**
+      - tests/**
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/container-ci.yml
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+      - vite.config.ts
+      - index.html
+      - src/**
+      - server/**
+      - server.js
+      - projects/**
+      - public/**
+      - tests/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: container-packaging-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build runtime image
+        run: docker build --tag andon2046:ci .
+
+      - name: Verify the runtime image
+        run: |
+          set -eu
+          docker run --detach --name andon2046-ci --read-only --cap-drop=ALL --security-opt=no-new-privileges --publish 127.0.0.1::3000 andon2046:ci
+          trap 'docker rm -f andon2046-ci >/dev/null' EXIT
+          port="$(docker port andon2046-ci 3000/tcp | cut -d: -f2)"
+          base="http://127.0.0.1:$port"
+          # The published port can briefly reset connections before Node listens.
+          if ! curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 --retry-max-time 30 "$base/health"; then
+            docker logs andon2046-ci
+            exit 1
+          fi
+          curl --fail --silent --show-error --user-agent museum-container-ci "$base/" | grep -q 'id="root"'
+          curl --fail --silent --show-error "$base/api/v1/projects" | grep -q 'toyota-tps'
+          curl --fail --silent --show-error "$base/api/v1/challenges" | grep -q 'challenges'
+          docker exec andon2046-ci node -e "const assert = require('node:assert/strict'); assert.notEqual(process.getuid(), 0); assert.equal(require('node:fs').existsSync('/app/node_modules'), false)"
+          docker image inspect andon2046:ci --format 'Runtime image size: {{.Size}} bytes'
