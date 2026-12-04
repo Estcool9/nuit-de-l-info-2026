@@ -22,6 +22,27 @@ export type Challenge = {
 
 export type ChallengeFilter = "all" | ChallengeStatus;
 
+// Catalogue entries are static: normalise their searchable text once instead of
+// rebuilding and lower-casing the same strings on every keystroke.
+const searchableText = new WeakMap<Challenge, string>();
+
+function texteRecherche(challenge: Challenge): string {
+  const cached = searchableText.get(challenge);
+  if (cached !== undefined) return cached;
+
+  const text = [
+    challenge.title,
+    challenge.partner,
+    challenge.summary,
+    challenge.moduleKind,
+    ...challenge.themes,
+  ]
+    .join(" ")
+    .toLocaleLowerCase("fr");
+  searchableText.set(challenge, text);
+  return text;
+}
+
 export function filterChallenges(
   challenges: Challenge[],
   query: string,
@@ -34,15 +55,7 @@ export function filterChallenges(
     if (!matchesStatus) return false;
     if (!normalisedQuery) return true;
 
-    const searchable = [
-      challenge.title,
-      challenge.partner,
-      challenge.summary,
-      challenge.moduleKind,
-      ...challenge.themes,
-    ].join(" ").toLocaleLowerCase("fr");
-
-    return searchable.includes(normalisedQuery);
+    return texteRecherche(challenge).includes(normalisedQuery);
   });
 }
 
