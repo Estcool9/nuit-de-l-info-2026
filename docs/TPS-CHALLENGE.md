@@ -72,9 +72,9 @@ The owner confirmed the following identity:
 | SonarCloud organization key | `estcool9` |
 | Existing registration | [Toyota issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
 
-The organizer corrected the [team record](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/teams/esione.yml) to this repository and [regenerated the personalized caller](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) on 3 December 2026 at 23:34:13 UTC. An exact copy is proposed in [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28) for `.github/workflows/appeler-tps-challenge.yml`, not yet merged. The earlier caller bound to the organizer's repository must never be used.
+The organizer corrected the [team record](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/teams/esione.yml) to this repository and [regenerated the personalized caller](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) on 3 December 2026 at 23:34:13 UTC. The exact copy was installed as `.github/workflows/appeler-tps-challenge.yml` by [PR #28](https://github.com/Estcool9/nuit-de-l-info-2026/pull/28), merged on 4 December at 01:07 UTC in [merge `3edde662`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/3edde6625499f9b86e2d8ee55e8722dea9b0668d). The earlier caller bound to the organizer's repository must never be used.
 
-The [official snapshot at 23:57:53 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) references the correct repository and reports `eligible: true`, rank 25, 60.64 points and 61 commits. This verifies the published entry, not completion of every integration prerequisite. Installation and successful official execution of the caller remain to be verified.
+The [official snapshot at 23:57:53 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) references the correct repository and reports `eligible: true`, rank 25, 60.64 points and 61 commits. This describes the published entry at that historical timestamp. The caller was subsequently installed in `3edde662`; later official executions and their artifacts are recorded separately below.
 
 ### Measured gaps in that snapshot
 
@@ -89,14 +89,25 @@ The [official snapshot at 23:57:53 UTC](https://github.com/Haingue/nuitdelinfo20
 
 The official dependency fields were `critical: -1` and `high: -1`, indicating missing evidence, not detected vulnerabilities. The scorer reads `test-results` and `trivy-report` artifacts from the exact official workflow name; our Project CI artifacts do not replace them. The 22 missing quality points identified the immediate engineering priorities. This table is the historical baseline, not a current ranking after the corrections.
 
-The [configuration run on 4 December at 00:21 UTC](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235545458) confirmed the existing token's authorization and disabled automatic analysis. The [PR #28 scanner](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) then imported LCOV and measured 93.6% SonarCloud coverage. Its red gate is limited to the mandatory caller's `@v1` reference; the organizer-approved exception below must be reviewed before merging.
+The [configuration run on 4 December at 00:21 UTC](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235545458) confirmed the existing token's authorization and disabled automatic analysis. The [PR #28 scanner](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) then imported LCOV and measured 93.6% SonarCloud coverage. That initial red gate was limited to the mandatory caller's `@v1` reference. The organizer-approved review below was completed for PR #28 before its merge.
 
-Remaining integration checks:
+The official Toyota runs [47240827080](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47240827080) and [47242424499](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47242424499) on `3edde662` completed successfully, with passing tests and zero high/critical Trivy findings. Their Sonar reports were generated before the main finding was reviewed and record the earlier red gate.
 
-1. Complete the narrowly scoped, organizer-approved issue review described in [SONAR-HANDOFF.md](SONAR-HANDOFF.md), preserving main's required SonarCloud check.
-2. Verify a fresh successful PR analysis, then merge the exact corrected caller through the protected process.
-3. Inspect the official run on main: caller conformity, tests, LCOV import, dependency audit and the actual SonarCloud Quality Gate.
-4. Verify the next published leaderboard entry and keep its timestamp with any reported score.
+### Published result after caller integration
+
+The [official snapshot at 01:31:14 UTC on 4 December](https://github.com/Haingue/nuitdelinfo2026/blob/663a6e7277420dd7fd4f8b5f6e1722ae94d3f1e4/data/leaderboard.json) records `esione` as eligible, with **88.45 points, rank 13 of 52, and delivery quality 60/60**. It awards 20 for the green gate, 15 for maintainability A, 10 for security A, 10 for 93.7% coverage, and 5 for zero high/critical dependency vulnerabilities. The other published components are progression 20, recovery 0, commit regularity 8.45 and net bonuses/penalties 0. No later scan is treated as a new score until the organizer publishes it.
+
+### Verified final runtime
+
+The final combined runtime revision [`550d2286`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/550d22863318d3dc0277e534f2e9e46e9f10459e) passed [Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244982915) with 85 test cases in 14 files, 95.89% line coverage (210/219) and zero npm audit vulnerabilities. Its [official Toyota report](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15792188616) records Quality Gate `OK`, 94.7% Sonar coverage, 96.4% new-code coverage, ratings A for maintainability/reliability/security, and zero bugs, vulnerabilities, code smells, duplication or issues. The [official test summary](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793801973) passed with zero failures; its `tests_run: 14` counts test files, not individual cases. The [Trivy report](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244983300/artifacts/15793522047) for the same source contains no vulnerabilities or secrets.
+
+The official Toyota execution completed successfully at 01:39:47 UTC on 4 December 2026. Its 94.7% coverage measure is later than the 93.7% used in the published 01:31:14 score snapshot. The final runtime's production verification is recorded in [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md).
+
+Checks for subsequent deliveries:
+
+1. Preserve the verified post-review museum and timeline reports. Check every later delivery's exact source revision, caller conformity, tests, LCOV import, dependency audit and actual SonarCloud gate.
+2. Verify the next published leaderboard entry and keep its source revision and timestamp with any reported score.
+3. Preserve main's required SonarCloud check and the exact caller for all subsequent changes.
 
 Never guess or reconstruct an identity hash, expose a token, or disable a required check to complete registration.
 
@@ -119,7 +130,7 @@ The Toyota registration bot generates a team-specific workflow file. The reusabl
 
 The generated caller deliberately references the organizer's workflow with `@v1`. SonarCloud flags this as `githubactions:S7637` because a mutable tag is not an immutable commit pin. In [Toyota issue #80](https://github.com/Haingue/nuitdelinfo2026/issues/80#issuecomment-7395102963), the organizer explicitly permits accepting this one issue so that the required caller can remain unchanged. The same comment states that accepting or ignoring any other issue will incur a 100-point penalty.
 
-The [review run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) verified that rule, project, caller file and line, PR context and exact source content before accepting the single authorized issue at 00:43 UTC on 4 December. Its Sonar comment records the organizer's approval and verified source revision. No other issue was accepted, and no false-positive classification, source exclusion or quality-profile change was used. The gate remains required, and a fresh analysis must confirm its actual result. The procedure and evidence are in [SONAR-HANDOFF.md](SONAR-HANDOFF.md).
+The [review run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47238119792) verified that rule, project, caller file and line, PR context and exact source content before accepting the single authorized issue at 00:43 UTC on 4 December. Its Sonar comment records the organizer's approval and verified source revision. No unrelated finding was accepted, and no false-positive classification, source exclusion or quality-profile change was used. The gate remains required. The caller was subsequently merged in `3edde662`. The [guarded main review](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47243015698) accepted the corresponding main finding `AaI-pA93B3P1WTvUDX9I` at 01:23:10 UTC on 4 December, against exact source `3edde662`. Subsequent SonarCloud API readback returned Quality Gate `OK`, 93.6% coverage, security A, maintainability A and zero open issues. The earlier report artifacts stay unchanged. Subsequent official reports independently confirm a green gate: [93.9% coverage for museum revision `b23a1bd2`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244004919/artifacts/15792711217) and [94.1% for timeline revision `6a50d09c`](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47244083362/artifacts/15794200511). The procedure and evidence are in [SONAR-HANDOFF.md](SONAR-HANDOFF.md).
 
 The organizer's scanner can finish successfully even when the Quality Gate is red. A successful process exit or workflow job is not proof of a green gate. Inspect the actual SonarCloud gate result and official scoring evidence for the relevant main revision.
 
@@ -147,7 +158,7 @@ Therefore:
 - keep a test script that accepts the runner's --coverage arguments;
 - do not hide files with Sonar exclusions.
 
-Vitest's LCOV coverage and SonarCloud's measured coverage are separate evidence. The [PR #19 SonarCloud result](https://github.com/Estcool9/nuit-de-l-info-2026/pull/19#issuecomment-7394024530) historically reported 0.0% coverage on new code under automatic analysis. The [PR #28 CI analysis](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) now imports LCOV and measures 93.6% SonarCloud coverage. A verified official main scan and updated leaderboard are still required before claiming Toyota coverage points.
+Vitest's LCOV coverage and SonarCloud's measured coverage are separate evidence. The [PR #19 SonarCloud result](https://github.com/Estcool9/nuit-de-l-info-2026/pull/19#issuecomment-7394024530) historically reported 0.0% coverage on new code under automatic analysis. The first [PR #28 CI analysis](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47235664251) imported LCOV and measured 93.6% SonarCloud coverage. The official main scan subsequently measured 93.6%, followed by 93.7% on the readiness revision. The published 01:31:14 UTC snapshot above awards all 10 coverage points. Later museum and timeline analyses are separate evidence and cannot retroactively change that snapshot.
 
 The existing Vitest script accepts the factory's coverage arguments, and the matching V8 provider generates LCOV. Project CI installs dependencies with `npm ci --ignore-scripts` to prevent dependency lifecycle scripts from executing. This does not alter the organizer's workflow or its own installation policy.
 
