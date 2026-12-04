@@ -87,14 +87,15 @@ function hasAssetFingerprint(file) {
 async function serveHealth(res, root, loadJson) {
   let ready = false;
   try {
-    const [index] = await Promise.all([
-      fs.stat(path.join(root, "index.html")),
+    const [realRoot, realIndex] = await Promise.all([
+      fs.realpath(root),
+      fs.realpath(path.join(root, "index.html")),
       readRegistry("projects", loadJson),
       readRegistry("challenges", loadJson),
     ]);
-    ready = index.isFile();
+    ready = inside(realRoot, realIndex) && (await fs.stat(realIndex)).isFile();
   } catch {
-    // A missing build or unavailable registry must stop the release.
+    // A missing or unsafe build or unavailable registry must stop the release.
   }
   send(res, ready ? 200 : 503, json, JSON.stringify(healthPayload(undefined, ready)));
 }
