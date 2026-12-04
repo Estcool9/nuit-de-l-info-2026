@@ -1,5 +1,125 @@
 # Release evidence and Kaizen record
 
+## Verified delivery checkpoint — `bbd9a547`, 4 December 2026
+
+This checkpoint covers [`bbd9a547a4d030a2363fd115ed260c39ab242752`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/bbd9a547a4d030a2363fd115ed260c39ab242752), including the shuffled quiz from [PR #49](https://github.com/Estcool9/nuit-de-l-info-2026/pull/49) and the offline collection export from [PR #50](https://github.com/Estcool9/nuit-de-l-info-2026/pull/50). The reviewed PR #50 head `ba4cdf17cd8945edf053d93ae259ef4a7f63819c` and merged main share tree `2ae6ba13bc715b4ffe17fc8a8b833ed527a7d726`. The [structured receipt](evidence/2026-12-04-bbd9a547.json) ties the observations to this source and their own timestamps; it does not presume which revision a later deployment serves.
+
+| Evidence | Verified result |
+| --- | --- |
+| [Main Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249091022) | **94 test cases in 18 files**; installation with `npm ci --ignore-scripts`, lint, type checking, production build, one production smoke test and npm audit passed |
+| [Main CodeQL](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249090819) | Success on exact `bbd9a547` |
+| [Official Toyota run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249092293) | Completed successfully at **02:10:08 UTC**; the actual Sonar artifact records **gate OK, all six conditions passed, 95.1% overall coverage and 96.7% new-code coverage** |
+| [Sonar report](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249092293/artifacts/15797370911) | Maintainability, security and reliability **A**; zero bugs, code smells, vulnerabilities, debt, duplicated-line density and report errors |
+| [Official tests](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249092293/artifacts/15798835322) and [Trivy](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249092293/artifacts/15798880329) | Tests passed; zero critical, high or total dependency vulnerabilities and zero secrets |
+| Native deployment | GitHub webhook deployment finished at **02:08:41 UTC** for `bbd9a547` |
+| External HTTPS observation | **Ten checks passed at 02:11:42.149837 UTC**; served HTML, JavaScript and CSS matched the separately rebuilt source byte for byte by SHA-256 |
+| Focused desktop browser observation | Ten quiz, export-payload and passport checks completed **before 02:14:21 UTC**; saved-file completion remains unverified as detailed below |
+
+All five official artifact ZIP digests and the [Project CI evidence digest](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47249091022/artifacts/15798205558) were verified against GitHub metadata. Public Sonar analysis `1ca77740-0b50-4765-9351-f7896ea23dba`, dated **02:08:54 UTC**, names this exact revision. The official test report's `tests_run: 18` counts test files; the 94 individual cases are verified in the Project CI log.
+
+### Coverage and delivered files
+
+| Vitest measure | Exact count | Reported percentage |
+| --- | ---: | ---: |
+| Lines | 234/243 | 96.29% |
+| Branches | 175/188 | 93.08% |
+| Statements | 260/276 | 94.20% |
+| Functions | 83/89 | 93.25% |
+
+The percentages preserve the tool's displayed values. SonarCloud's coverage measure is recorded separately above. The npm audit reports zero vulnerabilities at every severity.
+
+| Served file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `/` | 1149 | `eda374e1e876c0a410a7f60f8e3e4cd906fa2a5c7add35600bf818e2d4f7cd46` |
+| `/assets/index-D_0PrcEw.js` | 238922 | `b698ac88dc2c336b712a36ecd46c1d74f069324becac74adc08ff8d304a22ce9` |
+| `/assets/index-BxGPtGDG.css` | 3645 | `a4b9fa284980c79cb1f68f7194854f194cb6f7842ff5a4fd868dd53cfd6b1dbf` |
+
+The collection is generated as plain text in the browser from published cards whose quality checks remain valid. It preserves their source links, transmission questions and explicit fiction label; the file describes publication as a simulation, not a certification. The quiz chooses an order at the start of a session and again on restart; a particular reshuffle is not guaranteed to produce a different order.
+
+### Browser observations and export limit
+
+The final production session observed all five exhibits in the shuffled quiz, a stable order while answering, a fresh permutation and cleared score after restart, and correct fiction feedback after identifying the fictional exhibit by name. Keyboard publication made the export link available; revoking a required check removed it when no valid publication remained. The rendered historical payload retained the CERN source, narrative and question. The separately inspected fictional payload retained its non-prediction notice and excluded the invalidated CERN card. Returning home cleared both quiz and passport state.
+
+The rendered export uses `data:text/plain;charset=utf-8` and filename `andon-2046-carnet.txt`. **Saved-file completion was not verified.** No native download event was observed within 15 seconds after Enter; the supported direct-download helper then rejected the `data:` URL because its protocol policy permits only HTTP(S). No workaround was attempted. These observations establish the payload, MIME type, filename, publication eligibility and revocation behavior; they do not establish that a file was saved.
+
+No application-origin console errors were observed in this desktop session; 36 browser-extension errors were excluded. This focused check is not a mobile or full WCAG audit. The clean homepage was left available for review.
+
+The later dependency-grouping change in [PR #51](https://github.com/Estcool9/nuit-de-l-info-2026/pull/51) is a separate configuration follow-up, described below. The recorded software-quality measurements do not establish a new leaderboard position; [scoring observations](SCORING-OBSERVATIONS.md) keep the published snapshot and organizer clarification separate.
+
+## Verified HTML follow-up — `4aba3f89`, 4 December 2026
+
+[PR #44](https://github.com/Estcool9/nuit-de-l-info-2026/pull/44) added two source-link regression checks. [PR #48](https://github.com/Estcool9/nuit-de-l-info-2026/pull/48) added a French noscript explanation and its source-presence check. Their integrated main revision is [`4aba3f89`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/4aba3f89ad6283b6f76be17ac4c1941e5248b19b). The [structured receipt](evidence/2026-12-04-4aba3f89.json) binds the following observations to that exact source.
+
+| Evidence | Verified result |
+| --- | --- |
+| [Project CI](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47248339660) | 91 tests in 17 files; 96.06% reported line coverage (220/229); 92.77% branches; install, lint, typecheck, build and one production smoke test passed; npm audit zero vulnerabilities |
+| [CodeQL](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47248339788) | Success on exact `4aba3f89` |
+| [Official Toyota run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47248340282) | Completed successfully at 02:04:26 UTC; actual Sonar gate OK, all six conditions passed, overall coverage 94.9%, new-code coverage 96.5%, maintainability/security/reliability A, zero bugs, smells, vulnerabilities and debt |
+| Official tests and Trivy | Tests passed; zero high, critical or total dependency vulnerabilities and zero secrets; all five artifact ZIP digests verified |
+| Production | Native deployment finished at 02:02:59 UTC; ten external HTTPS checks passed at 02:03:42.358240 UTC |
+
+The served HTML is **1149 bytes**, SHA-256 `ab7a0e31dcd1c66ee15765112068ed5adce296d6dee301a7256d049e3988983e`, and includes the noscript message. Its bytes match the separately rebuilt revision. Served JavaScript and CSS retain exactly the paths and hashes documented in the `ee109c04` milestone below. The earlier interactive browser observations therefore cover the same JavaScript/CSS; no new browser session with JavaScript disabled is claimed.
+
+### Dependency-update prevention
+
+Standalone major updates [#45](https://github.com/Estcool9/nuit-de-l-info-2026/pull/45), [#46](https://github.com/Estcool9/nuit-de-l-info-2026/pull/46) and [#47](https://github.com/Estcool9/nuit-de-l-info-2026/pull/47) were closed after their existing Project CI runs failed installation with peer-version conflicts. The subsequent [PR #51](https://github.com/Estcool9/nuit-de-l-info-2026/pull/51), merged at 02:09:35 UTC, groups Vite, its React plugin, Vitest and `@vitest/*` in one `build-test-toolchain` group for joint major, minor and patch update review. These packages are excluded from the generic development-update group. The change does not upgrade installed packages, change the lockfile or disable security updates. Ordinary validation gates still determine whether each proposed toolchain upgrade is compatible; the exact mandatory Toyota caller remains protected from Dependabot edits and remains scanned by SonarCloud.
+
+## Verified milestone — `ee109c04`, 4 December 2026
+
+This record covers source [`ee109c042c173f33209715223e126a4a28016bfe`](https://github.com/Estcool9/nuit-de-l-info-2026/commit/ee109c042c173f33209715223e126a4a28016bfe) at the observation times below. Its reviewed [PR #43](https://github.com/Estcool9/nuit-de-l-info-2026/pull/43) head was `b70dc0f4e86562a69ef9e80e70570d7d1aa18371`; both revisions have tree `2eadbde7b94e171607b0c29461ff0fe2394067a7`. Later commits and deployments require their own evidence. The [structured receipt](evidence/2026-12-04-ee109c04.json) preserves the CI, official reports, deployment, HTTPS hashes and browser observations for this milestone.
+
+| Evidence | Verified result | Source |
+| --- | --- | --- |
+| Main Project CI | 88 test cases in 15 files; install, lint, type checking, build, one production smoke test and npm audit passed | [Run 47247083228](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247083228), [verified quality artifact](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247083228/artifacts/15794827070) |
+| Main CodeQL | Success on exact `ee109c04` | [Run 47247083187](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247083187) |
+| Official Toyota analysis | Gate OK, all six conditions passed; 94.9% overall coverage and 96.5% new-code coverage; maintainability, security and reliability A; zero bugs, code smells, vulnerabilities, debt and report errors | [Sonar artifact](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247084116/artifacts/15794279837) |
+| Official tests and dependencies | Test report passed; Trivy found zero critical, high or total vulnerabilities and zero secrets | [Tests](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247084116/artifacts/15792528591), [Trivy](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247084116/artifacts/15794827179) |
+| Production observation | Native deployment completed at 01:53:31 UTC; ten external HTTPS checks passed at 01:54:44.444020 UTC; both served asset hashes matched the verified build | [Structured receipt](evidence/2026-12-04-ee109c04.json) |
+| Desktop browser observation | Thirteen focused navigation, filter, quiz and passport checks completed before 01:56:51 UTC at 1363 × 936 CSS pixels | [Structured receipt](evidence/2026-12-04-ee109c04.json) |
+
+The [official run](https://github.com/Estcool9/nuit-de-l-info-2026/actions/runs/47247084116) completed at **01:54:47 UTC**. Its public Sonar analysis `ace86da8-e66c-42e9-8201-83cc0952b270`, dated **01:53:35 UTC**, confirms the exact source revision. All five official artifact ZIP digests and the Project CI artifact digest were verified against GitHub metadata. The official test report's `tests_run: 15` counts Vitest test files; the 88 individual cases come from the Project CI log.
+
+### Coverage and production assets
+
+| Vitest measure | Covered / total | Reported percentage |
+| --- | ---: | ---: |
+| Lines | 220 / 229 | 96.06% |
+| Statements | 244 / 260 | 93.84% |
+| Branches | 167 / 180 | 92.77% |
+| Functions | 74 / 80 | 92.50% |
+
+These percentages preserve the tool's report. Official LCOV contains the same line, branch and function counts; Sonar coverage is a separate measure. The quality artifact includes LCOV, coverage JSON, the CycloneDX SBOM and an npm audit with zero vulnerabilities. Built assets are verified separately through the HTTPS receipt:
+
+| Served asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `/assets/index-BCeXG_o6.js` | 237439 | `88ef3c3a831bd88b6ea973f49dd09e99df4f87109daab1100a69be823de695db` |
+| `/assets/index-BxGPtGDG.css` | 3645 | `a4b9fa284980c79cb1f68f7194854f194cb6f7842ff5a4fd868dd53cfd6b1dbf` |
+
+### Observed visitor behavior
+
+The final browser state was a clean homepage. The timestamp **01:56:51 UTC is an upper bound on completion**, not an invented exact interaction time.
+
+- Enter on each section shortcut moved to its heading; the following Tab reached the **Tout** filter or the first **Fait** answer.
+- Documented, imagined and all timeline filters showed their expected groups. The selected filter retained its pressed state and visible yellow border.
+- Two correct quiz answers produced two points and two answers. A locked answer could not be changed. Restart cleared score, answers, revealed sources, pressed and disabled states while retaining focus.
+- A fresh attempt with an incorrect historical answer and a correct future-fiction answer displayed **1/5 and two answers**, with independent feedback. Fiction remained explicitly a non-prediction without a historical-source link.
+- The skip link focused `main#contenu`. Keyboard passport publication and immediate revocation worked independently of quiz state. Reload cleared the session state.
+- No horizontal overflow was observed: document scroll width 1348 pixels, viewport 1363 pixels. Captured application-origin console errors: zero; 42 unrelated browser-extension errors were excluded.
+
+This is a focused desktop check. No mobile-device, full assistive-technology or WCAG conformance audit is claimed.
+
+### Published score remains a separately dated observation
+
+The [published 01:31:14 UTC snapshot](https://github.com/Haingue/nuitdelinfo2026/blob/663a6e7277420dd7fd4f8b5f6e1722ae94d3f1e4/data/leaderboard.json) records **13th of 52, 88.45 points, eligibility true and delivery quality 60/60**. It predates this release and uses 93.7% Sonar coverage. No new score is derived from the newer 94.9% analysis. [Scoring observations](SCORING-OBSERVATIONS.md) explain the historical-drop penalty and the workflow-versus-gate question raised in [Toyota issue #131](https://github.com/Haingue/nuitdelinfo2026/issues/131), without claiming additional points.
+
+Subsequent contributions were merged separately: test-only [PR #44](https://github.com/Estcool9/nuit-de-l-info-2026/pull/44) at `1de335a526e46d16522e4febd05d1be93008d28a`, and the no-JavaScript HTML fallback in [PR #48](https://github.com/Estcool9/nuit-de-l-info-2026/pull/48) at `4aba3f89ad6283b6f76be17ac4c1941e5248b19b`. The 88-test result above belongs to `ee109c04`; verification of later main revisions must be recorded separately.
+
+---
+
+## Earlier verification records — preserved history
+
+The remaining record is retained unchanged from the preceding documentation baseline. Its descriptions of a current or final release refer to those earlier dated observations, including `550d2286`; they do not describe every later deployment.
+
 Updated on 4 December 2026 UTC. Each result below belongs to a named source revision and observation time. Local checks, official Toyota analysis and published leaderboard snapshots are separate evidence.
 
 ## Current verified status — 4 December 2026
