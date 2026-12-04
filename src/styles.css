@@ -93,3 +93,7 @@ footer { border-top: 1px solid #46515c; }
 .timeline li { display: flex; flex-direction: column; padding: 8px 0 8px 16px; border-left: 3px solid #8cdfae; }
 .timeline-fiction li { border-left: 3px dashed #ffd166; }
 .timeline time { font-weight: 800; }
+.shortcuts { margin-top: 20px; }
+/* The chosen answer or filter must stay visible, even once locked. */
+.secondary[aria-pressed="true"] { border: 3px solid #ffd166; opacity: 1; }
+button.secondary[aria-pressed="true"][aria-disabled="true"] { opacity: 1; }
