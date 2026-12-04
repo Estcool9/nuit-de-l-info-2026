@@ -89,3 +89,7 @@ footer { border-top: 1px solid #46515c; }
   header, main, footer { padding: 18px; }
   .hero { padding-top: 32px; }
 }
+.timeline ol { list-style: none; margin: 0 0 24px; padding: 0; }
+.timeline li { display: flex; flex-direction: column; padding: 8px 0 8px 16px; border-left: 3px solid #8cdfae; }
+.timeline-fiction li { border-left: 3px dashed #ffd166; }
+.timeline time { font-weight: 800; }

@@ -1,4 +1,5 @@
 import Quiz from "./Quiz";
+import Timeline from "./Timeline";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   countPublished, evaluateGate, exhibits, getPassport, stations, updatePassport,
@@ -180,6 +181,7 @@ export default function App() {
             {principles.map(([name, description]) => <article key={name}><h3>{name}</h3><p>{description}</p></article>)}
           </div>
         </section>
+        <Timeline />
         <section aria-labelledby="evidence">
           <h2 id="evidence">Preuves de production</h2>
           <p>Les résultats réels restent consultables auprès de leurs sources. Aucun score n'est simulé ici.</p>
