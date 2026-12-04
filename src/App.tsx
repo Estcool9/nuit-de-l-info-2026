@@ -152,6 +152,10 @@ export default function App() {
           <p>Quatre réalisations documentées et une salle du futur imaginée vous attendent.
             Explorez leurs histoires, vérifiez leurs sources, puis préparez leurs passeports qualité.</p>
           <a className="primary" href="#atelier">Ouvrir le musée</a>
+          <nav className="shortcuts links" aria-label="Accès rapide">
+            <a href="#timeline-title">Voir la chronologie</a>
+            <a href="#quiz-title">Jouer à fait ou fiction</a>
+          </nav>
         </section>
         <section id="atelier" aria-labelledby="atelier-title">
           <p className="kicker">L'ATELIER DE CONSERVATION</p>
@@ -182,6 +186,7 @@ export default function App() {
           </div>
         </section>
         <Timeline />
+        <Quiz />
         <section aria-labelledby="evidence">
           <h2 id="evidence">Preuves de production</h2>
           <p>Les résultats réels restent consultables auprès de leurs sources. Aucun score n'est simulé ici.</p>
@@ -193,7 +198,6 @@ export default function App() {
             <a href="https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf">Sujet national : le musée (PDF)</a>
           </div>
         </section>
-        <Quiz />
       </main>
       <footer>Projet indépendant · Défi Toyota TPS · Nuit de l'Info 2026</footer>
     </div>
