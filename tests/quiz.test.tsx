@@ -30,7 +30,7 @@ describe("Quiz fait ou fiction", () => {
     expect(document.activeElement).toBe(fact);
     await user.click(item(exhibit.title).getByRole("button", { name: "Fiction" }));
     expect(fact.getAttribute("aria-pressed")).toBe("true");
-    expect(item(exhibit.title).getByRole("status").textContent).toContain("Bonne réponse.");
+    expect(screen.getByRole("article", { name: exhibit.title }).textContent).toContain("Bonne réponse.");
     expect(item(exhibit.title).getByRole("link").getAttribute("href")).toBe(exhibit.source);
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
