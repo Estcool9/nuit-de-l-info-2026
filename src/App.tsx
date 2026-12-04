@@ -111,6 +111,7 @@ export default function App() {
 
   return (
     <div className="factory">
+      <a className="skip-link" href="#contenu">Aller au contenu</a>
       <header>
         <a className="brand" href="/">ANDON<span> / </span>2046</a>
         <nav aria-label="Navigation principale">
@@ -118,7 +119,7 @@ export default function App() {
           <a href="https://haingue.github.io/nuitdelinfo2026/">Classement</a>
         </nav>
       </header>
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <section className="hero">
           <p className="kicker">LE MUSÉE DES RÉUSSITES HUMAINES · 2006–2046</p>
           <h1>Le futur mérite une mémoire.</h1>
