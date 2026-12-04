@@ -46,4 +46,16 @@ describe("Quiz fait ou fiction", () => {
     expect(text).toContain("n'est pas une prédiction");
     expect(item(fiction.title).queryByRole("link")).toBeNull();
   });
+
+  it("counts only correct answers and starts over", async () => {
+    const user = userEvent.setup();
+    render(<Quiz />);
+    const fiction = exhibits.find(exhibit => exhibit.source === null)!;
+    await user.click(item(exhibits[0].title).getByRole("button", { name: "Fait" }));
+    await user.click(item(fiction.title).getByRole("button", { name: "Fait" }));
+    expect(screen.getByText(`Score : 1 / ${exhibits.length} · 2 réponse(s) donnée(s).`)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Recommencer le quiz" }));
+    expect(screen.getByText(`Score : 0 / ${exhibits.length} · 0 réponse(s) donnée(s).`)).toBeTruthy();
+    expect(screen.queryByRole("link")).toBeNull();
+  });
 });
