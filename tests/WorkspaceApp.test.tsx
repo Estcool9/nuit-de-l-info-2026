@@ -48,7 +48,7 @@ describe("Toyota factory", () => {
 
   it("stops publication until all checks pass and revokes a changed passport", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: "La qualité se construit." })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Le futur mérite une mémoire.", level: 1 })).toBeTruthy();
     const publish = screen.getByRole("button", { name: "Publier la fiche (simulation)" }) as HTMLButtonElement;
     expect(publish.disabled).toBe(true);
     const checks = screen.getAllByRole("checkbox");
@@ -69,10 +69,12 @@ describe("Toyota factory", () => {
     fireEvent.click(screen.getAllByRole("checkbox")[0]);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "future" } });
     expect(screen.getByText(/Scénario fictif/)).toBeTruthy();
+    expect(screen.getByText(/Ce scénario n'est pas une prédiction/)).toBeTruthy();
     expect(screen.getByRole("status").textContent).toContain("3 contrôle");
     expect(screen.queryByRole("link", { name: "Consulter la source officielle" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Une nouvelle particule au CERN/ }));
     expect(screen.getByRole("status").textContent).toContain("2 contrôle");
+    expect(screen.queryByText(/Ce scénario n'est pas une prédiction/)).toBeNull();
     expect(screen.getByRole("link", { name: "Consulter la source officielle" }).getAttribute("href")).toContain("cern");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "webb" } });
     expect(screen.getByRole("link", { name: "Consulter la source officielle" }).getAttribute("href")).toContain("nasa.gov");

@@ -7,10 +7,10 @@ import {
 const repo = "https://github.com/Estcool9/nuit-de-l-info-2026";
 const sonar = "https://sonarcloud.io/dashboard?id=Estcool9_nuit-de-l-info-2026";
 const principles = [
-  ["Jidoka", "Arrêter la production dès qu'un défaut est détecté."],
-  ["Kaizen", "Améliorer progressivement le produit et sa fabrication."],
-  ["Heijunka", "Livrer à un rythme régulier, sans précipitation finale."],
-  ["Poka-yoke", "Empêcher les erreurs grâce à des contrôles simples."],
+  ["Jidoka", "Suspendre la publication dès qu'un défaut est détecté."],
+  ["Kaizen", "Enrichir les récits et corriger leurs imprécisions."],
+  ["Heijunka", "Vérifier une fiche après l'autre, à un rythme régulier."],
+  ["Poka-yoke", "Empêcher qu'une fiche incomplète soit exposée."],
 ];
 
 function ExhibitCard({ exhibit }: Readonly<{ exhibit: Exhibit }>) {
@@ -19,9 +19,12 @@ function ExhibitCard({ exhibit }: Readonly<{ exhibit: Exhibit }>) {
       <p className="kicker">{exhibit.year} · {exhibit.kind}</p>
       <h3>{exhibit.title}</h3>
       <p>{exhibit.summary}</p>
+      <h4>Pourquoi cela compte</h4>
+      <p>{exhibit.story}</p>
+      <p className="curator-question"><strong>À transmettre</strong>{exhibit.question}</p>
       {exhibit.source
         ? <a href={exhibit.source}>Consulter la source officielle</a>
-        : <p>Aucune source historique : scénario explicitement fictif.</p>}
+        : <p>Aucune source historique : scénario explicitement fictif. Ce scénario n'est pas une prédiction.</p>}
     </article>
   );
 }
@@ -72,7 +75,7 @@ function ProductionBoard({ passports, selected, select }: Readonly<{
 }>) {
   return (
     <section aria-labelledby="board-title">
-      <p className="kicker">HEIJUNKA · TABLEAU DE PRODUCTION</p>
+      <p className="kicker">LES ARCHIVES DU MUSÉE</p>
       <h2 id="board-title">Passeports qualité</h2>
       <p>{countPublished(passports)} / {exhibits.length} fiches publiées dans cette session.
         Chaque fiche possède ses propres contrôles. Modifier un contrôle annule sa validation.</p>
@@ -109,7 +112,7 @@ export default function App() {
   return (
     <div className="factory">
       <header>
-        <a className="brand" href="/">TPS<span> / </span>2026</a>
+        <a className="brand" href="/">ANDON<span> / </span>2046</a>
         <nav aria-label="Navigation principale">
           <a href={repo}>GitHub</a><a href={sonar}>SonarCloud</a>
           <a href="https://haingue.github.io/nuitdelinfo2026/">Classement</a>
@@ -117,22 +120,19 @@ export default function App() {
       </header>
       <main>
         <section className="hero">
-          <p className="kicker">NUIT DE L'INFO · DÉFI TOYOTA</p>
-          <h1>La qualité se construit.</h1>
-          <p>Une usine logicielle inspirée du Toyota Production System : chaque défaut arrête la ligne, chaque amélioration compte.</p>
-          <a className="primary" href="#atelier">Entrer dans l'atelier</a>
-        </section>
-        <section aria-labelledby="principes">
-          <h2 id="principes">Les quatre principes</h2>
-          <div className="principles">
-            {principles.map(([name, description]) => <article key={name}><h3>{name}</h3><p>{description}</p></article>)}
-          </div>
+          <p className="kicker">LE MUSÉE DES RÉUSSITES HUMAINES · 2006–2046</p>
+          <h1>Le futur mérite une mémoire.</h1>
+          <p>Imaginez : vous revenez de 2046, mais vos souvenirs s'effacent.
+            Devenez conservatrice ou conservateur de ce musée et choisissez ce qui mérite d'être transmis aux prochaines générations.</p>
+          <p>Quatre réalisations documentées et une salle du futur imaginée vous attendent.
+            Explorez leurs histoires, vérifiez leurs sources, puis préparez leurs passeports qualité.</p>
+          <a className="primary" href="#atelier">Ouvrir le musée</a>
         </section>
         <section id="atelier" aria-labelledby="atelier-title">
-          <p className="kicker">ATELIER DU MUSÉE · 2006–2046</p>
-          <h2 id="atelier-title">Construire une fiche de qualité</h2>
-          <p>Vérifiez les sources, les faits et la clarté d'une réalisation humaine avant sa publication fictive.
-            Ce contrôle pédagogique local ne représente pas un scan SonarCloud.</p>
+          <p className="kicker">L'ATELIER DE CONSERVATION</p>
+          <h2 id="atelier-title">Préparer une fiche pour le musée</h2>
+          <p>Une réussite mérite d'être comprise autant que conservée. Lisez son histoire, distinguez les faits de la fiction,
+            puis validez les trois contrôles avant sa publication simulée.</p>
           <div className="workbench">
             <div>
               <label htmlFor="exhibit">Réalisation à contrôler</label>
@@ -148,6 +148,14 @@ export default function App() {
           </div>
         </section>
         <ProductionBoard passports={passports} selected={selected} select={setSelected} />
+        <section aria-labelledby="principes">
+          <h2 id="principes">La qualité au service de la mémoire</h2>
+          <p>Pour transmettre des récits fiables, l'atelier s'inspire des quatre principes du Toyota Production System.
+            Le contrôle des fiches est une simulation pédagogique ; les résultats réels du projet restent consultables ci-dessous.</p>
+          <div className="principles">
+            {principles.map(([name, description]) => <article key={name}><h3>{name}</h3><p>{description}</p></article>)}
+          </div>
+        </section>
         <section aria-labelledby="evidence">
           <h2 id="evidence">Preuves de production</h2>
           <p>Les résultats réels restent consultables auprès de leurs sources. Aucun score n'est simulé ici.</p>
@@ -156,6 +164,7 @@ export default function App() {
             <a href={repo + "/commits/main/"}>Historique Git</a>
             <a href={sonar}>Quality Gate SonarCloud</a>
             <a href="https://github.com/Haingue/nuitdelinfo2026">Règlement Toyota</a>
+            <a href="https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf">Sujet national : le musée (PDF)</a>
           </div>
         </section>
       </main>

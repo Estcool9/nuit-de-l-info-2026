@@ -53,6 +53,9 @@ section { margin-bottom: 48px; }
 }
 .workbench { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: start; }
 .exhibit { margin-top: 16px; }
+.exhibit h4 { margin: 24px 0 8px; font-size: 1rem; }
+.curator-question { padding: 12px 16px; border-left: 3px solid #ffd166; background: #11151a; }
+.curator-question strong { display: block; color: #ffd166; margin-bottom: 4px; }
 select { display: block; width: 100%; margin-top: 8px; padding: 12px; background: #1c232b; border: 1px solid #7d8996; border-radius: 6px; color: #fff; font: inherit; }
 fieldset { border: 0; padding: 0; margin: 0; }
 legend { font-weight: 600; margin-bottom: 12px; }
