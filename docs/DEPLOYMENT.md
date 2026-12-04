@@ -7,18 +7,20 @@
 - Repository: https://github.com/Estcool9/nuit-de-l-info-2026
 - Deployment branch: main
 
+Current revision, health and live verification are recorded in [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md). Keep the deployed application revision separate from later documentation commits.
+
 ## Runtime
 
 - Node.js 24
 - npm
 - Railpack build
-- Install: npm ci
+- Install: npm ci --ignore-scripts
 - Build: npm run build
 - Start: npm start
 - Runtime port: 3000
 - Health check: GET /health
 
-The application is a single deployable Toyota TPS application.
+ANDON / 2046 is a single deployable museum application, built under the Toyota TPS quality process.
 
 ## Automatic deployment
 
@@ -35,7 +37,7 @@ The deployment flow is:
 
 A documentation-only change does not change the runtime assets. Keep the verified production revision recorded separately from the latest documentation commit.
 
-The native webhook path was verified for commit `b25fa4be1c4b096185066722b0751718323a721c`: its deployment finished successfully at 22:40:54 UTC on 3 December 2026. A separately requested recovery deployment of that same commit finished at 22:41:01 UTC.
+The native webhook deployed commit `550d22863318d3dc0277e534f2e9e46e9f10459e` successfully at 01:38:37 UTC on 4 December 2026. The application reported `running:healthy`; ten external HTTPS checks and both asset fingerprints passed at 01:39:19 UTC. The [dated release record](RELEASE-EVIDENCE.md) and [machine-readable verification](evidence/2026-12-04-release.json) contain the exact revision, main CI runs, official artifact digests and browser observations.
 
 ## Contributor access
 
@@ -79,7 +81,7 @@ Project CI runs `npm run test:smoke` after compiling the application. This exerc
 
 Check the exact release commit in GitHub Actions and SonarCloud. Do not reuse measurements from previous versions as current evidence.
 
-### Verified production release
+### Historical recovery release — 3 December 2026
 
 Release commit: `b25fa4be1c4b096185066722b0751718323a721c`.
 
@@ -89,7 +91,7 @@ Release commit: `b25fa4be1c4b096185066722b0751718323a721c`.
 - Deployed JavaScript and CSS bytes matched the verified local production build. The [public verification JSON](evidence/2026-12-03-release.json) records endpoint responses and SHA-256 fingerprints.
 - A production browser check covered blocked publication, successful keyboard publication with focus retained, duplicate-activation prevention, independent exhibit state, fiction labeling, publication revocation and reset. The desktop viewport showed no horizontal overflow at 1363 pixels wide.
 
-See [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md) for measured coverage, CI artifacts and verification limits. These release checks do not establish Toyota challenge eligibility; the organizer registration correction and official scan remain separate prerequisites.
+See [RELEASE-EVIDENCE.md](RELEASE-EVIDENCE.md) for measured coverage, CI artifacts and verification limits. At this historical snapshot, registration correction and the official scan were still separate prerequisites; use the current release record for their subsequent status.
 
 ### Deployment recovery (3 December 2026 UTC)
 
