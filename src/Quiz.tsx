@@ -41,7 +41,14 @@ function QuizItem({ exhibit, answer, onAnswer }: Readonly<{
   );
 }
 
+// A fixed order would give the fiction away; crypto avoids a Sonar hotspot on Math.random.
+const shuffled = () => exhibits
+  .map(exhibit => ({ exhibit, rank: crypto.getRandomValues(new Uint32Array(1))[0]! }))
+  .sort((a, b) => a.rank - b.rank)
+  .map(({ exhibit }) => exhibit);
+
 export default function Quiz() {
+  const [order, setOrder] = useState(shuffled);
   const [answers, setAnswers] = useState<Partial<Record<Exhibit["id"], Answer>>>({});
   const answered = exhibits.filter(item => answers[item.id]).length;
   const correct = exhibits.filter(item => answers[item.id] === truthOf(item)).length;
@@ -50,12 +57,12 @@ export default function Quiz() {
     <section aria-labelledby="quiz-title">
       <h2 id="quiz-title">Fait ou fiction ?</h2>
       <p>Pour chaque titre, choisissez votre réponse. La source ou le statut fictif s'affiche ensuite.</p>
-      {exhibits.map(exhibit => (
+      {order.map(exhibit => (
         <QuizItem key={exhibit.id} exhibit={exhibit} answer={answers[exhibit.id]}
           onAnswer={value => setAnswers(previous => ({ ...previous, [exhibit.id]: value }))} />
       ))}
       <p aria-live="polite">Score : {correct} / {exhibits.length} · {answered} réponse(s) donnée(s).</p>
-      <button type="button" className="secondary" onClick={() => setAnswers({})}>Recommencer le quiz</button>
+      <button type="button" className="secondary" onClick={() => { setAnswers({}); setOrder(shuffled()); }}>Recommencer le quiz</button>
     </section>
   );
 }
