@@ -45,7 +45,13 @@ async function readRegistry(kind, loadJson) {
     : "projects/nuit-de-l-info/challenges/catalog.json";
   const data = await loadJson(file);
   const entries = kind === "projects" ? data : data?.challenges;
-  if (!Array.isArray(entries)) throw new Error("Invalid registry");
+  const requiredFields = kind === "projects"
+    ? ["name", "summary", "route"]
+    : ["title", "partner", "summary"];
+  if (!Array.isArray(entries) ||
+      !entries.every(entry => requiredFields.every(field => typeof entry?.[field] === "string"))) {
+    throw new Error("Invalid registry");
+  }
   return data;
 }
 
