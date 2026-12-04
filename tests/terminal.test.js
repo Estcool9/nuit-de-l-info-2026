@@ -20,8 +20,8 @@ describe("terminal representation", () => {
   });
   it("handles empty registries", () => {
     const output = formatTerminalPage([], []);
-    expect(output).toContain("No projects are registered yet.");
-    expect(output).toContain("No challenges are registered yet.");
+    expect(output).toContain("Aucun projet n'est encore enregistré.");
+    expect(output).toContain("Aucun défi n'est encore enregistré.");
     expectWidth(output);
   });
 });
