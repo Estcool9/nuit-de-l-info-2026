@@ -11,7 +11,7 @@ export default function Timeline() {
       <h2 id="timeline-title">Chronologie 2006–2046</h2>
       {groups.map(group => (
         <div key={group.id} className={group.id}>
-          <h3 id={group.id}>{group.kind}</h3>
+          <h3 id={group.id}>{group.id === "timeline-fiction" ? "Récits imaginés" : group.kind}</h3>
           <ol aria-labelledby={group.id}>
             {exhibits.filter(item => item.kind === group.kind)
               .sort((a, b) => a.year - b.year)
