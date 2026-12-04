@@ -52,6 +52,20 @@ describe("challenge catalogue helpers", () => {
     expect(filterChallenges(sample, "not-a-challenge")).toEqual([]);
   });
 
+  it("keeps search results in sync with edited entries and themes", () => {
+    const editable: Challenge[] = [
+      { ...sample[0], title: "Ancien titre", summary: "Résumé initial", themes: ["Archive"] },
+    ];
+    expect(filterChallenges(editable, "ancien")).toHaveLength(1);
+    expect(filterChallenges(editable, "archive")).toHaveLength(1);
+    editable[0].title = "Titre entièrement renouvelé";
+    editable[0].themes[0] = "Mémoire";
+    expect(filterChallenges(editable, "ancien")).toEqual([]);
+    expect(filterChallenges(editable, "archive")).toEqual([]);
+    expect(filterChallenges(editable, "renouvelé")).toHaveLength(1);
+    expect(filterChallenges(editable, "MÉMOIRE")).toHaveLength(1);
+  });
+
   it("finds a challenge by stable id", () => {
     expect(getChallengeById(sample, "p2p")?.partner).toBe("AXOPEN");
     expect(getChallengeById(sample, "missing")).toBeUndefined();
