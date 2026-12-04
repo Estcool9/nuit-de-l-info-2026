@@ -25,6 +25,10 @@ updates:
         dependency-type: development
         exclude-patterns: [eslint, "@eslint/js", typescript-eslint, "@types/react", "@types/react-dom", vite, "@vitejs/plugin-react", vitest, "@vitest/*"]
         update-types: [minor, patch]
+    ignore:
+      # Keep Node type definitions aligned with the Node 24 production runtime.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     # Compiler majors stay separate for review against the adapter's peer range.
   - package-ecosystem: github-actions
     directory: /
