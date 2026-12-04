@@ -1,6 +1,6 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import Quiz from "../src/Quiz";
 import { exhibits } from "../src/lib/factory";
 
@@ -22,7 +22,8 @@ describe("Quiz fait ou fiction", () => {
   it("shows the source after a keyboard answer, keeps focus and locks the answer", async () => {
     const user = userEvent.setup();
     render(<Quiz />);
-    const exhibit = exhibits[0];
+    const first = screen.getAllByRole("article")[0]!;
+    const exhibit = exhibits.find(entry => within(first).queryByText(entry.title))!;
     const fact = item(exhibit.title).getByRole("button", { name: "Fait" });
     await user.tab();
     expect(document.activeElement).toBe(fact);
@@ -30,9 +31,9 @@ describe("Quiz fait ou fiction", () => {
     expect(document.activeElement).toBe(fact);
     await user.click(item(exhibit.title).getByRole("button", { name: "Fiction" }));
     expect(fact.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("article", { name: exhibit.title }).textContent).toContain("Bonne réponse.");
-    expect(item(exhibit.title).getByRole("link").getAttribute("href")).toBe(exhibit.source);
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("article", { name: exhibit.title }).textContent).toContain(exhibit.source ? "Bonne réponse." : "Réponse incorrecte.");
+    expect(item(exhibit.title).queryByRole("link")?.getAttribute("href") ?? null).toBe(exhibit.source);
+    expect(screen.queryAllByRole("link")).toHaveLength(exhibit.source ? 1 : 0);
   });
 
   it("labels fiction and reports a wrong answer", async () => {
@@ -57,5 +58,20 @@ describe("Quiz fait ou fiction", () => {
     await user.click(screen.getByRole("button", { name: "Recommencer le quiz" }));
     expect(screen.getByText(`Score : 0 / ${exhibits.length} · 0 réponse(s) donnée(s).`)).toBeTruthy();
     expect(screen.queryByRole("link")).toBeNull();
+  });
+
+  it("draws a new order on restart without losing an entry", () => {
+    let next = 100;
+    const random = vi.spyOn(crypto, "getRandomValues").mockImplementation(array => {
+      (array as Uint32Array)[0] = next--;
+      return array;
+    });
+    const titles = () => screen.getAllByRole("article").map(card => card.querySelector("strong")!.textContent);
+    render(<Quiz />);
+    expect(titles()).toEqual(exhibits.map(entry => entry.title).reverse());
+    random.mockImplementation(array => { (array as Uint32Array)[0] = next++; return array; });
+    fireEvent.click(screen.getByRole("button", { name: "Recommencer le quiz" }));
+    expect(titles()).toEqual(exhibits.map(entry => entry.title));
+    random.mockRestore();
   });
 });
