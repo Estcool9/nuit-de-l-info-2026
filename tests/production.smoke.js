@@ -20,6 +20,14 @@ test("the production build serves a ready application and its generated assets",
     const html = await page.text();
     assert.match(html, /id="root"/);
 
+    const fallback = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+    const textPage = fallback?.match(/<a href="([^"]+)"/)?.[1];
+    assert.equal(textPage, "/terminal", "missing link to the text presentation");
+    const presentation = await fetch(new URL(textPage, base));
+    assert.equal(presentation.status, 200);
+    assert.match(presentation.headers.get("content-type"), /^text\/plain/);
+    assert.match(await presentation.text(), /Développez façon TPS/);
+
     const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(match => match[1]);
     assert.ok(assets.some(asset => asset.endsWith(".js")), "missing generated JavaScript");
     assert.ok(assets.some(asset => asset.endsWith(".css")), "missing generated stylesheet");
