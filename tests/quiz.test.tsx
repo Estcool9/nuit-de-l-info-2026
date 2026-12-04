@@ -66,7 +66,8 @@ describe("Quiz fait ou fiction", () => {
       (array as Uint32Array)[0] = next--;
       return array;
     });
-    const titles = () => screen.getAllByRole("article").map(card => card.querySelector("strong")!.textContent);
+    const titles = () => screen.getAllByRole("article").map(card =>
+      within(card).getByRole("heading", { level: 3 }).textContent);
     render(<Quiz />);
     expect(titles()).toEqual(exhibits.map(entry => entry.title).reverse());
     random.mockImplementation(array => { (array as Uint32Array)[0] = next++; return array; });
