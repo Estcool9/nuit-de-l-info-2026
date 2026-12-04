@@ -64,7 +64,11 @@ jobs:
           trap 'docker rm -f andon2046-ci >/dev/null' EXIT
           port="$(docker port andon2046-ci 3000/tcp | cut -d: -f2)"
           base="http://127.0.0.1:$port"
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 "$base/health"
+          # The published port can briefly reset connections before Node listens.
+          if ! curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 --retry-max-time 30 "$base/health"; then
+            docker logs andon2046-ci
+            exit 1
+          fi
           curl --fail --silent --show-error --user-agent museum-container-ci "$base/" | grep -q 'id="root"'
           curl --fail --silent --show-error "$base/api/v1/projects" | grep -q 'toyota-tps'
           curl --fail --silent --show-error "$base/api/v1/challenges" | grep -q 'challenges'
