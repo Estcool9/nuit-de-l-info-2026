@@ -56,7 +56,8 @@ export type FactoryAction =
 const emptyPassport: Passport = { checked: [], published: false };
 
 export function evaluateGate(checked: readonly StationId[]) {
-  const missing = stations.filter(station => !checked.includes(station.id));
+  const checkedIds = new Set(checked);
+  const missing = stations.filter(station => !checkedIds.has(station.id));
   return { ready: missing.length === 0, missing: missing.map(station => station.label) };
 }
 
@@ -82,5 +83,9 @@ export function updatePassport(passports: Passports, id: ExhibitId, action: Fact
 }
 
 export function countPublished(passports: Passports): number {
-  return exhibits.filter(exhibit => getPassport(passports, exhibit.id).published).length;
+  let count = 0;
+  for (const exhibit of exhibits) {
+    if (getPassport(passports, exhibit.id).published) count += 1;
+  }
+  return count;
 }

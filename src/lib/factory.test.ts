@@ -6,6 +6,9 @@ describe("factory gate", () => {
     expect(evaluateGate([]).missing).toHaveLength(3);
     expect(evaluateGate(["source", "source"]).ready).toBe(false);
   });
+  it("keeps the station contract immutable", () => {
+    expect(Object.isFrozen(stations)).toBe(true);
+  });
   it("accepts every required check", () => {
     expect(evaluateGate(["clarity", "source", "accuracy"])).toEqual({ ready: true, missing: [] });
   });
