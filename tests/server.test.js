@@ -119,7 +119,7 @@ describe("production HTTP factory", () => {
     for (const response of [await fetch(base + "/terminal"), await fetch(base, { headers: { "user-agent": "curl/8" } })]) {
       expect(response.headers.get("content-type")).toContain("text/plain");
       expect(response.headers.get("vary")).toContain("User-Agent");
-      expect(await response.text()).toContain("TOYOTA TPS FACTORY");
+      expect(await response.text()).toContain("TOYOTA TPS — USINE LOGICIELLE");
     }
   });
 

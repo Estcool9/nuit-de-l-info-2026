@@ -6,6 +6,47 @@ import App from "../src/App";
 afterEach(cleanup);
 
 describe("Toyota factory", () => {
+  it("returns archive selections to their stories without losing passport checks", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("checkbox", { name: /Source ou statut fictif vérifié/ }));
+
+    await user.click(screen.getByRole("button", { name: /Les premières ondes gravitationnelles détectées/ }));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
+    expect(screen.getByRole("status").textContent).toContain("3 contrôle");
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Consulter la source officielle" }));
+
+    const firstCard = screen.getByRole("button", { name: /Une nouvelle particule au CERN/ });
+    await user.click(firstCard);
+    const firstHeading = screen.getByRole("heading", { name: "Une nouvelle particule au CERN" });
+    expect(document.activeElement).toBe(firstHeading);
+    expect((screen.getByRole("checkbox", { name: /Source ou statut fictif vérifié/ }) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByRole("status").textContent).toContain("2 contrôle");
+
+    await user.click(firstCard);
+    expect(document.activeElement).toBe(firstHeading);
+  });
+
+  it("opens archive stories with the keyboard while preserving native selection focus", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const archiveCard = screen.getByRole("button", { name: /Les premières ondes gravitationnelles détectées/ });
+    for (let step = 0; step < 25 && document.activeElement !== archiveCard; step += 1) {
+      await user.tab();
+    }
+    expect(document.activeElement).toBe(archiveCard);
+    await user.keyboard("{Enter}");
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Les premières ondes gravitationnelles détectées" }));
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "Consulter la source officielle" }));
+
+    const selector = screen.getByRole("combobox");
+    await user.selectOptions(selector, "future");
+    expect(document.activeElement).toBe(selector);
+    expect(screen.getByText(/Ce scénario n'est pas une prédiction/)).toBeTruthy();
+  });
+
   it("supports publication, revocation and reset using the keyboard", async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -48,7 +89,7 @@ describe("Toyota factory", () => {
 
   it("stops publication until all checks pass and revokes a changed passport", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: "La qualité se construit." })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Le futur mérite une mémoire.", level: 1 })).toBeTruthy();
     const publish = screen.getByRole("button", { name: "Publier la fiche (simulation)" }) as HTMLButtonElement;
     expect(publish.disabled).toBe(true);
     const checks = screen.getAllByRole("checkbox");
@@ -69,10 +110,12 @@ describe("Toyota factory", () => {
     fireEvent.click(screen.getAllByRole("checkbox")[0]);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "future" } });
     expect(screen.getByText(/Scénario fictif/)).toBeTruthy();
+    expect(screen.getByText(/Ce scénario n'est pas une prédiction/)).toBeTruthy();
     expect(screen.getByRole("status").textContent).toContain("3 contrôle");
     expect(screen.queryByRole("link", { name: "Consulter la source officielle" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Une nouvelle particule au CERN/ }));
     expect(screen.getByRole("status").textContent).toContain("2 contrôle");
+    expect(screen.queryByText(/Ce scénario n'est pas une prédiction/)).toBeNull();
     expect(screen.getByRole("link", { name: "Consulter la source officielle" }).getAttribute("href")).toContain("cern");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "webb" } });
     expect(screen.getByRole("link", { name: "Consulter la source officielle" }).getAttribute("href")).toContain("nasa.gov");
