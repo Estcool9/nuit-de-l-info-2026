@@ -4,7 +4,7 @@ Official source: https://www.nuitdelinfo.com/defis/01a22d66-47a5-78af-bc8f-61b1e
 Challenge repository: https://github.com/Haingue/nuitdelinfo2026  
 Leaderboard: https://haingue.github.io/nuitdelinfo2026/
 
-Research date: 3 December 2026.
+Research date: 4 December 2026 UTC.
 
 ## Goal
 
@@ -72,18 +72,30 @@ The owner confirmed the following identity:
 | SonarCloud organization key | `estcool9` |
 | Existing registration | [Toyota issue #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
 
-The repository URL in the owner-authored registration issue #78 has been corrected to `Estcool9/nuit-de-l-info-2026`; all other form fields were preserved. Editing the form does not regenerate the identity. The [organizer team record](https://github.com/Haingue/nuitdelinfo2026/blob/main/teams/esione.yml) still incorrectly references `Haingue/nuitdelinfo2026`. The [initial correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is now supplemented by [assistance issue #116](https://github.com/Haingue/nuitdelinfo2026/issues/116). The organizer must approve the correction and regenerate the identity and personalized caller for this repository. Do not create a duplicate registration or reuse the incorrectly bound caller.
+The organizer corrected the [team record](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/teams/esione.yml) to this repository and [regenerated the personalized caller](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) on 3 December 2026 at 23:34:13 UTC. An exact copy has been verified for `.github/workflows/appeler-tps-challenge.yml`; installation on main is deferred until the coordinated CI-analysis transition avoids a known conflict with automatic analysis. The earlier caller bound to the organizer's repository must never be used.
 
-The official `.github/workflows/appeler-tps-challenge.yml` is **not installed**. Until the corrected caller is accepted and an official scan succeeds for this repository, neither official eligibility nor a Toyota score is verified. Any leaderboard entry associated with the organizer's repository is not evidence about this application.
+The [official snapshot at 23:57:53 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) references the correct repository and reports `eligible: true`, rank 25, 60.64 points and 61 commits. This verifies the published entry, not completion of every integration prerequisite. Installation and successful official execution of the caller remain to be verified.
 
-After the organizer supplies the corrected record:
+### Measured gaps in that snapshot
 
-1. Check that the team, repository and organization match the table above.
-2. Verify that the team's SonarCloud token is stored only as the GitHub Actions secret `SONAR_TOKEN`.
-3. Complete the coordinated PR analysis transition described in [SONAR-HANDOFF.md](SONAR-HANDOFF.md), preserving main's required SonarCloud check.
-4. Add the returned caller as `.github/workflows/appeler-tps-challenge.yml`, exactly as supplied, through a protected pull request.
-5. After merging, inspect the official run on main: conformity, tests, coverage import, dependency audit and the actual SonarCloud Quality Gate.
-6. Confirm that the published leaderboard record refers to this repository before reporting a score.
+| Quality criterion | Measured result | Points | Maximum |
+|---|---|---:|---:|
+| SonarCloud Quality Gate | Green | 20 | 20 |
+| Maintainability | A | 15 | 15 |
+| Security | C | 3 | 10 |
+| SonarCloud coverage | No measure | 0 | 10 |
+| Official dependency report | Unavailable | 0 | 5 |
+| **Quality total** | | **38** | **60** |
+
+The official dependency fields are `critical: -1` and `high: -1`, indicating missing evidence, not detected vulnerabilities. The scorer reads `test-results` and `trivy-report` artifacts from the exact official workflow name; our Project CI artifacts do not replace them. The 22 missing quality points identify the immediate engineering priorities. A new scan must establish the actual result before any improvement is claimed.
+
+Remaining integration checks:
+
+1. Verify that the team's SonarCloud token is stored only as the GitHub Actions secret `SONAR_TOKEN`; its presence has not been confirmed.
+2. Complete the coordinated PR analysis transition described in [SONAR-HANDOFF.md](SONAR-HANDOFF.md), preserving main's required SonarCloud check.
+3. Add the exact corrected caller through a protected pull request once the replacement PR analysis succeeds.
+4. Inspect the official run on main: caller conformity, tests, LCOV import, dependency audit and the actual SonarCloud Quality Gate.
+5. Verify the next published leaderboard entry and keep its timestamp with any reported score.
 
 Never guess or reconstruct an identity hash, expose a token, or disable a required check to complete registration.
 
@@ -109,7 +121,7 @@ The current public README and reusable workflow were reviewed. The caller templa
 - push to main
 - workflow_dispatch
 
-The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. The repository now requires Project CI and the SonarCloud Code Analysis PR check. The proposed PR-only CI scanner transition is documented in [SONAR-HANDOFF.md](SONAR-HANDOFF.md); it must not replace or alter the organizer's main caller.
+The challenge prose also says main must be protected so a red Quality Gate blocks a merge. A push-only caller runs after a merge to main, so that caller alone cannot provide a pre-merge status check. Do not change the generated workflow. The repository now requires Project CI and the SonarCloud Code Analysis PR check. A dormant PR-only CI scanner and its coordinated activation are documented in [SONAR-HANDOFF.md](SONAR-HANDOFF.md); it must not replace or alter the organizer's main caller.
 
 ## Node.js requirements
 
@@ -130,6 +142,8 @@ Therefore:
 
 Vitest's LCOV coverage and SonarCloud's measured coverage are separate evidence. The [PR #19 SonarCloud result](https://github.com/Estcool9/nuit-de-l-info-2026/pull/19#issuecomment-7394024530) passed its gate but reported **0.0% coverage on new code**; this is not an overall coverage value. Automatic analysis does not import the CI LCOV report. A coverage-aware CI analysis and a verified official main scan are still required before claiming Toyota coverage points.
 
+The existing Vitest script accepts the factory's coverage arguments, and the matching V8 provider generates LCOV. Project CI installs dependencies with `npm ci --ignore-scripts` to prevent dependency lifecycle scripts from executing. This does not alter the organizer's workflow or its own installation policy.
+
 ## Commit strategy
 
 The brief requires at least 20 commits during the night and awards Heijunka points for regular distribution. Do not create empty commits or change formatting only to inflate the count.
@@ -143,6 +157,8 @@ Use small, meaningful steps:
 - keep the final scan green.
 
 The Toyota rhythm script currently counts reachable commits with git rev-list --count HEAD and exports the full git log. The eligibility text specifically says 20 commits during the night. Treat the eligibility wording as authoritative; do not rely on an old repository history to satisfy it.
+
+The [current scoring implementation](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/scoring/scoring.py) calculates progression from the difference in delivery-quality points, capped at 20 points for a gain of 30. The team history retains snapshots from before the repository correction. Those earlier entries describe the wrong repository, so the entire computed progression must not be presented as improvement measured on our source code. Never manufacture a regression, alter history or inflate commits to increase Kaizen points.
 
 ## Branch protection
 

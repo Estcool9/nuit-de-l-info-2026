@@ -1,0 +1,94 @@
+name: Configure Sonar analysis mode
+
+on:
+  workflow_dispatch:
+    inputs:
+      automatic_analysis:
+        description: "false: use reviewed CI scanners; true: restore automatic analysis"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions: {}
+
+concurrency:
+  group: configure-sonar-analysis
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    name: Configure this project's analysis mode
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set and verify the analysis mode through Sonar's supported API
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          AUTOMATIC_ANALYSIS: ${{ inputs.automatic_analysis }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          project = "Estcool9_nuit-de-l-info-2026"
+          host = "https://sonarcloud.io"
+          token = os.environ.get("SONAR_TOKEN", "")
+          desired = os.environ.get("AUTOMATIC_ANALYSIS", "")
+          if not token:
+              sys.exit("SONAR_TOKEN is missing. Add the team's token as an Actions secret; never print it.")
+          if desired not in ("true", "false"):
+              sys.exit("Invalid analysis mode.")
+
+          def read_mode():
+              query = urllib.parse.urlencode({
+                  "component": project,
+                  "keys": "sonar.autoscan.enabled",
+              })
+              request = urllib.request.Request(
+                  host + "/api/settings/values?" + query,
+                  headers={"Accept": "application/json", "Cache-Control": "no-cache"},
+              )
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  settings = json.load(response).get("settings", [])
+              value = next((item.get("value") for item in settings
+                            if item.get("key") == "sonar.autoscan.enabled"), None)
+              if value not in ("true", "false"):
+                  raise ValueError("Sonar did not return an explicit analysis mode.")
+              return value
+
+          try:
+              previous = read_mode()
+              if previous != desired:
+                  body = urllib.parse.urlencode({"projectKey": project, "enable": desired}).encode()
+                  request = urllib.request.Request(
+                      host + "/api/autoscan/activation",
+                      data=body,
+                      method="POST",
+                      headers={
+                          "Authorization": "Bearer " + token,
+                          "Content-Type": "application/x-www-form-urlencoded",
+                      },
+                  )
+                  with urllib.request.urlopen(request, timeout=30):
+                      pass
+              actual = read_mode()
+              if actual != desired:
+                  sys.exit("The requested analysis mode was not confirmed. Inspect Sonar before retrying.")
+          except urllib.error.HTTPError as error:
+              sys.exit(f"Sonar API returned HTTP {error.code}. This operation requires Administer on this project.")
+          except (urllib.error.URLError, ValueError, TimeoutError):
+              sys.exit("Sonar mode could not be verified. No credential or response body is logged.")
+
+          message = f"Automatic analysis: {previous} -> {actual} for {project}."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Verified Sonar configuration\n\n" + message + "\n")
+          PY

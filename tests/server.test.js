@@ -7,6 +7,17 @@ import { request } from "node:http";
 import { createServer } from "../server.js";
 
 let server, root, base, temporary;
+const assetCases = [
+  { file: "app-AbCd1234.js", immutable: true },
+  { file: "chunk-AbCd-123.js", immutable: true },
+  { file: "widget.part-AbCd_123.CSS", immutable: true },
+  { file: "plain.js", immutable: false },
+  { file: "app-AbCd1234", immutable: false },
+  { file: "app-short.js", immutable: false },
+  { file: "app-AbCd1234.j-s", immutable: false },
+  { file: "app-AbCd1234..js", immutable: false },
+  { file: "-".repeat(220) + "!.js", immutable: false },
+];
 async function start(instance) {
   await new Promise(resolve => instance.listen(0, "127.0.0.1", resolve));
   return "http://127.0.0.1:" + instance.address().port;
@@ -21,8 +32,9 @@ beforeAll(async () => {
   await mkdir(join(root, "nested"));
   await writeFile(join(root, "index.html"), "<h1>Toyota TPS</h1>");
   await writeFile(join(root, "nested", "index.html"), "<h1>Nested</h1>");
-  await writeFile(join(root, "assets", "app-AbCd1234.js"), "export {};");
-  await writeFile(join(root, "assets", "plain.js"), "export {};");
+  for (const { file } of assetCases) {
+    await writeFile(join(root, "assets", file), "export {};");
+  }
   await writeFile(join(root, "unknown.bin"), "binary");
   await writeFile(join(temporary, "outside.txt"), "not public");
   await symlink(join(temporary, "outside.txt"), join(root, "outside-link.txt"));
@@ -49,13 +61,14 @@ describe("production HTTP factory", () => {
   });
 
   it("only caches fingerprinted assets immutably", async () => {
-    const asset = await fetch(base + "/assets/app-AbCd1234.js");
-    expect(asset.status).toBe(200);
-    expect(asset.headers.get("cache-control")).toContain("immutable");
-    await asset.text();
-    const plain = await fetch(base + "/assets/plain.js");
-    expect(plain.headers.get("cache-control")).toBe("no-cache");
-    await plain.text();
+    for (const { file, immutable } of assetCases) {
+      const asset = await fetch(base + "/assets/" + file);
+      expect(asset.status).toBe(200);
+      expect(asset.headers.get("cache-control")).toBe(
+        immutable ? "public, max-age=31536000, immutable" : "no-cache",
+      );
+      await asset.text();
+    }
     const binary = await fetch(base + "/unknown.bin");
     expect(binary.headers.get("content-type")).toBe("application/octet-stream");
     await binary.text();

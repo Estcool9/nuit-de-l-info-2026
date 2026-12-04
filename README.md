@@ -43,7 +43,7 @@ Prérequis : Node.js 24, npm et Git.
 ```bash
 git clone https://github.com/Estcool9/nuit-de-l-info-2026.git
 cd nuit-de-l-info-2026
-npm ci
+npm ci --ignore-scripts
 npm run dev
 ```
 
@@ -119,7 +119,11 @@ La CI contrôle l'installation, le lint, les tests, la couverture, la compilatio
 | Organisation SonarCloud déclarée | estcool9 |
 | Issue d'inscription | [Toyota #78](https://github.com/Haingue/nuitdelinfo2026/issues/78) |
 
-**Correction en attente de l'organisateur :** l'URL du formulaire d'inscription #78 a été corrigée pour référencer notre dépôt. Cette modification ne régénère pas l'identité : le fichier d'équipe chez l'organisateur reste associé au mauvais dépôt. La [demande de correction initiale](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) est complétée par la [demande d'entraide #116](https://github.com/Haingue/nuitdelinfo2026/issues/116). L'organisateur doit encore corriger son enregistrement et fournir le fichier d'appel régénéré ; l'ancien fichier ne doit pas être utilisé. Le score officiel et l'éligibilité ne sont pas encore confirmés.
+**Inscription corrigée :** l'organisateur a associé `esione` à notre dépôt et [régénéré le fichier d'appel officiel](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) le 3 décembre 2026 à 23:34 UTC. Sa copie exacte a été vérifiée. Son installation sur `main` attend le passage coordonné à l'analyse CI afin d'éviter le conflit avec l'analyse automatique SonarCloud.
+
+L'[instantané officiel du 3 décembre à 23:57 UTC](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) référence le bon dépôt, indique l'équipe éligible et affiche **60,64 points, à la 25e place**. Il manque encore la mesure de couverture SonarCloud et le rapport officiel des dépendances ; la note de sécurité observée est C. L'intégration du workflow et les corrections doivent être confirmées par une nouvelle exécution officielle. Le classement reste susceptible d'évoluer.
+
+La présence du secret `SONAR_TOKEN` et les droits nécessaires pour changer le mode d'analyse restent à vérifier. La procédure prévue conserve les protections de `main` et utilise le secret existant sans l'afficher. Les 95,23 % de lignes couvertes dans notre [livraison vérifiée](docs/RELEASE-EVIDENCE.md) sont une mesure Vitest, distincte de la couverture comptabilisée par SonarCloud.
 
 - [Règlement officiel](https://github.com/Haingue/nuitdelinfo2026)
 - [Classement officiel](https://haingue.github.io/nuitdelinfo2026/)

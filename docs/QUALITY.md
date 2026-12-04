@@ -3,7 +3,7 @@
 ## Local checks
 
 ~~~bash
-npm ci
+npm ci --ignore-scripts
 npm run lint
 npm test -- --coverage
 npm run build
@@ -11,7 +11,7 @@ npm run test:smoke
 npm audit --audit-level=high
 ~~~
 
-All checks must pass before a pull request is ready. Run the production smoke test after the build: it starts the real HTTP server and checks the generated HTML, JavaScript and CSS assets, readiness and API responses.
+All checks must pass before a pull request is ready. Dependency lifecycle scripts are disabled during installation; the application is built explicitly in the subsequent build step. Run the production smoke test after the build: it starts the real HTTP server and checks the generated HTML, JavaScript and CSS assets, readiness and API responses.
 
 ## Targets
 
@@ -35,11 +35,11 @@ SonarCloud is the scored source for the official Quality Gate, maintainability, 
 The project CI is separate from the Toyota-generated workflow:
 
 - Project CI runs on pull requests and pushes to main.
-- The Toyota caller is not installed yet. The [existing registration](https://github.com/Haingue/nuitdelinfo2026/issues/78) is bound to the wrong repository, and the [organizer correction request](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7393857163) is pending.
-- Once supplied for the correct repository and installed verbatim, Toyota's generated workflow is intended to run the official checks on main pushes and manual dispatch.
+- The organizer corrected the registration and [regenerated the caller](https://github.com/Haingue/nuitdelinfo2026/issues/78#issuecomment-7395720711) for this repository. Its exact copy is verified; installation on main is deferred until the coordinated SonarCloud analysis-mode transition.
+- Toyota's generated workflow runs on main pushes and manual dispatch once installed. Successful execution, token availability and coverage import remain to be verified.
 - The Toyota workflow must remain identical to the file returned by its registration bot; never modify its identity or triggers.
 
-The confirmed identity is team `esione`, repository `Estcool9/nuit-de-l-info-2026`, and SonarCloud organization `estcool9`. There is currently no verified official Toyota scan or score for this repository. See [SONAR-HANDOFF.md](SONAR-HANDOFF.md) for the required transition.
+The confirmed identity is team `esione`, repository `Estcool9/nuit-de-l-info-2026`, and SonarCloud organization `estcool9`. The [official 3 December 2026, 23:57:53 UTC snapshot](https://github.com/Haingue/nuitdelinfo2026/blob/20a9c303766c398c0c3bb728c23c4c2e4d6e4c72/data/leaderboard.json) lists the team as eligible with 60.64 points. It has no SonarCloud coverage measure and no official dependency report. See [SONAR-HANDOFF.md](SONAR-HANDOFF.md) for the remaining integration checks.
 
 Inspect the actual SonarCloud Quality Gate result. The organizer's scanner can exit successfully after an analysis even if its gate is red, so a green workflow job alone cannot establish that the gate passed.
 
@@ -67,6 +67,7 @@ Vitest coverage demonstrates the repository's test coverage within its configure
 - Keep runtime dependencies small.
 - Review direct and transitive packages before adding them.
 - Use exact lockfile resolution.
+- Disable dependency lifecycle scripts with `npm ci --ignore-scripts` in project-controlled CI jobs. Validate builds and tests after dependency changes.
 - Run npm audit and fix high/critical findings.
 - Recheck audit after changing the lockfile.
 - Do not use packages with abandoned or unclear maintenance when a standard API is sufficient.

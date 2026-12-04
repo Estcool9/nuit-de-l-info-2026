@@ -1,0 +1,144 @@
+name: SonarCloud PR analysis (CI mode)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# Read the public analysis-mode setting without credentials. CI analysis stays
+# dormant while Automatic Analysis is enabled, or when that setting is unknown.
+# Main is scanned only by the unchanged Toyota caller. Never use pull_request_target.
+jobs:
+  configuration:
+    name: Check the public SonarCloud analysis mode
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      ci_enabled: ${{ steps.mode.outputs.ci_enabled }}
+    steps:
+      - name: Require an explicit CI analysis setting
+        id: mode
+        run: |
+          response_file="$RUNNER_TEMP/sonar-pr-analysis-method.json"
+          curl --proto '=https' --fail --silent --show-error \
+            --connect-timeout 10 --max-time 30 --retry 2 \
+            --output "$response_file" \
+            'https://sonarcloud.io/api/settings/values?component=Estcool9_nuit-de-l-info-2026&keys=sonar.autoscan.enabled'
+          python3 - "$response_file" <<'PY'
+          import json
+          import os
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              payload = json.load(source)
+          settings = payload.get("settings") if isinstance(payload, dict) else None
+          if not isinstance(settings, list):
+              raise ValueError("SonarCloud did not return a settings list; CI analysis is blocked.")
+          matches = [item for item in settings if isinstance(item, dict)
+                     and item.get("key") == "sonar.autoscan.enabled"]
+          if len(matches) != 1 or matches[0].get("value") not in ("true", "false"):
+              raise ValueError("SonarCloud analysis mode is missing or invalid; CI analysis is blocked.")
+          ci_enabled = "true" if matches[0]["value"] == "false" else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"ci_enabled={ci_enabled}\n")
+          print("CI analysis is enabled." if ci_enabled == "true"
+                else "Automatic Analysis is enabled; the CI scanner remains dormant.")
+          PY
+
+  coverage:
+    name: Prepare SonarCloud PR coverage
+    needs: configuration
+    if: >-
+      needs.configuration.outputs.ci_enabled == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the trusted PR revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+
+      - name: Test with coverage without analysis credentials
+        run: npm test -- --coverage
+
+      - name: Require a generated LCOV report
+        run: test -s coverage/lcov.info
+
+      - name: Upload this run's coverage only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sonar-pr-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  scan:
+    name: Scan trusted PR and wait for Quality Gate
+    needs: [configuration, coverage]
+    if: >-
+      needs.configuration.outputs.ci_enabled == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the same revision with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download this run's verified coverage outside the source tree
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sonar-pr-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sonar-pr-coverage
+          digest-mismatch: error
+
+      - name: Require the transferred LCOV report
+        run: test -s "$RUNNER_TEMP/sonar-pr-coverage/lcov.info"
+
+      # Tests remain analyzed as tests, following SonarCloud's documented
+      # classification. No production source or coverage exclusions are added.
+      # The secret is present only for the scanner; no package scripts run here.
+      - name: Analyze the complete repository and enforce the real gate
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io
+        with:
+          skipSignatureVerification: false
+          args: >-
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.organization=estcool9
+            -Dsonar.projectKey=Estcool9_nuit-de-l-info-2026
+            -Dsonar.sources=.
+            -Dsonar.tests=.
+            -Dsonar.test.inclusions=**/*.test.*,**/*.spec.*,**/test/**,**/tests/**
+            -Dsonar.javascript.lcov.reportPaths=${{ runner.temp }}/sonar-pr-coverage/lcov.info
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.qualitygate.timeout=300

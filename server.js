@@ -74,6 +74,16 @@ function inside(root, target) {
   return relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
 }
 
+function hasAssetFingerprint(file) {
+  const name = path.basename(file);
+  const extension = path.extname(name);
+  if (extension.length < 2 || /[^a-z0-9]/i.test(extension.slice(1))) return false;
+  // Inspect the final run of hash characters once, without regex backtracking.
+  const suffix = name.slice(0, -extension.length).split(/[^\w-]/).at(-1) ?? "";
+  const separator = suffix.indexOf("-");
+  return separator !== -1 && suffix.length - separator - 1 >= 8;
+}
+
 async function serveHealth(res, root, loadJson) {
   let ready = false;
   try {
@@ -137,7 +147,7 @@ async function serveStatic(res, root, pathname) {
     }
     const body = await fs.readFile(realFile);
     const ext = path.extname(realFile);
-    const immutable = pathname.startsWith("/assets/") && /-[\w-]{8,}\.[a-z0-9]+$/i.test(path.basename(realFile));
+    const immutable = pathname.startsWith("/assets/") && hasAssetFingerprint(realFile);
     send(res, 200, mime.get(ext) || "application/octet-stream", body, {
       "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache",
       vary: "User-Agent",
