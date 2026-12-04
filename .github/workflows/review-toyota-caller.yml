@@ -1,0 +1,233 @@
+name: Review the organizer-authorized Toyota caller exception
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_key:
+        description: "Exact Sonar issue key for githubactions:S7637 in the generated Toyota caller"
+        required: true
+        type: string
+      pull_request:
+        description: "Pull request number; leave blank to review main"
+        required: false
+        default: ""
+        type: string
+      source_revision:
+        description: "Full 40-character current PR-head or main commit SHA to verify"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-toyota-caller-exception
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: Verify the exact caller before accepting its authorized tag exception
+    if: >-
+      github.repository == 'Estcool9/nuit-de-l-info-2026' &&
+      github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # No checkout, third-party actions, or project code runs with either token.
+      - name: Validate source and issue, then record the organizer's narrow exception
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          ISSUE_KEY: ${{ inputs.issue_key }}
+          PULL_REQUEST: ${{ inputs.pull_request }}
+          SOURCE_REVISION: ${{ inputs.source_revision }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          REPOSITORY = "Estcool9/nuit-de-l-info-2026"
+          PROJECT = "Estcool9_nuit-de-l-info-2026"
+          ORGANIZATION = "estcool9"
+          CALLER_PATH = ".github/workflows/appeler-tps-challenge.yml"
+          COMPONENT = PROJECT + ":" + CALLER_PATH
+          RULE = "githubactions:S7637"
+          MESSAGE = "Use full commit SHA hash for this dependency."
+          CALLER_SHA256 = "3f7a7c2d673f85bd2c5360247785fe527c773fcdd624c6ba8c34fda1e28c7541"
+          CALLER_SIZE = 452
+          USES_LINE = "    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1"
+          APPROVAL = "https://github.com/Haingue/nuitdelinfo2026/issues/80#issuecomment-7395102963"
+
+          class ReviewError(Exception):
+              pass
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def require(condition, message):
+              if not condition:
+                  raise ReviewError(message)
+
+          def validate_inputs(issue_key, pull_request, revision):
+              require(re.fullmatch(r"[A-Za-z0-9_-]{1,128}", issue_key), "Invalid issue key.")
+              require(not pull_request or re.fullmatch(r"[1-9][0-9]{0,8}", pull_request),
+                      "Invalid pull request number.")
+              require(re.fullmatch(r"[a-f0-9]{40}", revision), "A full lowercase commit SHA is required.")
+
+          def validate_revision(payload, pull_request, revision):
+              expected_ref = "refs/pull/" + pull_request + "/head" if pull_request else "refs/heads/main"
+              require(isinstance(payload, dict) and payload.get("ref") == expected_ref,
+                      "GitHub returned an unexpected source ref.")
+              target = payload.get("object", {})
+              require(isinstance(target, dict) and target.get("type") == "commit"
+                      and target.get("sha") == revision, "Source revision is not the current target head.")
+
+          def validate_source(payload):
+              require(isinstance(payload, dict) and payload.get("type") == "file"
+                      and payload.get("path") == CALLER_PATH and payload.get("encoding") == "base64"
+                      and payload.get("size") == CALLER_SIZE, "GitHub did not return the exact caller file.")
+              encoded = payload.get("content")
+              require(isinstance(encoded, str), "Caller content is unavailable.")
+              try:
+                  body = base64.b64decode("".join(encoded.split()), validate=True)
+                  lines = body.decode("utf-8").splitlines()
+              except (ValueError, UnicodeError) as error:
+                  raise ReviewError("Caller content is invalid.") from error
+              require(len(body) == CALLER_SIZE and hashlib.sha256(body).hexdigest() == CALLER_SHA256,
+                      "Caller bytes differ from the organizer-generated file.")
+              require(len(lines) > 10 and lines[10] == USES_LINE, "Caller line 11 is not the approved reference.")
+
+          def validate_issue(payload, issue_key, pull_request):
+              require(isinstance(payload, dict), "Sonar issue response is invalid.")
+              issues = payload.get("issues")
+              require(type(payload.get("total")) is int and payload["total"] == 1
+                      and isinstance(issues, list) and len(issues) == 1,
+                      "The query did not identify exactly one issue.")
+              issue = issues[0]
+              require(isinstance(issue, dict), "Sonar issue is invalid.")
+              expected = {"key": issue_key, "rule": RULE, "project": PROJECT,
+                          "organization": ORGANIZATION, "component": COMPONENT,
+                          "line": 11, "message": MESSAGE, "type": "VULNERABILITY"}
+              require(all(issue.get(key) == value for key, value in expected.items()),
+                      "Issue does not match the sole organizer-authorized exception.")
+              require(issue.get("pullRequest", "") == pull_request,
+                      "Issue belongs to a different PR or branch scope.")
+              require(issue.get("branch", "main") == "main" if not pull_request else True,
+                      "Issue is not on main.")
+              location = issue.get("textRange", {})
+              require(isinstance(location, dict) and location.get("startLine") == 11
+                      and location.get("endLine") == 11, "Issue location differs from caller line 11.")
+              components = payload.get("components")
+              require(isinstance(components, list), "Sonar file metadata is unavailable.")
+              files = [item for item in components if isinstance(item, dict) and item.get("key") == COMPONENT]
+              require(len(files) == 1 and files[0].get("path") == CALLER_PATH
+                      and files[0].get("qualifier") == "FIL"
+                      and files[0].get("pullRequest", "") == pull_request,
+                      "Sonar component is not the expected caller and scope.")
+              require(issue.get("issueStatus") in {"OPEN", "CONFIRMED", "ACCEPTED"},
+                      "Issue is in an unsupported state.")
+              return issue
+
+          def has_review_comment(issue):
+              comments = issue.get("comments", [])
+              require(isinstance(comments, list), "Issue comments are unavailable.")
+              return any(isinstance(item, dict) and isinstance(item.get("markdown"), str)
+                         and APPROVAL in item["markdown"] and CALLER_SHA256 in item["markdown"]
+                         for item in comments)
+
+          def api_json(service, path, params=None, write=False):
+              if service == "github":
+                  require(not write and path.startswith("/repos/" + REPOSITORY + "/"),
+                          "GitHub operation is outside the read-only repository scope.")
+                  host, token_name = "https://api.github.com", "GITHUB_TOKEN"
+              else:
+                  require(service == "sonar" and path in {"/api/issues/search", "/api/issues/do_transition"},
+                          "Sonar endpoint is outside the permitted issue operations.")
+                  require(write == (path == "/api/issues/do_transition"), "Unexpected Sonar request method.")
+                  if write:
+                      require(isinstance(params, dict) and params.get("transition") == "accept",
+                              "Only the documented accept transition is permitted.")
+                  host, token_name = "https://sonarcloud.io", "SONAR_TOKEN"
+              token = os.environ.get(token_name, "")
+              require(bool(token), token_name + " is unavailable; no issue was changed.")
+              headers = {"Authorization": "Bearer " + token, "Accept": "application/json"}
+              if service == "github":
+                  headers.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+              encoded = urllib.parse.urlencode(params or {})
+              data = encoded.encode("utf-8") if write else None
+              if write:
+                  headers["Content-Type"] = "application/x-www-form-urlencoded"
+              url = host + path + ("?" + encoded if encoded and not write else "")
+              request = urllib.request.Request(url, data=data, headers=headers,
+                                               method="POST" if write else "GET")
+              try:
+                  with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  raise ReviewError(f"{service} API returned HTTP {error.code}; no response body is logged.") from None
+              except (urllib.error.URLError, TimeoutError, ValueError):
+                  raise ReviewError(service + " request or JSON validation failed; no response body is logged.") from None
+
+          def main():
+              require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY
+                      and os.environ.get("GITHUB_REF") == "refs/heads/main"
+                      and os.environ.get("GITHUB_REF_PROTECTED") == "true"
+                      and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
+                      "This review requires a manual run from protected main in the team repository.")
+              issue_key = os.environ.get("ISSUE_KEY", "")
+              pull_request = os.environ.get("PULL_REQUEST", "")
+              revision = os.environ.get("SOURCE_REVISION", "")
+              validate_inputs(issue_key, pull_request, revision)
+              ref_path = "/repos/" + REPOSITORY + "/git/ref/"
+              ref_path += "pull/" + pull_request + "/head" if pull_request else "heads/main"
+              validate_revision(api_json("github", ref_path), pull_request, revision)
+              source_path = "/repos/" + REPOSITORY + "/contents/" + CALLER_PATH
+              validate_source(api_json("github", source_path, {"ref": revision}))
+              query = {"componentKeys": PROJECT, "organization": ORGANIZATION, "issues": issue_key,
+                       "additionalFields": "comments,transitions", "issueStatuses": "OPEN,CONFIRMED,ACCEPTED"}
+              query["pullRequest" if pull_request else "branch"] = pull_request or "main"
+              issue = validate_issue(api_json("sonar", "/api/issues/search", query), issue_key, pull_request)
+              if issue["issueStatus"] == "ACCEPTED":
+                  require(has_review_comment(issue),
+                          "Accepted issue lacks the documented source-verification comment; inspect it manually.")
+              else:
+                  transitions = issue.get("transitions", [])
+                  require(isinstance(transitions, list) and "accept" in transitions,
+                          "The token cannot accept this issue; Administer Issues permission is required.")
+                  validate_revision(api_json("github", ref_path), pull_request, revision)
+                  scope = "PR " + pull_request if pull_request else "main"
+                  comment = (
+                      "Organizer-authorized exception for githubactions:S7637 only. Toyota requires the exact "
+                      "generated caller and its Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1 reference. "
+                      f"Approval: {APPROVAL} . Verified {CALLER_PATH}, line 11, {scope}, revision {revision}; "
+                      f"full-file SHA-256 {CALLER_SHA256}. No other issue or rule is covered by this acceptance."
+                  )
+                  api_json("sonar", "/api/issues/do_transition",
+                           {"issue": issue_key, "transition": "accept", "comment": comment}, write=True)
+              verified = validate_issue(api_json("sonar", "/api/issues/search", query), issue_key, pull_request)
+              require(verified["issueStatus"] == "ACCEPTED", "The API did not confirm the accepted state.")
+              require(has_review_comment(verified), "The API did not confirm the organizer-approval comment.")
+              summary = (
+                  f"Verified only the organizer-authorized {RULE} exception for `{issue_key}`.\n\n"
+                  f"Source revision: `{revision}`; caller SHA-256: `{CALLER_SHA256}`.\n\n"
+                  f"Organizer approval: {APPROVAL}\n\n"
+                  "Sonar issue state: **ACCEPTED**. No other issue was modified.\n"
+              )
+              print("The exact Toyota caller exception is verified as ACCEPTED. No other issue was modified.")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+                  output.write("## Toyota caller exception review\n\n" + summary)
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except ReviewError as error:
+                  sys.exit("Caller review stopped: " + str(error))
+          PY
