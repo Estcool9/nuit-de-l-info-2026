@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import Timeline from "../src/Timeline";
 import { exhibits } from "../src/lib/factory";
@@ -21,5 +21,16 @@ describe("Timeline", () => {
         expect(entry.queryByRole("link")?.getAttribute("href") ?? null).toBe(item.source);
       });
     }
+  });
+
+  it("filters between documented and imagined entries", () => {
+    render(<Timeline />);
+    fireEvent.click(screen.getByRole("button", { name: "Imaginés" }));
+    expect(screen.queryByRole("list", { name: "Histoire documentée" })).toBeNull();
+    expect(screen.getByRole("list", { name: "Récits imaginés" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Documentés" }));
+    expect(screen.queryByRole("list", { name: "Récits imaginés" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tout" }));
+    expect(screen.getAllByRole("list")).toHaveLength(2);
   });
 });
