@@ -21,7 +21,7 @@ function QuizItem({ exhibit, answer, onAnswer }: Readonly<{
   // Only the title is shown before answering: year, kind and summary give the answer away.
   return (
     <article className="exhibit" aria-labelledby={`quiz-${exhibit.id}`}>
-      <p id={`quiz-${exhibit.id}`}><strong>{exhibit.title}</strong></p>
+      <h3 id={`quiz-${exhibit.id}`}>{exhibit.title}</h3>
       <div className="actions" role="group" aria-label={`Votre réponse : ${exhibit.title}`}>
         {choice("fait", "Fait")}
         {choice("fiction", "Fiction")}
